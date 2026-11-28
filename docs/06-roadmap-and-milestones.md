@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.25 — approved 2026-11-27** · Owner: @Alex
+**Version 1.26 — approved 2026-11-28** · Owner: @Alex
 
 ## Document status
 
-Version 1.25, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.26, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -199,7 +199,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 ### M1.5 — The book · ~10–14 h
 
-- BIBLIOTHECA bookcase with its three shelves (D110): the nine books, the appendices and the place of the other books; codex spread; thumb index; bookmarks; Libros/Lista switch; one page at a time on phones (D61, design §8). The book components are built once, for every book.
+- BIBLIOTHECA bookcase with its three shelves (D110) and Aegislash's bookend (ARC-F18, D117): the nine books, the appendices and the place of the other books; codex spread; thumb index; bookmarks; Libros/Lista switch; one page at a time on phones (D61, design §8). The book components are built once, for every book.
 - **Design review:** decide **DP-5** (page turn) with the real animation.
 
 **Done when:** the same entry is reachable as a book page and from the list with the same URL; page turns work with keyboard, swipe and reduced motion; DP-5 is recorded.
@@ -448,4 +448,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D112 | Settings grows with the phases: Preferences and clearing data in M1.11, the full backup in M2.3, the Account section in Phase 5 (ACC-F06), the persona switch in Phase 7 if Q82 adopts it. |
 | D113 | The theme switch is built in M0.6 with a plain sun and moon, and gets its Solrock and Lunatone sprites in M0.7, once the image service exists. |
 | D115 | The builders are built with the ATRIUM in M0.7; at each release the current-phase value is updated, which moves the crew and changes the lines. |
+| D117 | Aegislash's bookend is built with the bookcase in M1.5. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

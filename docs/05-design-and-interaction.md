@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.23 — approved 2026-11-27** · Owner: @Alex
+**Version 1.24 — approved 2026-11-28** · Owner: @Alex
 
 ## Document status
 
-Version 1.23, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.24, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -191,6 +191,8 @@ Four rules (D82, D84, D91, D94): a presenter's **lore or a clear symbol must tel
 
 **Presenters are not meant to be Roman** (D105): no Pokémon is. Each fits through its lore, personality and role in the hall; a Roman link (Arcanine's *cave canem*, Braviary's *aquila*, Rillaboom's *praeco*) is a bonus, never a requirement.
 
+**Which Pokémon the academy features (D116).** Beyond the Pokédex, any Pokémon shown in a role or as a touch meets three conditions: it **doesn't clearly belong to another culture**; it **connects with an aspect of the academy through its role**, not its origin; and **there is a place for it**. Presenters also meet the stricter rule above. Featured so far beyond the presenters: Conkeldurr and his Timburrs (D115), Solrock and Lunatone (D113), Aegislash (D117). Waiting for a place: Smeargle (P5), Milotic (P6).
+
 | Hall | Presenter | Why |
 | --- | --- | --- |
 | ATRIUM | **Arcanine** (Kanto form) | The guardian dog at the door, as in the *cave canem* mosaics of Pompeian entrances; noble, loyal and honorable, once thought a legendary Pokémon |
@@ -264,6 +266,7 @@ Ideas kept open: a **daily riddle** by Delphox (Q89), and a **hint mode** in eve
 - **Appendix books** hold moves, abilities, types and an A–Z index (D26 detail pages).
 - **The other books** (D110): the **ARMAMENTARIUM** (items), the **HERBARIUM** (berries) and the **PANTHEON** (Legendary, Mythical, Ultra Beast and Paradox Pokémon), below.
 - **One bookcase, three shelves** (D110): the *Historia Naturalis* on the top shelf, the appendices below it, the other books on the third. Every section is a book, opened the same way: codex, chapters, thumb index, page turns, and the List view always available. There are no rooms or doors in the library.
+- **The bookend (D117):** at the end of the third shelf, **Aegislash** in Shield Forme holds up the ARMAMENTARIUM. When the book is taken, it switches to Blade Forme for a moment, as if standing guard, then back (a swap without movement with reduced motion). Decorative only: no text, empty alt text. No other book has a bookend.
 - **Bookmarks** are the labels, in every book: ribbons on the page edge with a short word ("Restringido", "Resistencia"…), never color alone. Which bookmarks each book carries is settled when it is built.
 - **Scrolls** appear only as ornament (shelf details, chapter title pages), never as the reading format.
 
@@ -382,6 +385,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | Hall entrance | Header fades in; presenter rises slightly into the niche | 400–600 ms |
 | Door hover / focus | Door lifts a few pixels; plinth border brightens | 150 ms |
 | Page turn | See section 8 | 500–700 ms |
+| Aegislash bookend | Shield Forme to Blade Forme and back when the ARMAMENTARIUM is taken (D117); a swap only with reduced motion | About 400 ms each way |
 | Stat bars | Fill from zero on first view | 400 ms, staggered |
 | Team analysis update | Changed values highlight briefly | 300 ms |
 | Theme switch | Colors crossfade; Solrock and Lunatone swap with a short spin (a fade only with reduced motion) | 200 ms |
@@ -415,7 +419,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | Texture sources (Q29) | When textures are needed | Free-licensed only |
 | The builders (D115) | M0.7 | The crew's scene at the door being built, how several Timburrs sit together, the place of Conkeldurr's line, the scene on phones |
 | Theme switch (D113) | M0.6–M0.7 | The sprite's size and scale beside the header's fonts; whether the pixel style sits well with the academy; the place on phones |
-| Bookcase and bookmarks (D110) | M1.5 | The three shelves, how a book is taken and opened, the bookmark ribbon; reused by every book |
+| Bookcase and bookmarks (D110) | M1.5 | The three shelves, how a book is taken and opened, the bookmark ribbon; reused by every book; Aegislash's bookend and its Stance Change moment, and whether it shows on phones (D117) |
 | ARMAMENTARIUM design (D99) | M1.7 | Its chapters and the item page as a book page (spread or single page) |
 | PANTHEON design (D108) | M1.12 | Its four chapters, the allowed mark, the frontispiece, the category bookmark on the entry |
 | HERBARIUM design (D111) | M1.13 | Its chapters, the berry spread, the bookmarks, the botanical line drawings |
@@ -476,7 +480,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D99 | The ARMAMENTARIUM: the BIBLIOTHECA's room for items, with cabinets by category; no menu entry and no presenter of its own (Mew presents it) (section 8). Revised by D110: a book, not a room. |
 | D100 | Every item is shown: battle items with the full page, the rest with encyclopedic data; the list opens on items available in the current game (section 8). Revises D31. |
 
-### Approved (2026-11-24 to 2026-11-27)
+### Approved (2026-11-24 to 2026-11-28)
 
 | ID | Decision |
 | --- | --- |
@@ -491,6 +495,8 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D112 | Settings: a plain page at `/settings` from a gear icon at the right of the header; utility pages (Settings, About, not-found) stay plain, without inscription or presenter (section 3). |
 | D113 | The theme switch shows Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, with a plain sun and moon fallback (sections 3, 10, 11). Solgaleo and Lunala preferred if a way is found (P5). |
 | D115 | The builders: Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door has Conkeldurr's line showing how close it is; no Gurdurr (section 3). |
+| D116 | Which Pokémon the academy features: no clear other culture, a connection through role, a place for it (section 7). |
+| D117 | Aegislash as the ARMAMENTARIUM's bookend, switching to Blade Forme when the book is taken (section 8). |
 
 ### Proposals awaiting approval
 

@@ -59,6 +59,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   under it. Default view: fully evolved plus relevant middle evolutions. Entry sections are independent and
   extensible. Learnsets cover every game, marking current-game moves; teams choose a Free or Current
   regulation format (D32). Team rules only warn, never block (D27).
+- Featured Pokémon (D116): no clear other culture, a connection through role, and a place for it. Aegislash is the
+  ARMAMENTARIUM's bookend (D117): Shield Forme, Blade Forme for a moment when the book is taken.
 - BIBLIOTHECA (D110): one bookcase of three shelves (*Historia Naturalis*, appendices, other books); every section is a
   book opened the same way (codex, chapters, thumb index, List view); no rooms or doors; labels are bookmarks.
 - Items (D99–D101): the ARMAMENTARIUM, a book of the BIBLIOTHECA (no menu entry, Mew presents it), shows every

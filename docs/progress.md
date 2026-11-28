@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-11-28 · Featured Pokémon and Aegislash (D116, D117)
+
+- **Done:**
+  - Set a fair test for featuring a Pokémon (D116): it doesn't clearly belong to another culture; it connects with an aspect of the academy through its role, not its origin; and there is a place for it. No Pokémon is Roman, and none is sought.
+  - Reviewed: Paradox Pokémon keep their PANTHEON chapter; fossils and Galar's fossils set aside (weak connection, no place); Decidueye (Hawaiian roots through Alola) and Baxcalibur (Arthurian) fail condition 1; Smeargle fits but waits for decorative art (noted in P5).
+  - Decided D117: Aegislash in Shield Forme as the ARMAMENTARIUM's bookend on the shelf, switching to Blade Forme for a moment when the book is taken. Decorative only. Feature ARC-F18, built in M1.5.
+  - Docs updated: vision v1.39, modules v1.28, design v1.24, roadmap v1.26, decision map, CLAUDE.md.
+- **Next:** M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber.
+
+---
+
 ## 2026-11-27 · Milotic (P6)
 
 - **Done:**

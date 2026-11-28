@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.27 — approved 2026-11-27** · Owner: @Alex
+**Version 1.28 — approved 2026-11-28** · Owner: @Alex
 
 ## Document status
 
-Version 1.27, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.28, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -229,6 +229,7 @@ Live querying of external APIs from the browser (A4); data for spin-off games; a
 | ARC-F15 | **The PANTHEON** (D108, D110): a book of four chapters (Legendary, Mythical, Ultra Beast, Paradox), Legendary split into Sub-legendary and Restricted; for each, its written text, its members and whether it is allowed in the current regulation. | 1 |
 | ARC-F16 | **Category label** (D109, D110): a bookmark on the entry of every Pokémon with a category ("Legendario · Restringido", "Singular"…), linking to its PANTHEON group, with a short note where the lore differs from the label. | 1 |
 | ARC-F17 | **The HERBARIUM** (D111): the book of berries, in chapters by battle use, opening on all berries; each berry page a two-page spread (names, flavours, firmness, size; battle effect, Natural Gift, Fling, availability in the current game), with bookmarks for its functions and, from Phase 3, "commonly used". | 1 |
+| ARC-F18 | **Aegislash bookend** (D117): Aegislash in Shield Forme as the bookend of the ARMAMENTARIUM on the shelf; when the book is taken, it switches briefly to Blade Forme. Decorative only. | 1 |
 
 ### Entry sections (ARC-F03)
 
@@ -266,6 +267,7 @@ Global search (M0) links here. ARC-F11 sends a Pokémon to the teams hall, LEGIO
 - **ARC-F04** *Given* the Ninetales entry is open, *when* I select the Alolan form, *then* types, stats, abilities and moves change to Alolan Ninetales and the URL becomes `/pokedex/ninetales-alola`.
 - **ARC-F03** *Given* the Gengar entry, *then* the type effectiveness shows Ground as ×2 and Normal and Fighting as immune.
 - **ARC-F07** *Given* the Flamethrower page in Spanish, *then* it is titled "Lanzallamas" and lists Charizard among the Pokémon that learn it.
+- **ARC-F18** *Given* the shelf view, *when* I take the ARMAMENTARIUM, *then* the bookend shows Blade Forme briefly and returns to Shield Forme; *given* reduced motion, *then* it swaps without moving; a screen reader does not announce it.
 - **ARC-F17** *Given* I open the HERBARIUM, *then* every berry appears, including those not in the current game, each in one chapter; *given* a berry page, *then* its availability in the current game is shown as a fact and not as a bookmark.
 - **ARC-F16** *Given* the entries of Zacian, Landorus, Mew, Nihilego and Flutter Mane, *then* they show "Legendary · Restricted", "Legendary · Sub-legendary", "Mythical", "Ultra Beast" and "Paradox", each linking to its PANTHEON group.
 - **ARC-F15** *Given* the current regulation bans Restricted Legendary and Mythical Pokémon, *when* I open the PANTHEON, *then* those groups are marked as not allowed and the others as allowed.
