@@ -61,6 +61,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   regulation format (D32). Team rules only warn, never block (D27).
 - Featured Pokémon (D116): no clear other culture, a connection through role, and a place for it. Aegislash is the
   ARMAMENTARIUM's bookend (D117): Shield Forme, Blade Forme for a moment when the book is taken.
+- Upcoming generation (D118, D119): a page shown only before a new generation releases (Gen 10 first), reached through
+  Gothitelle's announcement at the ATRIUM; not a hall, no menu entry. Revealed Pokémon are Pokédex records with the status
+  *revealed*; official reveals only. Rillaboom announces only competitive events. Name, phase and data source open (Q96).
 - BIBLIOTHECA (D110): one bookcase of three shelves (*Historia Naturalis*, appendices, other books); every section is a
   book opened the same way (codex, chapters, thumb index, List view); no rooms or doors; labels are bookmarks.
 - Items (D99–D101): the ARMAMENTARIUM, a book of the BIBLIOTHECA (no menu entry, Mew presents it), shows every

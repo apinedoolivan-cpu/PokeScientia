@@ -1,16 +1,17 @@
 # Pokescientia — Data Strategy
 
-**Version 1.10 — approved 2026-11-25** · Owner: @Alex
+**Version 1.11 — approved 2026-11-28** · Owner: @Alex
 
 ## Document status
 
-Version 1.10, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.11, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
 - How the pipeline is built (scripts, folders, schedules) belongs to the architecture doc. This document covers **what** comes from **where**.
 - Version 1.5 adds PokéPaste (D95) as an external service for importing and exporting teams. It is not a data source: it carries the user's own teams, only when the user asks.
 - Version 1.7 adds official tournaments for the CIRCUS (D104), in section 15: hand-curated results and team lists, and videos embedded from Pokémon's YouTube channel.
+- Version 1.11 adds revealed Pokémon for the upcoming-generation page (D118), in section 19, and a risk for a new generation.
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
 ## Summary
@@ -255,6 +256,7 @@ Plus the unofficial fan-project disclaimer (README, Constraints).
 | Spanish missing for new content | English shown in places | Overrides file (DS-9); build report lists gaps |
 | Name mismatches between sources | Missing or wrong entries | Mapping file; unmatched entities stop the build |
 | A new regulation brings a new mechanic (e.g. Terastallization) | Team builder needs new fields | Planned as a code change when announced; formats otherwise data-driven |
+| A new generation arrives (Gen 10, 2027) | New Pokémon, moves, items, perhaps a new mechanic | Two waves: knowledge with the sources' updates at release, competition with Champions' regulations (R17); a new mechanic as in the row above; revealed Pokémon before release (D118, section 19) |
 | GitHub throttles image links | Images fail under heavy use | Placeholders; revisit hosting if the site grows |
 | Usage data only covers Showdown's ladder | Common sets differ from in-game trends | Source and period always shown |
 | Takedown request from a rights holder | Content removed | Non-commercial, credited, disclaimer; comply promptly |
@@ -319,6 +321,10 @@ Each Pokémon's category comes from **Showdown's tags** (MIT, like the rest of i
 ## 18. Berries (Phase 1, D111)
 
 PokéAPI (CC BY-SA 4.0 for its data, like the rest) has a berry resource beside the item: flavours, firmness, size, growth time, smoothness and Natural Gift type and power. The pipeline joins it to the berry's item (DAT-F04) by ID. Chapters and functions start from PokéAPI's item categories for berries (such as type protection, in a pinch, picky healing, effort drop); where they don't match the battle use, a short hand-maintained list in `pipeline/manual/` decides. Battle effects and availability come from Showdown's data, as for every battle item (D101). The exact categories and their match to the draft chapters are checked in M1.13.
+
+## 19. Revealed Pokémon (D118)
+
+Before a new generation releases, its officially revealed Pokémon are **Pokédex records like any other** (DAT-F01), with the status *revealed* and only the fields that were shown (names, types, artwork, a short description); every other field is empty and shown as pending. At release, the sources' updates fill the records and the status is removed: nothing is copied or moved. Showdown and PokéAPI add a generation only around its release, so before then the data must come from somewhere else; the likely way is a hand-written file in `pipeline/manual/` with a link to the official source for every fact, as for the CIRCUS (section 15). Not decided (Q96). Official reveals only: never leaks or datamined data.
 
 ## Sources
 

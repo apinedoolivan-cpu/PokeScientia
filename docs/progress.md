@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-11-28 · Gen 10 and the upcoming-generation page (D118, D119)
+
+- **Done:**
+  - Reviewed how the project adapts to Gen 10 (*Pokémon Winds and Waves*, 2027). The architecture stays; data changes. Because VGC runs on Pokémon Champions, a new generation arrives in two waves: knowledge at release, competition when a Champions regulation allows it. Already covered by R17, the regulation file and the data-driven formats; a risk row added.
+  - Decided D118: a page for the next generation's news, only before it releases, reached through an announcement at the ATRIUM; not a hall and not inside one (a BIBLIOTHECA book would not be visible enough). Revealed Pokémon are normal Pokédex records with the status *revealed*. Official reveals only. Feature SHL-F13.
+  - Decided D119: Gothitelle presents and announces it (it reads the future in the stars, like the augurs). Xatu set aside (totem poles, D116); Gardevoir is the alternative. Rillaboom announces only competitive events.
+  - Opened Q96: name (AUGURIUM or ACTA DIURNA suggested), phase, source of revealed data, the page between generations, Gothitelle's personality.
+  - Docs updated: vision v1.40, modules v1.29, data strategy v1.11, design v1.25, decision map, CLAUDE.md.
+- **Next:** M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber.
+
+---
+
 ## 2026-11-28 · Featured Pokémon and Aegislash (D116, D117)
 
 - **Done:**

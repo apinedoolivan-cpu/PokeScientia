@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.28 — approved 2026-11-28** · Owner: @Alex
+**Version 1.29 — approved 2026-11-28** · Owner: @Alex
 
 ## Document status
 
-Version 1.28, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.29, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -105,6 +105,7 @@ These rules apply to every module and are not repeated in module sections.
 | SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), and restoring dismissed presenter introductions. **Clear local data**, after a confirmation that says what will be removed. | 1 |
 | SHL-F11 | **Full backup** (D112): in Settings, export everything (teams and preferences) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. | 2 |
 | SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
+| SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
 
 ### Rules
 
@@ -114,10 +115,11 @@ These rules apply to every module and are not repeated in module sections.
 - No copyrighted music is ever used, published or committed, including Pokémon songs (D80).
 - **Utility pages stay plain** (D112): Settings, About and the not-found page use the academy's fonts and colors, with no Latin inscription, no presenter and no lore.
 - Settings is private: it shows only the visitor's own preferences and data (D97).
+- **The upcoming-generation page** (D118) is not a hall and has no menu entry: it is reached only through its announcement at the ATRIUM, or its address. Official reveals only, never leaks. Rillaboom's notices stay for competitive events (D119).
 
 ### Data
 
-Reads the search index (DAT-F10), the list of halls with their phases and the current phase (D115). Stores the preferences in the browser; from Phase 2, Settings reads and writes the teams for the full backup (SHL-F11).
+Reads the search index (DAT-F10), the list of halls with their phases and the current phase (D115); for SHL-F13, the Pokédex records with the status *revealed* and the reveal data (source open, Q96). Stores the preferences in the browser; from Phase 2, Settings reads and writes the teams for the full backup (SHL-F11).
 
 ### Connections
 
@@ -130,6 +132,7 @@ Hosts every hall. Global search links into M2.
 - **SHL-F04** *Given* I chose English last time, *when* I visit the site root, *then* I am sent to `/en/`. *Given* no saved choice, *then* a browser set to Spanish opens `/es/`, one set to English opens `/en/`, one set to French opens `/en/`, and one set to French then Spanish opens `/es/`.
 - **SHL-F05** *Given* Día is active, *then* the switch shows Solrock and its label says "Cambiar a Noche"; *when* I press it, *then* Noche applies, Lunatone shows, and the choice is remembered. *Given* official images are off, *then* the switch shows the plain sun or moon and works the same way.
 - **SHL-F12** *Given* the current phase is 1 and LEGIO opens in Phase 2, *then* the crew stands at LEGIO's door and its line says it is almost finished; *given* the FORUM (Phase 6), *then* its line says there is only ground for now; every closed door still shows its phase as text. *Given* official images are off, *then* the crew shows the original fallback and the lines are unchanged.
+- **SHL-F13** *Given* a new generation has been announced and has not released, *then* the ATRIUM shows Gothitelle's announcement, and it opens the page with every revealed Pokémon showing only what was officially revealed. *Given* the generation has released, *then* the announcement is gone and those Pokémon are normal Pokédex entries, with nothing moved.
 - **SHL-F07** *Given* I open a URL that doesn't exist, *then* I see the not-found page in my language, with a link to the entrance.
 - **SHL-F10** *Given* I change the theme in Settings, *then* the header's theme switch shows the same choice and it is remembered. *Given* I choose "clear local data" and confirm, *then* every preference returns to its default and, from Phase 2, every team is removed; *if* I cancel, nothing changes.
 - **SHL-F11** *Given* two teams and a chosen language, *when* I export from Settings and import the file in another browser, *then* both teams and the language are restored.
