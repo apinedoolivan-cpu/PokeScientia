@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-11-30 · The ATRIUM's wax tablet (D120)
+
+- **Done:**
+  - Started a hall-by-hall review of new ideas, to settle each hall before moving on. ATRIUM first.
+  - Considered a notice board of site changes and reminders of unfinished work (last calculation, battle left halfway). Set aside: the ATRIUM already has eight doors, the builders and two announcements, and the doors must stay its main content.
+  - Decided D120: the latest CIRCUS team opened in LEGIO and left unsaved is kept as a draft for a week and shown as one line on a small wax tablet at the ATRIUM, framed by Arcanine, with "Open in LEGIO" and "Wipe". Saved teams leave no reminder. Feature SHL-F14; CIR-F05 revised; built in M3.9.
+  - Docs updated: vision v1.41, modules v1.30, data strategy v1.12, architecture v1.20, design v1.26, roadmap v1.27, CLAUDE.md.
+- **Next:** the same review for the BIBLIOTHECA. M0.1 when the owner is ready.
+- **Notes:** the ATRIUM's features are settled; its design proposals (DP-1, DP-3) and Arcanine's texts are still decided when it is built. The two U19 entries are still to renumber.
+
+---
+
 ## 2026-11-28 · Gen 10 and the upcoming-generation page (D118, D119)
 
 - **Done:**

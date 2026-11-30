@@ -71,6 +71,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   from the Champions mod. Opens on items available in the current game. LEGIO marks and warns about unavailable items.
 - Builders (D115): Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed
   door has Conkeldurr's line by distance (fixed texts); no Gurdurr. Update the current-phase value at each release.
+- Wax tablet (D120, Phase 3): a CIRCUS team opened in LEGIO and left unsaved is kept as a draft (latest only, a week,
+  wipeable) and shown as one line at the ATRIUM, framed by Arcanine; saved teams leave no reminder. Nothing else goes on it.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup

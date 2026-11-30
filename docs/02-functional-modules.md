@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.29 — approved 2026-11-28** · Owner: @Alex
+**Version 1.30 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.29, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.30, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -106,6 +106,7 @@ These rules apply to every module and are not repeated in module sections.
 | SHL-F11 | **Full backup** (D112): in Settings, export everything (teams and preferences) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. | 2 |
 | SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
+| SHL-F14 | **The wax tablet** (D120): at the ATRIUM, a small wax tablet with one line while a CIRCUS team opened in LEGIO is left unsaved (CIR-F05): the player, the event and the round, with "Open in LEGIO" and "Wipe", framed by Arcanine in a fixed text. Only the latest unsaved team; it expires one week after it was opened. Not shown when there is no draft. | 3 |
 
 ### Rules
 
@@ -115,11 +116,12 @@ These rules apply to every module and are not repeated in module sections.
 - No copyrighted music is ever used, published or committed, including Pokémon songs (D80).
 - **Utility pages stay plain** (D112): Settings, About and the not-found page use the academy's fonts and colors, with no Latin inscription, no presenter and no lore.
 - Settings is private: it shows only the visitor's own preferences and data (D97).
+- **The wax tablet** (D120) holds only the latest CIRCUS team left unsaved: never site news, work from other halls or reminders of saved teams. It never pushes the doors aside: they stay the entrance's main content.
 - **The upcoming-generation page** (D118) is not a hall and has no menu entry: it is reached only through its announcement at the ATRIUM, or its address. Official reveals only, never leaks. Rillaboom's notices stay for competitive events (D119).
 
 ### Data
 
-Reads the search index (DAT-F10), the list of halls with their phases and the current phase (D115); for SHL-F13, the Pokédex records with the status *revealed* and the reveal data (source open, Q96). Stores the preferences in the browser; from Phase 2, Settings reads and writes the teams for the full backup (SHL-F11).
+Reads the search index (DAT-F10), the list of halls with their phases and the current phase (D115); for SHL-F13, the Pokédex records with the status *revealed* and the reveal data (source open, Q96). Stores the preferences in the browser; from Phase 2, Settings reads and writes the teams for the full backup (SHL-F11); from Phase 3, the ATRIUM reads the CIRCUS draft for the wax tablet (SHL-F14, D120).
 
 ### Connections
 
@@ -133,6 +135,7 @@ Hosts every hall. Global search links into M2.
 - **SHL-F05** *Given* Día is active, *then* the switch shows Solrock and its label says "Cambiar a Noche"; *when* I press it, *then* Noche applies, Lunatone shows, and the choice is remembered. *Given* official images are off, *then* the switch shows the plain sun or moon and works the same way.
 - **SHL-F12** *Given* the current phase is 1 and LEGIO opens in Phase 2, *then* the crew stands at LEGIO's door and its line says it is almost finished; *given* the FORUM (Phase 6), *then* its line says there is only ground for now; every closed door still shows its phase as text. *Given* official images are off, *then* the crew shows the original fallback and the lines are unchanged.
 - **SHL-F13** *Given* a new generation has been announced and has not released, *then* the ATRIUM shows Gothitelle's announcement, and it opens the page with every revealed Pokémon showing only what was officially revealed. *Given* the generation has released, *then* the announcement is gone and those Pokémon are normal Pokédex entries, with nothing moved.
+- **SHL-F14** *Given* I open a team from the CIRCUS in LEGIO and leave without saving it, *when* I go to the ATRIUM, *then* the tablet shows that team with "Open in LEGIO" and "Wipe", and "Open in LEGIO" opens it with any changes I made. *Given* I save it, *then* no tablet appears. *Given* I then open a second CIRCUS team and leave it unsaved, *then* only the second is on the tablet. *Given* a week has passed since it was opened, or I wipe it, *then* the tablet is gone. *Given* there is no draft, *then* the ATRIUM shows no tablet.
 - **SHL-F07** *Given* I open a URL that doesn't exist, *then* I see the not-found page in my language, with a link to the entrance.
 - **SHL-F10** *Given* I change the theme in Settings, *then* the header's theme switch shows the same choice and it is remembered. *Given* I choose "clear local data" and confirm, *then* every preference returns to its default and, from Phase 2, every team is removed; *if* I cancel, nothing changes.
 - **SHL-F11** *Given* two teams and a chosen language, *when* I export from Settings and import the file in another browser, *then* both teams and the language are restored.
@@ -619,7 +622,7 @@ Private messages, image uploads, custom avatars, real-time chat, email notificat
 | CIR-F02 | **The event panel.** Beside the player: the event's name, dates, place, game, regulation and division, the winner when known, and links to the official results and to community sources for the full standings. | 3 |
 | CIR-F03 | **Past replays.** A row of recorded matches to choose from, mainly the top cut and finals of past Internationals and Worlds, grouped by season; choosing one loads it in the player and updates the panel. | 3 |
 | CIR-F04 | **Both teams beside the replay** (D103). The two players' open team lists, shown beside the video and never over it: species, ability, item and moves, plus Tera Type in Scarlet and Violet events. Each Pokémon links to its Pokédex entry. Source linked. | 3 |
-| CIR-F05 | **Open in LEGIO.** Each team opens in LEGIO with one click as a new, unsaved team: Free format with warnings for teams from earlier games (D27, D32); spreads, missing from the lists, get defaults marked as such. Nothing is saved until I save it. | 3 |
+| CIR-F05 | **Open in LEGIO.** Each team opens in LEGIO with one click as a new, unsaved team: Free format with warnings for teams from earlier games (D27, D32); spreads, missing from the lists, get defaults marked as such. Nothing goes into the team library until I save it; until then it is kept as a draft for one week, only the latest, and the ATRIUM's wax tablet reminds me of it (SHL-F14, D120). | 3 |
 | CIR-F06 | **The season's top players.** A short list, about the top ten of the Masters Championship Points standings: name, country and points, with the date of the standings and a link to the official standings. | 3 |
 | CIR-F07 | **The herald's notices** (D105). Rillaboom announces the big events, from the dates in the data: before and during an event, the CIRCUS door at the ATRIUM shows the event and when it airs; while it is live, a small notice that can be dismissed appears in every hall and leads to the CIRCUS. | 3 |
 
@@ -634,17 +637,17 @@ Private messages, image uploads, custom avatars, real-time chat, email notificat
 
 ### Data
 
-Reads the tournaments file (DAT-F16). Stores nothing, apart from a dismissed herald notice in the browser.
+Reads the tournaments file (DAT-F16). Stores only a dismissed herald notice and, through LEGIO, the latest team left unsaved as a draft (D120), both in the browser.
 
 ### Connections
 
-Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. From Phase 7 Rillaboom is also the assistant's voice here (M8, D82).
+Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. A team left unsaved is remembered on the ATRIUM's wax tablet (SHL-F14, D120). From Phase 7 Rillaboom is also the assistant's voice here (M8, D82).
 
 ### Acceptance criteria (outline)
 
 - **CIR-F01** *Given* I open the CIRCUS, *then* no request goes to YouTube until I press play, and the video then plays in the embedded player.
 - **CIR-F04** *Given* a replay, *then* both players' teams are shown beside the video, and no element covers the player.
-- **CIR-F05** *Given* a team from a Scarlet and Violet event, *when* I open it in LEGIO, *then* it opens unsaved in the Free format, with warnings for anything not available in the current game and its spreads marked as defaults.
+- **CIR-F05** *Given* a team from a Scarlet and Violet event, *when* I open it in LEGIO, *then* it opens unsaved in the Free format, with warnings for anything not available in the current game and its spreads marked as defaults; *if* I leave without saving, *then* it is kept as the draft shown on the ATRIUM's wax tablet (SHL-F14).
 - **DAT-F16** *Given* a replay in the tournaments file with only one team list, *then* the pipeline stops and names the replay.
 - **CIR-F07** *Given* an event's broadcast times include now, *when* I open any hall, *then* I see the herald's notice, and once dismissed it stays dismissed for that event.
 

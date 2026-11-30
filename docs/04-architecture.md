@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.19 — approved 2026-11-27** · Owner: @Alex
+**Version 1.20 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.19, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.20, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -268,6 +268,7 @@ Parameterized routes list their IDs at build time with `getPrerenderParams`, rea
 - Persistent storage is requested on first save (D43).
 - **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams and, from the full backup in Settings, the preferences. Importing a file without preferences restores the teams only.
 - Preferences (language, theme, dismissed presenters, **active team ID**) use localStorage through a `PreferencesService`, with safe defaults if storage is unavailable. If the stored active team no longer exists, no team is active.
+- **The CIRCUS draft** (D120, Phase 3): the latest CIRCUS team left unsaved, with its event, player, round and the date it was opened, as one localStorage entry through a `DraftService` in `core/`, outside the team library and its schema. Opening another CIRCUS team replaces it; it is removed when the team is saved, wiped, a week old (checked on read) or local data is cleared. It is not part of the backup.
 
 ## 11. Testing
 
@@ -500,6 +501,7 @@ Approved in review on 2026-11-04.
 | — | D112 | Settings: `halls/settings/` and a `/settings` route; it reads and writes through `PreferencesService` and `TeamRepository`, never storage directly; the backup format gains the preferences |
 | — | D114 | The root page's fallback language is English; Spanish stays the source language of the build |
 | — | D115 | The list of halls in `core/` gives each hall's phase; one current-phase constant, updated at each release, lets the entrance place the crew and choose each closed door's line |
+| — | D120 | `DraftService` in `core/` keeps the latest unsaved CIRCUS team as one localStorage entry with its opening date; LEGIO writes it, the ATRIUM reads it for the wax tablet (section 10) |
 
 ## Sources
 

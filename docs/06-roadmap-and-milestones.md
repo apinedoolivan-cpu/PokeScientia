@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.26 — approved 2026-11-28** · Owner: @Alex
+**Version 1.27 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.26, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.27, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -360,7 +360,7 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 - [ ] **M3.6 — Threat list** (STR-F21): the most-used threats against the active team, with "Calcular" on each row.
 - [ ] **M3.7 — Teams meet the metagame** (CMP-F05, CMP-F12, CMP-F15, STR-F15, STR-F16): benchmarks, one against many, your team in the metagame, fill from common set.
 - [ ] **M3.8 — CIRCUS data** (DAT-F16, D104) · ~6–10 h: the tournaments file in `pipeline/manual/` and its validation; the current season's Internationals and Worlds, with the top cut replays and both team lists for each, and the top players; check how a live broadcast is embedded (the live video's ID by hand, or a channel-level live address).
-- [ ] **M3.9 — CIRCUS** (CIR-F01 to CIR-F07, D102, D103, D105) · ~10–14 h: the page with the player (privacy-enhanced, loaded on click), the event panel, the replay row, both teams beside each replay with "open in LEGIO", the season's top players; Rillaboom in the hall header and its event notices at the ATRIUM and in every hall. Design review of the page (design §14).
+- [ ] **M3.9 — CIRCUS** (CIR-F01 to CIR-F07, SHL-F14, D102, D103, D105, D120) · ~11–15 h: the page with the player (privacy-enhanced, loaded on click), the event panel, the replay row, both teams beside each replay with "open in LEGIO", the season's top players; Rillaboom in the hall header and its event notices at the ATRIUM and in every hall; the draft of a team left unsaved and the wax tablet at the ATRIUM (SHL-F14, D120). Design review of the page (design §14).
 - [ ] **M3.10 — Stretch** (CMP-F06, CMP-F13): trends and the formula explainer.
 - [ ] **M3.11 — Close Phase 3** and tag `v0.4.0`.
 
@@ -449,4 +449,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D113 | The theme switch is built in M0.6 with a plain sun and moon, and gets its Solrock and Lunatone sprites in M0.7, once the image service exists. |
 | D115 | The builders are built with the ATRIUM in M0.7; at each release the current-phase value is updated, which moves the crew and changes the lines. |
 | D117 | Aegislash's bookend is built with the bookcase in M1.5. |
+| D120 | The CIRCUS draft and the ATRIUM's wax tablet are built with the CIRCUS in M3.9 (about 1 h more). |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

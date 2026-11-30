@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.25 — approved 2026-11-28** · Owner: @Alex
+**Version 1.26 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.25, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.26, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -75,6 +75,15 @@ Strategy and information get more halls than spectacle, on purpose: battles are 
 | Further away | «De momento, aquí solo hay terreno. Paciencia.» | "For now, there's only ground here. Be patient." |
 
 The lines are drafts, written in full when the ATRIUM is built. No Gurdurr: its steel beam is industrial, and timber and concrete are the Roman materials. The crew is not a presenter; when every hall is built it leaves the doors, and About may credit it.
+
+**The wax tablet (D120).** When a team from the CIRCUS was opened in LEGIO and left unsaved, a small wax tablet (*tabula cerata*, the Romans' notebook, written with a stylus and wiped to reuse) appears at the entrance. It never competes with the doors, which stay the page's main content; its exact place is settled when it is built (M3.9). It holds one line, framed by Arcanine:
+
+| Part | Example (es) | Example (en) |
+| --- | --- | --- |
+| The line | «Te dejaste algo en la puerta: el equipo de [jugador] en [torneo], sin guardar.» | "You left something at the door: [player]'s team from [event], unsaved." |
+| Actions | «Abrir en Equipos» · «Borrar» | "Open in Teams" · "Wipe" |
+
+The texts are drafts, written in full when it is built. The tablet is only shown while the draft exists (the latest one, for a week). The line is plain text for screen readers; the tablet is its decorative surface. Wiping it plays a short smoothing of the wax, or nothing with reduced motion.
 
 ### Navigation pattern (Proposal DP-1)
 
@@ -482,7 +491,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D99 | The ARMAMENTARIUM: the BIBLIOTHECA's room for items, with cabinets by category; no menu entry and no presenter of its own (Mew presents it) (section 8). Revised by D110: a book, not a room. |
 | D100 | Every item is shown: battle items with the full page, the rest with encyclopedic data; the list opens on items available in the current game (section 8). Revises D31. |
 
-### Approved (2026-11-24 to 2026-11-28)
+### Approved (2026-11-24 to 2026-11-30)
 
 | ID | Decision |
 | --- | --- |
@@ -501,6 +510,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D117 | Aegislash as the ARMAMENTARIUM's bookend, switching to Blade Forme when the book is taken (section 8). |
 | D118 | The upcoming-generation page: shown only before a new generation releases, reached through an announcement at the ATRIUM; not a hall (section 7). |
 | D119 | Gothitelle presents and announces the upcoming-generation page, with a draft personality; Rillaboom announces only competitive events (section 7). |
+| D120 | The wax tablet: one line at the ATRIUM for the latest CIRCUS team left unsaved, framed by Arcanine, expiring after a week (section 3). |
 
 ### Proposals awaiting approval
 

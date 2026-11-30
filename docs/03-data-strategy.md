@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.11 — approved 2026-11-28** · Owner: @Alex
+**Version 1.12 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.11, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.12, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -12,6 +12,7 @@ Version 1.11, approved. Defines where every piece of data comes from, under whic
 - Version 1.5 adds PokéPaste (D95) as an external service for importing and exporting teams. It is not a data source: it carries the user's own teams, only when the user asks.
 - Version 1.7 adds official tournaments for the CIRCUS (D104), in section 15: hand-curated results and team lists, and videos embedded from Pokémon's YouTube channel.
 - Version 1.11 adds revealed Pokémon for the upcoming-generation page (D118), in section 19, and a risk for a new generation.
+- Version 1.12 adds the CIRCUS draft (D120) to browser storage, in section 10.
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
 ## Summary
@@ -221,6 +222,7 @@ Stat formulas (both systems and the converter, DS-3) are written by us, because 
 | --- | --- | --- |
 | Language, theme, dismissed presenters | localStorage | Tiny values, read on startup |
 | Teams (STR-F01, STR-F14) | IndexedDB, through **Dexie** (Apache-2.0) | Structured, large, asynchronous; Dexie makes it simple |
+| The CIRCUS draft (D120, Phase 3) | localStorage | One small team, temporary: the latest CIRCUS team left unsaved, kept a week, outside the team library and the backup |
 | Pokédex data for offline use | Service worker cache | Later, optional |
 
 **DS-8, approved as D43:** adopt this split, and ask the browser for persistent storage so teams aren't cleared under storage pressure. Backup export (STR-F07) remains the safety net. This closes Q26.
