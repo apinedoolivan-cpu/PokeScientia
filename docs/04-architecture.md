@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.20 — approved 2026-11-30** · Owner: @Alex
+**Version 1.21 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.20, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.21, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -217,6 +217,7 @@ Path words are English and identical in both languages (D17). Hall names and Lat
 | `/items`, `/items/:id` | ARMAMENTARIUM: every item, a book of the BIBLIOTHECA (D99, D100, D110); berry pages too | Prerendered, every ID |
 | `/berries` | HERBARIUM: the book of berries (D111); each berry's page stays at `/items/:id` | Prerendered |
 | `/legendaries` | PANTHEON: Legendary, Mythical, Ultra Beast and Paradox Pokémon, a book of the BIBLIOTHECA (D108–D110) | Prerendered |
+| `/pokedex/compare/:id/:otherId` | Two books open: two Pokémon compared (D123, Phase 2) | Shell prerendered; content in the browser (too many pairs to prerender) |
 | `/types` | Type chart | Prerendered |
 | `/teams`, `/teams/:teamId` | LEGIO: team library and editor (Phase 2) | Shell prerendered; content in the browser (teams live in IndexedDB) |
 | `/calculator` | ABACUS: calculator (Phase 3) | Prerendered shell |
@@ -266,9 +267,10 @@ Parameterized routes list their IDs at build time with `getPrerenderParams`, rea
 - Database schema has a **version number**; each change adds a migration so saved teams survive updates.
 - Every team stores its format (STR-F17) and stat system (STR-F18), plus an optional author and notes (STR-F25).
 - Persistent storage is requested on first save (D43).
-- **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams and, from the full backup in Settings, the preferences. Importing a file without preferences restores the teams only.
+- **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams and, from the full backup in Settings, the marks (D121) and the preferences. Importing a file without preferences restores the teams only.
 - Preferences (language, theme, dismissed presenters, **active team ID**) use localStorage through a `PreferencesService`, with safe defaults if storage is unavailable. If the stored active team no longer exists, no team is active.
 - **The CIRCUS draft** (D120, Phase 3): the latest CIRCUS team left unsaved, with its event, player, round and the date it was opened, as one localStorage entry through a `DraftService` in `core/`, outside the team library and its schema. Opening another CIRCUS team replaces it; it is removed when the team is saved, wiped, a week old (checked on read) or local data is cleared. It is not part of the backup.
+- **Marks** (D121, Phase 1): the user's marked pages and notes, as one localStorage entry through a `MarksService` in `core/`, keyed by the page's kind and stable ID (`pokemon:ninetales-alola`, `item:choice-scarf`). Notes are plain text, at most 200 characters, never rendered as HTML (guideline 10).
 
 ## 11. Testing
 
@@ -502,6 +504,7 @@ Approved in review on 2026-11-04.
 | — | D114 | The root page's fallback language is English; Spanish stays the source language of the build |
 | — | D115 | The list of halls in `core/` gives each hall's phase; one current-phase constant, updated at each release, lets the entrance place the crew and choose each closed door's line |
 | — | D120 | `DraftService` in `core/` keeps the latest unsaved CIRCUS team as one localStorage entry with its opening date; LEGIO writes it, the ATRIUM reads it for the wax tablet (section 10) |
+| — | D121–D123 | `MarksService` in `core/` (localStorage, in the backup); the books' navigation bar is one `ps-book-nav` component reusing the search index and the List view's URL filters; the comparison is a client-rendered `/pokedex/compare/:id/:otherId` route whose "Compare in battle" uses the `/calculator` query parameters (sections 3, 10) |
 
 ## Sources
 

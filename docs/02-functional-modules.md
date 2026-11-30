@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.30 — approved 2026-11-30** · Owner: @Alex
+**Version 1.31 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.30, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.31, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -103,7 +103,7 @@ These rules apply to every module and are not repeated in module sections.
 | SHL-F08 | **Presenter area** in each hall (X-10). | 0 |
 | SHL-F09 | **Music** (D80). A small control in the header: play or pause, volume, track name. Off by default and remembered (X-14); files load only when played. Only free-licensed tracks in a style that fits the academy or Pokémon, credited on About; optionally a different track per hall. | 1 |
 | SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), and restoring dismissed presenter introductions. **Clear local data**, after a confirmation that says what will be removed. | 1 |
-| SHL-F11 | **Full backup** (D112): in Settings, export everything (teams and preferences) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. | 2 |
+| SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks and preferences, D121) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. | 2 |
 | SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
 | SHL-F14 | **The wax tablet** (D120): at the ATRIUM, a small wax tablet with one line while a CIRCUS team opened in LEGIO is left unsaved (CIR-F05): the player, the event and the round, with "Open in LEGIO" and "Wipe", framed by Arcanine in a fixed text. Only the latest unsaved team; it expires one week after it was opened. Not shown when there is no draft. | 3 |
@@ -137,7 +137,7 @@ Hosts every hall. Global search links into M2.
 - **SHL-F13** *Given* a new generation has been announced and has not released, *then* the ATRIUM shows Gothitelle's announcement, and it opens the page with every revealed Pokémon showing only what was officially revealed. *Given* the generation has released, *then* the announcement is gone and those Pokémon are normal Pokédex entries, with nothing moved.
 - **SHL-F14** *Given* I open a team from the CIRCUS in LEGIO and leave without saving it, *when* I go to the ATRIUM, *then* the tablet shows that team with "Open in LEGIO" and "Wipe", and "Open in LEGIO" opens it with any changes I made. *Given* I save it, *then* no tablet appears. *Given* I then open a second CIRCUS team and leave it unsaved, *then* only the second is on the tablet. *Given* a week has passed since it was opened, or I wipe it, *then* the tablet is gone. *Given* there is no draft, *then* the ATRIUM shows no tablet.
 - **SHL-F07** *Given* I open a URL that doesn't exist, *then* I see the not-found page in my language, with a link to the entrance.
-- **SHL-F10** *Given* I change the theme in Settings, *then* the header's theme switch shows the same choice and it is remembered. *Given* I choose "clear local data" and confirm, *then* every preference returns to its default and, from Phase 2, every team is removed; *if* I cancel, nothing changes.
+- **SHL-F10** *Given* I change the theme in Settings, *then* the header's theme switch shows the same choice and it is remembered. *Given* I choose "clear local data" and confirm, *then* every preference returns to its default, every mark is removed (D121) and, from Phase 2, every team is removed; *if* I cancel, nothing changes.
 - **SHL-F11** *Given* two teams and a chosen language, *when* I export from Settings and import the file in another browser, *then* both teams and the language are restored.
 - **SHL-F09** *Given* a first visit, *then* no music plays. *When* I press play and reload the page, *then* the music control remembers my choice and volume, and plays only after I interact with the page (browsers block sound before that).
 - **X-15** *Given* the official-images setting is off, *when* I open any page, *then* every Pokémon image shows the original fallback and nothing breaks.
@@ -236,6 +236,9 @@ Live querying of external APIs from the browser (A4); data for spin-off games; a
 | ARC-F16 | **Category label** (D109, D110): a bookmark on the entry of every Pokémon with a category ("Legendario · Restringido", "Singular"…), linking to its PANTHEON group, with a short note where the lore differs from the label. | 1 |
 | ARC-F17 | **The HERBARIUM** (D111): the book of berries, in chapters by battle use, opening on all berries; each berry page a two-page spread (names, flavours, firmness, size; battle effect, Natural Gift, Fling, availability in the current game), with bookmarks for its functions and, from Phase 3, "commonly used". | 1 |
 | ARC-F18 | **Aegislash bookend** (D117): Aegislash in Shield Forme as the bookend of the ARMAMENTARIUM on the shelf; when the book is taken, it switches briefly to Blade Forme. Decorative only. | 1 |
+| ARC-F19 | **Your marks** (D121): mark any page of any book (a Pokémon or form, a move, an ability, an item, a berry), with an optional note of up to 200 characters; the mark shows as the ribbon sewn into the book's spine; "My marks" is a filter of the List view across every book, showing each note. Stored in the browser; in the full backup from Phase 2. | 1 |
+| ARC-F20 | **Navigation bar** (D122): on every page of the *Historia Naturalis*, previous and next in National Pokédex order (ARC-F05) with number and name, a search box that jumps to a Pokémon of the book by name or number, and the List view's filters (type, generation, category), which open the List view already filtered. One row on phones. | 1 |
+| ARC-F21 | **Two books open** (D123): "Compare" on an entry, then a second Pokémon; each is condensed into one page, side by side: header, base stats with each difference marked, type effectiveness with the differences marked, abilities; a form selector on each side; stacked on phones. "Compare in battle" opens ABACUS's matchup grid (CMP-F07) with both, from Phase 3. | 2 |
 
 ### Entry sections (ARC-F03)
 
@@ -256,15 +259,17 @@ Live querying of external APIs from the browser (A4); data for spin-off games; a
 - Display names follow the active language; links always use English IDs (D17).
 - New sections can be added to the entry without changing existing ones (R16).
 - **Every section of the BIBLIOTHECA is a book** (D110): opened the same way, with chapters, thumb index and the List view; labels are bookmarks.
+- **Marks are not labels** (D121): a user's mark is the ribbon in the spine, private and shown only to that user; labels are tabs on the page edge, the same for everyone. Notes are plain text, never rendered as HTML (D98).
+- **The comparison states facts, never a verdict** (D123): no "better" or "winner"; the battle side is ABACUS's.
 - **Category labels come from the competitive data** (D109), never from the games' legendary flag; one label per Pokémon. Mythical is never shown as a kind of Legendary.
 
 ### Data
 
-Reads DAT-F01 to DAT-F08, DAT-F10, DAT-F13, DAT-F14, DAT-F19 and DAT-F20; from Phase 3, usage data (DAT-F12) and VGC usage history (DAT-F15). Writes nothing.
+Reads DAT-F01 to DAT-F08, DAT-F10, DAT-F13, DAT-F14, DAT-F19 and DAT-F20; from Phase 3, usage data (DAT-F12) and VGC usage history (DAT-F15). Writes only the user's marks and notes, in the browser (ARC-F19, D121).
 
 ### Connections
 
-Global search (M0) links here. ARC-F11 sends a Pokémon to the teams hall, LEGIO (M3). M4 adds the competitive section (ARC-F12).
+Global search (M0) links here. ARC-F11 sends a Pokémon to the teams hall, LEGIO (M3). M4 adds the competitive section (ARC-F12) and receives the two Pokémon of a comparison in its matchup grid (ARC-F21, CMP-F07). Marks join the full backup in Settings (SHL-F11).
 
 ### Acceptance criteria
 
@@ -281,13 +286,16 @@ Global search (M0) links here. ARC-F11 sends a Pokémon to the teams hall, LEGIO
 - **ARC-F10** *Given* I pick Water and Ground as defending types, *then* Grass shows ×4 and Electric shows ×0.
 - **ARC-F13** *Given* the Gengar entry (Ghost/Poison), *then* its header shows tier B with the note that it is the site's own assessment. *Given* Alolan Ninetales (Ice/Fairy), *then* it shows tier D, while standard Ninetales (Fire) shows tier B.
 - **ARC-F14** *Given* the Incineroar entry, *then* the competitive section shows Doubles: DOU (Generation 9), and its Singles tiers, credited to Smogon. *Given* Mega Kangaskhan, *then* Doubles shows DUber (Generation 7). *Given* a Pokémon not legal in Champions (e.g. Amoonguss in the 2026-11 data), *then* its Champions tier shows "—". *Given* Charizard's entry, *when* I select Mega Charizard Y, *then* the Mega's own values are shown.
+- **ARC-F19** *Given* I mark Incineroar with the note "¿Fake Out en Champions?" and Choice Scarf with no note, *when* I reload and choose "My marks" in the List view, *then* both appear, Incineroar with its note; the ribbon shows on both pages and no label changes. *When* I remove a mark, *then* it leaves the list.
+- **ARC-F20** *Given* Charmander's page, *then* the bar shows previous #003 Venusaur and next #005 Charmeleon; *when* I type "25" or "Pikachu" in its box, *then* Pikachu's page opens; *when* I choose Fire in its filters, *then* the List view opens filtered by Fire, with the filter in the URL.
+- **ARC-F21** *Given* Charizard's entry, *when* I compare it with Blastoise, *then* both appear on one page each, side by side, Speed shows Charizard +22, and Rock ×4 is marked only on Charizard; *when* I select Mega Charizard Y on the left, *then* only the left side changes; *when* I close the comparison, *then* Charizard's spread returns. (Phase 3) *When* I choose "Compare in battle", *then* ABACUS's matchup grid opens with both.
 - **ARC-F12** (Phase 3) *Given* usage data is loaded, *then* the VGC part shows the current rank and percentage and the best VGC record with format and month, each naming its source and period; a Pokémon never used in VGC shows "Sin registro VGC".
 
 **Testing approach:** unit tests for type effectiveness and filtering logic; end-to-end tests for list, entry, form switch and detail pages in both languages; prerender check that every entity page is generated.
 
 ### Out of scope (for now)
 
-Pokédex flavor text, locations and encounter data (for Pokémon and for items), sprites from every game, cries, and side-by-side comparison of Pokémon. Any of them can be added later as a new entry section (R16).
+Pokédex flavor text, locations and encounter data (for Pokémon and for items), sprites from every game and cries. Comparing two Pokémon was here until D123 (ARC-F21). Any of them can be added later as a new entry section (R16).
 
 ---
 

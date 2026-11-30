@@ -6,6 +6,21 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-11-30 · The BIBLIOTHECA review (D121–D123)
+
+- **Done:**
+  - Checked that commit `567dda5` matches the files sent.
+  - Continued the hall-by-hall review with the BIBLIOTHECA. Set aside: "similar species" (weak), and previous and next following a filtered list (National order is what a book's reader expects).
+  - Decided D121: marks on any page of any book with an optional note, shown as the ribbon sewn into the spine (not a label tab), listed by a "My marks" filter; in the backup. ARC-F19, Phase 1.
+  - Decided D122: a navigation bar on every page of the *Historia Naturalis*: previous and next with number and name, a search box inside the book, and the List view's filters. ARC-F20, Phase 1.
+  - Decided D123: two books open, comparing two Pokémon's facts one page each, with "Compare in battle" opening ABACUS's matchup grid from Phase 3; kept out of LEGIO, which analyses the team as a whole. ARC-F21, Phase 2. Removed from the out-of-scope list.
+  - New milestones M1.14 and M2.11; the phases close with M1.15 and M2.12.
+  - Docs updated: vision v1.42, modules v1.31, data strategy v1.13, architecture v1.21, design v1.27, roadmap v1.28, CLAUDE.md.
+- **Next:** the same review for LEGIO. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber.
+
+---
+
 ## 2026-11-30 · The ATRIUM's wax tablet (D120)
 
 - **Done:**

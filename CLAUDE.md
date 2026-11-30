@@ -66,6 +66,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   *revealed*; official reveals only. Rillaboom announces only competitive events. Name, phase and data source open (Q96).
 - BIBLIOTHECA (D110): one bookcase of three shelves (*Historia Naturalis*, appendices, other books); every section is a
   book opened the same way (codex, chapters, thumb index, List view); no rooms or doors; labels are bookmarks.
+  Your marks (D121): any page, optional note, the ribbon in the spine, a "My marks" List filter. Navigation bar
+  (D122): previous/next in National order, a search box inside the book, the List filters. Two books open (D123,
+  Phase 2): two Pokémon compared, one page each, facts only; "Compare in battle" opens ABACUS (Phase 3).
 - Items (D99–D101): the ARMAMENTARIUM, a book of the BIBLIOTHECA (no menu entry, Mew presents it), shows every
   item from PokéAPI; battle items (those in Showdown's data) get the full page, with availability in the current game
   from the Champions mod. Opens on items available in the current game. LEGIO marks and warns about unavailable items.

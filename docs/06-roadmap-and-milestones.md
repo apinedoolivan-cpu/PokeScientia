@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.27 — approved 2026-11-30** · Owner: @Alex
+**Version 1.28 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.27, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.28, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -44,8 +44,8 @@ A milestone is done when all of these hold:
 | Phase | Hall(s) | Goal | Milestones | Rough effort | Tag |
 | --- | --- | --- | --- | --- | --- |
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 60–90 h | `v0.1.0` |
-| 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 14 | 89–142 h | `v0.2.0` |
-| 2 | LEGIO | Team building and analysis; the active team | 10 | 65–100 h | `v0.3.0` |
+| 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
+| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA | 12 | 70–108 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team, then metagame and fundamentals, then official competition | 11 | 95–151 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing, animated stage, real match | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
@@ -170,7 +170,8 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M1.11 — Music and Settings
 - [ ] M1.12 — The PANTHEON
 - [ ] M1.13 — The HERBARIUM
-- [ ] M1.14 — Close Phase 1
+- [ ] M1.14 — Marks and the navigation bar
+- [ ] M1.15 — Close Phase 1
 
 ### M1.1 — Pokédex list · ~6–10 h
 
@@ -260,7 +261,14 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 **Done when:** ARC-F17 acceptance criterion passes in both languages.
 
-### M1.14 — Close Phase 1 · ~4–6 h
+### M1.14 — Marks and the navigation bar · ~6–9 h
+
+- Marks and notes on every book's pages, the ribbon in the spine, and the "My marks" filter of the List view (ARC-F19, D121), through `MarksService`.
+- The navigation bar on the *Historia Naturalis*: previous and next with number and name, the search box inside the book (on the search index from M1.9) and the filters (ARC-F20, D122).
+
+**Done when:** ARC-F19 and ARC-F20 acceptance criteria pass in both languages, with keyboard and on a phone.
+
+### M1.15 — Close Phase 1 · ~4–6 h
 
 - End-to-end tests for the Pokédex flows; performance check of a large list and an entry; data refresh if a new regulation is out (section 10); tag `v0.2.0`.
 
@@ -280,7 +288,8 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M2.8 — From the Pokédex to the legion
 - [ ] M2.9 — The active team
 - [ ] M2.10 — PokéPaste and the team sheet
-- [ ] M2.11 — Close Phase 2
+- [ ] M2.11 — Two books open
+- [ ] M2.12 — Close Phase 2
 
 ### M2.1 — Stat formulas and converter · ~6–8 h
 
@@ -342,7 +351,14 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 **Done when:** STR-F23, STR-F24 and STR-F25 acceptance criteria pass, with PokéPaste replaced by recorded responses in tests; STR-F26's too if it is built here.
 
-### M2.11 — Close Phase 2 · ~4–6 h
+### M2.11 — Two books open · ~5–8 h
+
+- "Compare" on an entry, the client-rendered `/pokedex/compare/:id/:otherId` route, the two condensed pages with the differences marked and a form selector on each side, stacked on phones (ARC-F21, D123). "Compare in battle" waits for M3.2.
+- Marks join the full backup (SHL-F11, D121) if M2.3 didn't include them.
+
+**Done when:** ARC-F21 acceptance criteria pass, except "Compare in battle".
+
+### M2.12 — Close Phase 2 · ~4–6 h
 
 - End-to-end tests for building, importing (text and PokéPaste link), exporting and reloading a team, and for keeping the active team across halls and reloads; tag `v0.3.0`.
 
@@ -353,7 +369,7 @@ Medium detail; specified fully when Phase 2 closes.
 The phase starts with the calculator and the owner's own team (R20, D69), which needs no usage data. The CIRCUS closes it (D102): its data is small and static, and it opens teams in LEGIO.
 
 - [ ] **M3.1 — ABACUS with your team** (CMP-F03, CMP-F04, STR-F22, D42): the calculator with all 16 rolls and KO chances; the active team's members one click away; "Calcular" from LEGIO.
-- [ ] **M3.2 — ABACUS analysis** (CMP-F07 to CMP-F11, CMP-F14): matchup grid, scenarios, roll chart, combined damage, accuracy-adjusted chances, one against the team.
+- [ ] **M3.2 — ABACUS analysis** (CMP-F07 to CMP-F11, CMP-F14): matchup grid, scenarios, roll chart, combined damage, accuracy-adjusted chances, one against the team; "Compare in battle" from the BIBLIOTHECA's comparison into the matchup grid (ARC-F21, D123).
 - [ ] **M3.3 — Usage data pipeline** (DAT-F12, DAT-F15, D41, D83): confirm Smogon's file format and the archive's extent, add current usage and the VGC usage history to the pipeline.
 - [ ] **M3.4 — ATHENAEUM** (CMP-F01, CMP-F02, ARC-F12): usage overview and common sets in entries; the VGC part of the competitive section (ARC-F12, ARC-F14).
 - [ ] **M3.5 — Fundamentals** (CMP-F16 to CMP-F18, DAT-F18, D106, D107) · ~10–16 h: the ten fundamentals texts in both languages and their validation; the fundamentals pages with their live part; roles on usage pages; the glossary page, and tooltips linked to the fundamentals pages. Design review of the ATHENAEUM's two sides (design §14).
@@ -450,4 +466,6 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D115 | The builders are built with the ATRIUM in M0.7; at each release the current-phase value is updated, which moves the crew and changes the lines. |
 | D117 | Aegislash's bookend is built with the bookcase in M1.5. |
 | D120 | The CIRCUS draft and the ATRIUM's wax tablet are built with the CIRCUS in M3.9 (about 1 h more). |
+| D121, D122 | Marks and the books' navigation bar are built in Phase 1 (M1.14, about 6–9 h), after the global search; Phase 1 closes with M1.15. Marks join the full backup in Phase 2. |
+| D123 | Two books open is built in Phase 2 (M2.11, about 5–8 h); "Compare in battle" in M3.2 with the matchup grid; Phase 2 closes with M2.12. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

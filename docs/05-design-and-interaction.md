@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.26 — approved 2026-11-30** · Owner: @Alex
+**Version 1.27 — approved 2026-11-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.26, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.27, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -279,6 +279,7 @@ Ideas kept open: a **daily riddle** by Delphox (Q89), and a **hint mode** in eve
 - **One bookcase, three shelves** (D110): the *Historia Naturalis* on the top shelf, the appendices below it, the other books on the third. Every section is a book, opened the same way: codex, chapters, thumb index, page turns, and the List view always available. There are no rooms or doors in the library.
 - **The bookend (D117):** at the end of the third shelf, **Aegislash** in Shield Forme holds up the ARMAMENTARIUM. When the book is taken, it switches to Blade Forme for a moment, as if standing guard, then back (a swap without movement with reduced motion). Decorative only: no text, empty alt text. No other book has a bookend.
 - **Bookmarks** are the labels, in every book: ribbons on the page edge with a short word ("Restringido", "Resistencia"…), never color alone. Which bookmarks each book carries is settled when it is built.
+- **Your marks (D121)** are different: the **ribbon sewn into the spine**, hanging over the marked page in one colour, private to you. A short note, if you wrote one, opens from the ribbon. Interface words: «Marcar» / "Mark", «Mis marcas» / "My marks" (a filter of the List view).
 - **Scrolls** appear only as ornament (shelf details, chapter title pages), never as the reading format.
 
 ### Views
@@ -299,10 +300,21 @@ A **"Libros / Lista"** switch is always available. The book is for reading; the 
 
 New sections (R16) are added as **extra pages** after the spread, reached by ribbons or links. The first is the **competitive page** (ARC-F14, D83): VGC, then Doubles, then Singles. In the List view the same section appears below the others.
 
+### Two books open (D123)
+
+**"Comparar" / "Compare"** on an entry asks for a second Pokémon. Each one is then condensed from its two pages into **one**, and the two stand side by side, as two books open on the desk:
+
+| Left page | Right page |
+| --- | --- |
+| First Pokémon: image, name, number, types and tier, base stats, type effectiveness, abilities, form selector | Second Pokémon: the same, in the same order |
+
+Each difference is marked on the side it favours ("+15" beside a stat bar; a matchup only one of them resists or is weak to), in words and numbers, never colour alone. No verdict: Mew compares, never ranks. **"Comparar en combate" / "Compare in battle"** (from Phase 3) opens ABACUS's matchup grid with both. On phones the two pages stack. Closing returns to the first Pokémon's spread.
+
 ### Navigation
 
 - **Thumb index:** tabs cut into the page edge, one per book, labelled with Roman numerals and named for screen readers.
-- **Previous / next** buttons, keyboard ← →, and swipe on touch screens.
+- **The navigation bar (D122):** above the spread, `← #005 Charmeleon` · a search box («Buscar en el libro» / "Search the book": name or number) · the filters (type, generation, category), which open the List view already filtered · `#007 Squirtle →`. On phones one row: previous, a search icon that opens the box and the filters, next.
+- **Previous / next** in National Pokédex order, from the bar, keyboard ← →, and swipe on touch screens.
 - **Every page has its own URL** (`/es/pokedex/charizard`), so the book never hides shareable links.
 
 ### Page turn (Proposal DP-5)
@@ -511,6 +523,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D118 | The upcoming-generation page: shown only before a new generation releases, reached through an announcement at the ATRIUM; not a hall (section 7). |
 | D119 | Gothitelle presents and announces the upcoming-generation page, with a draft personality; Rillaboom announces only competitive events (section 7). |
 | D120 | The wax tablet: one line at the ATRIUM for the latest CIRCUS team left unsaved, framed by Arcanine, expiring after a week (section 3). |
+| D121 | Your marks: the ribbon sewn into the spine, with an optional note; never a label tab (section 8). |
+| D122 | The books' navigation bar: previous and next with number and name, a search box inside the book, the List view's filters (section 8). |
+| D123 | Two books open: comparing two Pokémon, one page each, differences marked, no verdict (section 8). |
 
 ### Proposals awaiting approval
 
