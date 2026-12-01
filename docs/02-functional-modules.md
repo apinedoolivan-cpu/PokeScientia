@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.33 — approved 2026-12-01** · Owner: @Alex
+**Version 1.34 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.33, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.34, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -332,6 +332,7 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 | STR-F29 | **Matchups** (D126): tips against a Pokémon or, from Phase 3, a formation, with one of the team's openings recommended; from Phase 3, the threat list (STR-F21) shows the note on that threat's row. | 2 |
 | STR-F30 | **Formation and checklist** (D125): choose the team's formation (optional, one), shown as a label in the library; its checklist of premises, each ticked or not with the member that covers it, and a link to its fundamentals page. No recognition, no change to the analyses. | 3 |
 | STR-F31 | **A spread's reasons** (D128): each member keeps the benchmarks its spread was made for, shown in the editor and on the team sheet as plain lines recalculated with the current spread (a line that no longer holds is marked), with "Optimize again". | 3 |
+| STR-F32 | **Rival teams** (D130): a team saved from the match board keeps its assumed values labelled until edited; an optional "Rival" tag lets the library show the trainer's teams and rivals apart; a rival can be loaded as the opponent against any team. | 3 |
 | STR-F20 | **Active team** (X-12, D68). Choose the active team from the library or the strip; switch or clear it at any time. The strip shows the six Pokémon, opens the team in LEGIO, and offers to create or import a team when none is active. | 2 |
 | STR-F15 | **Benchmarks.** Speed tiers compared against popular threats in the regulation. | 3 |
 | STR-F16 | **Fill from common set.** Fill a slot with a common set from usage data. | 3 |
@@ -395,6 +396,7 @@ Receives Pokémon from M2. Provides the active team to every hall (X-12), above 
 - **STR-F30** (Phase 3) *Given* a team with the formation Trick Room and no member with the move Trick Room, *then* the setter premise is unticked; *when* I add a member with Trick Room, *then* it is ticked and names that member, and no analysis changes.
 - **STR-F24/D126** *Given* a team with a game plan, *when* I open its team sheet, *then* the game plan is hidden until I choose to show it; *when* I export to Showdown text, *then* it is not included.
 - **STR-F31** (Phase 3) *Given* a member whose spread was optimized against two benchmarks, *then* the editor and the team sheet show both lines; *when* I move 8 points out of HP, *then* a line that no longer holds is marked; *when* I choose "Optimize again", *then* ABACUS opens with the same benchmarks.
+- **STR-F32** (Phase 3) *Given* an opponent on the match board, *when* I choose "Save as team" and tag it "Rival", *then* it appears among the rivals in the library with its assumed values labelled; *when* I load it as the opponent for another team, *then* the board shows it unchanged.
 - **STR-F21** (Phase 3) *Given* usage data and an active team, *then* each listed threat shows its set, the best KO chance any member has against it, and its best KO chance against each member. *Given* a threat that no member can KO in two hits and that outspeeds the whole team, *then* it is highlighted.
 - **STR-F22** (Phase 3) *Given* a member with its item, ability, nature, spread and moves, *when* I choose "Calcular", *then* ABACUS opens with that member as the attacker, identical in every value.
 
@@ -434,11 +436,14 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | CMP-F18 | **Glossary page** (D107): every term of the glossary (DAT-F17), searchable, each linking to its fundamentals page when there is one. | 3 |
 | CMP-F19 | **Spread optimizer** (D127): one Pokémon against a list of benchmarks (survive, KO, outspeed, move after under Trick Room), each with its opponent and field, added from any result ("Add as benchmark") or, with usage data, from a threat's common set; finds the smallest spread meeting all of them, and the nature unless fixed; leftover points to a chosen stat; each benchmark's exact result and every assumption shown; when not all can be met, what the best spread meets and what each missing one needs; one benchmark is the reverse calculation; "Apply to member" after confirmation. | 3 |
 | CMP-F20 | **Copy result** (D129): every result copies as the community's standard result line, in English, as produced by `@smogon/calc`. | 3 |
+| CMP-F21 | **The opponent's team** (D130): six quick fields (keyboard only, either language), a pasted Showdown text or PokéPaste link, or any saved team; every value not given comes from the most common set (or a plain default before usage data) and is labelled as assumed; revealed values corrected with one click; "Save as team". | 3 |
+| CMP-F22 | **The match board** (D130): the active team against the opponent's six; for each pair the best attack each way with range and KO chance and who moves first, computed in the background in under a second; one click to the full calculation and back; one field bar for the whole board; an optional match state (current HP, stat changes) kept across reloads until cleared. Works on phones. | 3 |
 
 ### Rules
 
 - Usage data always shows its source, the period it covers and the format.
 - Damage comes from `@smogon/calc` (D42). Combined damage, accuracy adjustments and charts are our own calculations on top of its rolls.
+- **Assumed is always labelled** (D130): on the match board, any value the trainer didn't give (spread, item, ability, moves) is shown as assumed, with where it came from (common set or default).
 - **The optimizer finds, it never judges** (D127): it meets the benchmarks it is given with the smallest spread, by exhaustive search; it never drops a benchmark or decides which are worth having (Q97). Item, ability and moves are never changed. Its result reaches a team only after confirmation.
 - Mechanics are always the current game's (Champions), whatever the team's stat system (D38).
 - Team-based calculations (CMP-F04, CMP-F14, CMP-F15, STR-F21) always use the team's exact values; when a value comes from usage data instead, it is labelled.
@@ -458,6 +463,8 @@ None. Usage data (D41) and the calculator (D42) were decided in the data strateg
 - **CMP-F17** *Given* Incineroar's usage page, *then* it shows the roles Fake Out and Intimidate, each linking to its fundamentals page.
 - **CMP-F19** *Given* Incineroar and the benchmarks "survive Flutter Mane's Moonblast (its common set) at least 94%" and "outspeed base 50 Pokémon with neutral nature and no investment", *then* the optimizer returns the smallest spread meeting both, its nature, and each benchmark's rolls; *when* I fix the nature, *then* it is kept; *given* a third benchmark no spread can meet together with the others, *then* it shows the spread meeting the first two and how many points the third would need, and drops nothing. *Given* any returned spread, *then* no spread with fewer points meets the same benchmarks (checked by brute force in tests).
 - **CMP-F20** *Given* any result, *when* I choose "Copy result", *then* the clipboard holds the same line `@smogon/calc` produces for it.
+- **CMP-F21** *Given* usage data, *when* I type the first letters of six Pokémon, pressing Enter after each, *then* the opponent has six members, each with its most common set and every value labelled as assumed; *when* I set one member's item to Choice Scarf, *then* only that value stops being assumed and the board updates. *Given* an open team list pasted as Showdown text without spreads, *then* items, abilities and moves are kept and the spreads are assumed.
+- **CMP-F22** *Given* an active team and an opponent's six, *then* the board shows 36 pairs with the best attack each way, its range and KO chance, and who moves first, within one second; *when* I turn on Tailwind for my side, *then* the speed order changes across the board; *when* I set an opponent at 60% HP and reload, *then* it is still at 60%.
 - **CMP-F14** *Given* a chosen Pokémon and an active team, *then* every one of its damaging moves shows a damage range and KO chance against each of the six members.
 
 **Testing approach:** comparison tests against the reference calculator for a set of known matchups; unit tests for combined and accuracy-adjusted probabilities; validation tests on the usage data files.

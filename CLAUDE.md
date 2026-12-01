@@ -82,6 +82,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - ABACUS (D127–D129): the spread optimizer works on one Pokémon against benchmarks, each with its own opponent;
   smallest spread by exhaustive search, nature chosen unless fixed; shows what is met and what is missing, never drops
   one. Members keep their spread's reasons. "Copy result" gives the standard result line; no calculation links.
+  Match board (D130): active team against an opponent's six (quick fields, pasted text or a saved team), assumed
+  values labelled, 6×6 board under one second, one field bar, optional match state; rivals saved as LEGIO teams.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup

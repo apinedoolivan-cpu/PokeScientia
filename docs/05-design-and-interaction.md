@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.29 — approved 2026-12-01** · Owner: @Alex
+**Version 1.30 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.29, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.30, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -376,6 +376,10 @@ One page at a time: two tabs, "I · Identidad" and "II · Ciencia", with swipe b
 
 Beside the calculator's two sides, a panel «Objetivos» / "Benchmarks": the list in priority order, each a plain line with its opponent («Aguantar Fuerza Lunar de Flutter Mane · ≥ 94 %»), editable and reorderable; «Añadir como objetivo» / "Add as benchmark" under every result. «Optimizar» / "Optimize" shows, in Metagross's order, the assumptions first, then the spread and nature, then each benchmark with its rolls, and the leftover points. When not all can be met, the met ones are ticked and each missing one says what it needs, in words and numbers. «Aplicar al miembro» / "Apply to member" asks first. «Copiar resultado» / "Copy result" sits beside every result. The member's spread reasons (D128) appear in LEGIO under its spread, one line each.
 
+### ABACUS: the match board (D130)
+
+A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" with the «Rival» tag; «Limpiar» / "Clear" ends the match.
+
 ### LEGIO: the family tree, the formation and the game plan (D124–D126)
 
 The editor keeps its Tool layout; three panels join the analysis:
@@ -515,7 +519,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D99 | The ARMAMENTARIUM: the BIBLIOTHECA's room for items, with cabinets by category; no menu entry and no presenter of its own (Mew presents it) (section 8). Revised by D110: a book, not a room. |
 | D100 | Every item is shown: battle items with the full page, the rest with encyclopedic data; the list opens on items available in the current game (section 8). Revises D31. |
 
-### Approved (2026-11-24 to 2026-12-01)
+### Approved (2026-11-24 to 2026-12-02)
 
 | ID | Decision |
 | --- | --- |
@@ -544,6 +548,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D127 | Benchmarks and the optimizer in ABACUS: assumptions first, met and missing benchmarks in words and numbers (section 9). |
 | D128 | A spread's reasons as plain lines under the spread in LEGIO and on the team sheet (section 9). |
 | D129 | "Copy result" beside every result, as the standard result line (section 9). |
+| D130 | The match board: one keyboard-first screen, your six against the opponent's six, assumed values marked, one list per member on phones (section 9). |
 
 ### Proposals awaiting approval
 

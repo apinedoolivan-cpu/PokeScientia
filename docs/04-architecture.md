@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.23 — approved 2026-12-01** · Owner: @Alex
+**Version 1.24 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.23, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.24, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -265,13 +265,14 @@ Parameterized routes list their IDs at build time with `getPrerenderParams`, rea
 
 - **Dexie** over IndexedDB, wrapped by a `TeamRepository` service in `core/`. Halls never use Dexie directly.
 - Database schema has a **version number**; each change adds a migration so saved teams survive updates.
-- **Versions, families and game plans** (D124, D126, Phase 2): a `versions` table (team ID, name, note, date, a full copy of the team) beside `teams`; each team gains a `familyId` (shared by its variants), an optional `formation` (Phase 3, D125) and its `gamePlan` (openings and matchups); each member gains its `benchmarks` (Phase 3, D128). Added by a schema migration; `TeamRepository` is still the only way in. The family's core and every comparison are computed by the pure analysis functions, never stored.
+- **Versions, families and game plans** (D124, D126, Phase 2): a `versions` table (team ID, name, note, date, a full copy of the team) beside `teams`; each team gains a `familyId` (shared by its variants), an optional `formation` (Phase 3, D125) and its `gamePlan` (openings and matchups); each member gains its `benchmarks` (Phase 3, D128); a team saved from the match board carries an optional `rival` tag and its members mark which values are assumed (D130). Added by a schema migration; `TeamRepository` is still the only way in. The family's core and every comparison are computed by the pure analysis functions, never stored.
 - Every team stores its format (STR-F17) and stat system (STR-F18), plus an optional author and notes (STR-F25).
 - Persistent storage is requested on first save (D43).
 - **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams with their versions, families and game plans (D124, D126) and, from the full backup in Settings, the marks (D121) and the preferences. Importing a file without preferences restores the teams only.
 - Preferences (language, theme, dismissed presenters, **active team ID**) use localStorage through a `PreferencesService`, with safe defaults if storage is unavailable. If the stored active team no longer exists, no team is active.
 - **The CIRCUS draft** (D120, Phase 3): the latest CIRCUS team left unsaved, with its event, player, round and the date it was opened, as one localStorage entry through a `DraftService` in `core/`, outside the team library and its schema. Opening another CIRCUS team replaces it; it is removed when the team is saved, wiped, a week old (checked on read) or local data is cleared. It is not part of the backup.
 - **Marks** (D121, Phase 1): the user's marked pages and notes, as one localStorage entry through a `MarksService` in `core/`, keyed by the page's kind and stable ID (`pokemon:ninetales-alola`, `item:choice-scarf`). Notes are plain text, at most 200 characters, never rendered as HTML (guideline 10).
+- **The current match** (D130, Phase 3): the opponent's six and the optional match state as one localStorage entry through a `MatchService` in `halls/calculator/`, kept until cleared.
 
 ## 11. Testing
 
@@ -508,6 +509,7 @@ Approved in review on 2026-11-04.
 | — | D121–D123 | `MarksService` in `core/` (localStorage, in the backup); the books' navigation bar is one `ps-book-nav` component reusing the search index and the List view's URL filters; the comparison is a client-rendered `/pokedex/compare/:id/:otherId` route whose "Compare in battle" uses the `/calculator` query parameters (sections 3, 10) |
 | — | D124–D126 | A `versions` table and `familyId`, `formation`, `gamePlan` on teams (schema migration, section 10); comparisons and the family core from the pure analysis functions; formation definitions as JSON from `pipeline/manual/` (Phase 3) |
 | — | D127–D129 | The optimizer as pure functions in `domain/` over the `@smogon/calc` wrappers, run in a Web Worker so the page stays responsive; members' `benchmarks` in the team schema; "Copy result" from the library's own description |
+| — | D130 | The match board in `halls/calculator/`: the 36 pairs computed by the `domain/` damage functions in the same Web Worker as the optimizer, under one second; `MatchService` for the current match; the `rival` tag and assumed markers in the team schema (section 10) |
 
 ## Sources
 

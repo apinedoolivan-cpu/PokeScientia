@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-02 · The match board (D130)
+
+- **Done:**
+  - Checked that commit `b1677cc` matches the files sent.
+  - Before leaving ABACUS, the owner named its core need: a team ready in the calculator and fast switching between calculations, for ranked turns of about 30 seconds and for preparing tournament rounds. LEGIO's active team covers one side; the opponent and the switching were missing.
+  - Decided D130: the match board. The opponent's six by quick fields, pasted text or a saved team, with every value not given labelled as assumed (the spread above all); a 6×6 board of best attacks each way, KO chances and speed order, under one second; one field bar; an optional match state; opponents saved as LEGIO teams with a "Rival" tag. CMP-F21, CMP-F22, STR-F32.
+  - New milestone M3.3b, right after the usage data and before the ATHENAEUM.
+  - Docs updated: vision v1.45, modules v1.34, data strategy v1.15, architecture v1.24, design v1.30, roadmap v1.31, CLAUDE.md.
+- **Next:** the same review for the ATHENAEUM. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b).
+
+---
+
 ## 2026-12-01 · The ABACUS review (D127–D129)
 
 - **Done:**

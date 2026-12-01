@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.14 — approved 2026-12-01** · Owner: @Alex
+**Version 1.15 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.14, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.15, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -15,6 +15,7 @@ Version 1.14, approved. Defines where every piece of data comes from, under whic
 - Version 1.12 adds the CIRCUS draft (D120) to browser storage, in section 10.
 - Version 1.13 adds the user's marks in the BIBLIOTHECA (D121) to browser storage, in section 10.
 - Version 1.14 adds the formation definitions (DAT-F21, D125) to our own texts in section 16, and teams' versions, families and game plans (D124, D126) to browser storage in section 10.
+- Version 1.15 adds the match board's current match (D130) to browser storage, in section 10.
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
 ## Summary
@@ -225,6 +226,7 @@ Stat formulas (both systems and the converter, DS-3) are written by us, because 
 | Language, theme, dismissed presenters | localStorage | Tiny values, read on startup |
 | Teams (STR-F01, STR-F14) | IndexedDB, through **Dexie** (Apache-2.0) | Structured, large, asynchronous; Dexie makes it simple |
 | Versions, families and game plans (D124, D126, Phase 2) | IndexedDB, with the teams | Grows with the versions kept; how many is settled when built, after measuring |
+| The current match (D130, Phase 3) | localStorage | Small: the opponent's six and the optional match state, until cleared; a rival saved as a team goes with the teams |
 | The CIRCUS draft (D120, Phase 3) | localStorage | One small team, temporary: the latest CIRCUS team left unsaved, kept a week, outside the team library and the backup |
 | Marks and their notes (D121, Phase 1) | localStorage | Small: page IDs and short notes; in the full backup from Phase 2 |
 | Pokédex data for offline use | Service worker cache | Later, optional |
