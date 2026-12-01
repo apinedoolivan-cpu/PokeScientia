@@ -6,6 +6,21 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-01 · The LEGIO review (D124–D126)
+
+- **Done:**
+  - Checked that commit `8f8d9ef` matches the files sent.
+  - Continued the hall-by-hall review with LEGIO.
+  - Decided D124: a team's family tree. Versions saved by hand only; variants in a family, with the core (members in every variant) shown, as in CHALK; any two compared with the analysis differences; restoring keeps the current state as a version. STR-F27, Phase 2.
+  - Decided D125: starting from a formation, chosen by the trainer, with a checklist of plain premises the code can check. No recognition and no formation-aware analysis: judging is for Falinks with the assistant (Phase 7). STR-F30, DAT-F21, Phase 3.
+  - Decided D126: the game plan: openings (two leads and two in the back chosen by the trainer, with the four's facts) and matchup notes; private, optional on the team sheet. Revises "choosing four is not modeled": the trainer chooses, the code describes. STR-F28, STR-F29, Phase 2; matchup notes on the threat list in Phase 3; "Test this opening" in Phase 4.
+  - New milestones M2.12 and M2.13; Phase 2 closes with M2.14; M3.5 adds formations, M3.6 the matchup notes.
+  - Docs updated: vision v1.43, modules v1.32, data strategy v1.14, architecture v1.22, design v1.28, roadmap v1.29, CLAUDE.md.
+- **Next:** the same review for ABACUS. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber.
+
+---
+
 ## 2026-11-30 · The BIBLIOTHECA review (D121–D123)
 
 - **Done:**

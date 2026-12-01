@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.28 — approved 2026-11-30** · Owner: @Alex
+**Version 1.29 — approved 2026-12-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.28, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.29, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -45,8 +45,8 @@ A milestone is done when all of these hold:
 | --- | --- | --- | --- | --- | --- |
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 60–90 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
-| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA | 12 | 70–108 h | `v0.3.0` |
-| 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team, then metagame and fundamentals, then official competition | 11 | 95–151 h | `v0.4.0` |
+| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan | 14 | 86–132 h | `v0.3.0` |
+| 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team, then metagame and fundamentals, then official competition | 11 | 99–157 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing, animated stage, real match | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
 | 6 | FORUM | Reddit-style discussion with attachments from the halls; moderation in layers | outline | 90–150 h | `v0.7.0` |
@@ -289,7 +289,9 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M2.9 — The active team
 - [ ] M2.10 — PokéPaste and the team sheet
 - [ ] M2.11 — Two books open
-- [ ] M2.12 — Close Phase 2
+- [ ] M2.12 — Versions and variants
+- [ ] M2.13 — The game plan
+- [ ] M2.14 — Close Phase 2
 
 ### M2.1 — Stat formulas and converter · ~6–8 h
 
@@ -358,7 +360,19 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 **Done when:** ARC-F21 acceptance criteria pass, except "Compare in battle".
 
-### M2.12 — Close Phase 2 · ~4–6 h
+### M2.12 — Versions and variants · ~8–12 h
+
+- The `versions` table and `familyId` (schema migration); saving a version by hand; variants and the library's family groups with the core; comparing any two with the analysis differences; restoring (STR-F27, D124).
+
+**Done when:** STR-F27 acceptance criteria pass; a backup with versions and variants round-trips unchanged.
+
+### M2.13 — The game plan · ~8–12 h
+
+- Openings with the four's facts and matchups against Pokémon (STR-F28, STR-F29, D126); the optional game plan section on the team sheet; the game plan in the backup and copied into variants.
+
+**Done when:** STR-F28, STR-F29 and STR-F24/D126 acceptance criteria pass.
+
+### M2.14 — Close Phase 2 · ~4–6 h
 
 - End-to-end tests for building, importing (text and PokéPaste link), exporting and reloading a team, and for keeping the active team across halls and reloads; tag `v0.3.0`.
 
@@ -372,8 +386,8 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 - [ ] **M3.2 — ABACUS analysis** (CMP-F07 to CMP-F11, CMP-F14): matchup grid, scenarios, roll chart, combined damage, accuracy-adjusted chances, one against the team; "Compare in battle" from the BIBLIOTHECA's comparison into the matchup grid (ARC-F21, D123).
 - [ ] **M3.3 — Usage data pipeline** (DAT-F12, DAT-F15, D41, D83): confirm Smogon's file format and the archive's extent, add current usage and the VGC usage history to the pipeline.
 - [ ] **M3.4 — ATHENAEUM** (CMP-F01, CMP-F02, ARC-F12): usage overview and common sets in entries; the VGC part of the competitive section (ARC-F12, ARC-F14).
-- [ ] **M3.5 — Fundamentals** (CMP-F16 to CMP-F18, DAT-F18, D106, D107) · ~10–16 h: the ten fundamentals texts in both languages and their validation; the fundamentals pages with their live part; roles on usage pages; the glossary page, and tooltips linked to the fundamentals pages. Design review of the ATHENAEUM's two sides (design §14).
-- [ ] **M3.6 — Threat list** (STR-F21): the most-used threats against the active team, with "Calcular" on each row.
+- [ ] **M3.5 — Fundamentals and formations** (CMP-F16 to CMP-F18, DAT-F18, DAT-F21, STR-F30, D106, D107, D125) · ~14–22 h: the formation definitions and LEGIO's formation label and checklist, linked to their fundamentals pages; matchups against a formation (STR-F29); the ten fundamentals texts in both languages and their validation; the fundamentals pages with their live part; roles on usage pages; the glossary page, and tooltips linked to the fundamentals pages. Design review of the ATHENAEUM's two sides (design §14).
+- [ ] **M3.6 — Threat list** (STR-F21): the most-used threats against the active team, with "Calcular" on each row and the team's matchup note on its threat's row (STR-F29, D126).
 - [ ] **M3.7 — Teams meet the metagame** (CMP-F05, CMP-F12, CMP-F15, STR-F15, STR-F16): benchmarks, one against many, your team in the metagame, fill from common set.
 - [ ] **M3.8 — CIRCUS data** (DAT-F16, D104) · ~6–10 h: the tournaments file in `pipeline/manual/` and its validation; the current season's Internationals and Worlds, with the top cut replays and both team lists for each, and the top players; check how a live broadcast is embedded (the live video's ID by hand, or a channel-level live address).
 - [ ] **M3.9 — CIRCUS** (CIR-F01 to CIR-F07, SHL-F14, D102, D103, D105, D120) · ~11–15 h: the page with the player (privacy-enhanced, loaded on click), the event panel, the replay row, both teams beside each replay with "open in LEGIO", the season's top players; Rillaboom in the hall header and its event notices at the ATRIUM and in every hall; the draft of a team left unsaved and the wax tablet at the ATRIUM (SHL-F14, D120). Design review of the page (design §14).
@@ -385,7 +399,7 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 **Phase 4 — COLOSSEUM (`v0.5.0`).** The largest phase, on purpose (D73). Specify it fully first (LAB features, Q63), then three parts:
 
 1. **Battle engine spike** (Q75): check `@pkmn/sim` for Champions support, forced outcomes, saving and restoring states, and simulation speed.
-2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12). Usable as text alone.
+2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), including "Test this opening" (D126), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12). Usable as text alone.
 3. **The animated stage:** PixiJS setup, doubles stage, effect library, animated turns and playback controls with a reduced-motion version (LAB-F01, F02, F04–F06); the optional Three.js exploration (Q63).
 4. **Real match mode:** the action scoring (LAB-F15, D77) and the simple rival that uses it (LAB-F13, D75).
 
@@ -468,4 +482,6 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D120 | The CIRCUS draft and the ATRIUM's wax tablet are built with the CIRCUS in M3.9 (about 1 h more). |
 | D121, D122 | Marks and the books' navigation bar are built in Phase 1 (M1.14, about 6–9 h), after the global search; Phase 1 closes with M1.15. Marks join the full backup in Phase 2. |
 | D123 | Two books open is built in Phase 2 (M2.11, about 5–8 h); "Compare in battle" in M3.2 with the matchup grid; Phase 2 closes with M2.12. |
+| D124, D126 | Versions and variants (M2.12, about 8–12 h) and the game plan (M2.13, about 8–12 h) are built in Phase 2; Phase 2 closes with M2.14. Matchup notes reach the threat list in M3.6; "Test this opening" comes with the COLOSSEUM's battle setup in Phase 4. |
+| D125 | Formations are built in Phase 3 with the fundamentals (M3.5, about 4–6 h more), so each checklist can link to its page. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

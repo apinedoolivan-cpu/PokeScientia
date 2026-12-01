@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.31 — approved 2026-11-30** · Owner: @Alex
+**Version 1.32 — approved 2026-12-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.31, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.32, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -178,6 +178,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F18 | **Fundamentals texts** (D107): one written explanation per concept in both languages, hand-written in `pipeline/manual/`, with the doubles category (DAT-F11) its live part reads. Mechanics only: no usage or regulation-specific claims. | 3 |
 | DAT-F19 | **Pokémon categories** (D109): each Pokémon's category and sublabel from Showdown's tags, written into the Pokédex data; the PANTHEON's group texts in both languages and the notes where lore differs, hand-written in `pipeline/manual/`. | 1 |
 | DAT-F20 | **Berries** (D111): for every berry, PokéAPI's berry data (flavours, firmness, size, growth time, Natural Gift type and power), its chapter and its functions; chapters and functions start from PokéAPI's item categories and a short hand-maintained list in `pipeline/manual/` for the rest. | 1 |
+| DAT-F21 | **Formation definitions** (D125): for each formation, its name and a short text in both languages and its checklist premises (moves, abilities, doubles categories from DAT-F11, Speed thresholds), hand-written in `pipeline/manual/` and validated by the pipeline. Mechanics only. | 3 |
 
 ### Rules
 
@@ -323,9 +324,13 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 | STR-F14 | **Autosave.** Changes are saved in the browser automatically; no "Save" button (D34). | 2 |
 | STR-F17 | **Team format** (D32). Each team is either **Free** (all Pokémon, every move ever learned, no legality warnings) or **Current regulation** (the same choices, plus the regulation warnings in STR-F04). New teams use the current regulation; the format can be changed at any time. | 2 |
 | STR-F23 | **Import from a PokéPaste link** (D95). The import box accepts Showdown text or a `pokepast.es` link. With a link, the paste is read and its text goes through the same importer as STR-F05; the paste's title becomes the team name (or "Equipo importado" if it has none) and its author and notes fill STR-F25. If the paste can't be read (no connection, wrong link, site down), the message says so and suggests pasting the text instead. Works from the library and the active-team strip; the team becomes active, as in STR-F05. | 2 |
-| STR-F24 | **Team sheet** (D95). A read-only view of a team, as clear as a PokéPaste page in the academy's design: team name, author and notes; for each member its image, name, types, item, ability, nature, spread in the team's stat system, final stats and four moves. Two or three columns on wide screens, one on phones; prints cleanly. Opened from the library and the editor. | 2 |
+| STR-F24 | **Team sheet** (D95). A read-only view of a team, as clear as a PokéPaste page in the academy's design: team name, author and notes; for each member its image, name, types, item, ability, nature, spread in the team's stat system, final stats and four moves. Two or three columns on wide screens, one on phones; prints cleanly. Opened from the library and the editor. The game plan (STR-F28, STR-F29) can be shown as a section, off by default (D126). | 2 |
 | STR-F25 | **Author and notes** (D95). Each team can have an author and free-text notes, both optional, editable in the editor, kept in the backup (STR-F07) and filled by a PokéPaste import. | 2 |
 | STR-F26 | **Export to PokéPaste** (D95). Creates a new paste with the team's Showdown text (STR-F06), its name as title, its author and notes, and opens it in a new tab with its link ready to share. It asks first, because a paste can be read by anyone with the link and can't be changed or deleted from here. Optional: it may move to a later phase without blocking Phase 2. | 2 |
+| STR-F27 | **Versions and variants** (D124): save a version by hand with a name and optional note; create a variant from the team or a version, in the same family; the library groups a family and shows its core and flexible slots; compare any two (members in and out, each member's changes, and the analysis differences); restore a version, keeping the current state as a version first. | 2 |
+| STR-F28 | **Openings** (D126): name, two leads and two in the back chosen from the six, when to use it and the plan for turn 1; for each opening, the four's shared weaknesses, speed order (normal, Tailwind, Trick Room) and doubles essentials. Several per team. | 2 |
+| STR-F29 | **Matchups** (D126): tips against a Pokémon or, from Phase 3, a formation, with one of the team's openings recommended; from Phase 3, the threat list (STR-F21) shows the note on that threat's row. | 2 |
+| STR-F30 | **Formation and checklist** (D125): choose the team's formation (optional, one), shown as a label in the library; its checklist of premises, each ticked or not with the member that covers it, and a link to its fundamentals page. No recognition, no change to the analyses. | 3 |
 | STR-F20 | **Active team** (X-12, D68). Choose the active team from the library or the strip; switch or clear it at any time. The strip shows the six Pokémon, opens the team in LEGIO, and offers to create or import a team when none is active. | 2 |
 | STR-F15 | **Benchmarks.** Speed tiers compared against popular threats in the regulation. | 3 |
 | STR-F16 | **Fill from common set.** Fill a slot with a common set from usage data. | 3 |
@@ -343,7 +348,10 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 - **Missing lines in Showdown text** (STR-F05, STR-F23) follow Showdown's defaults: a stat missing from `EVs` is 0, a stat missing from `IVs` is 31, no `EVs` line means an empty spread. A member imported with an empty spread shows a note ("El texto no incluía reparto"). The `Level` line is ignored, because every team is level 50 (STR-F02); a level other than 50 is noted. Notes are information, not warnings (D27).
 - Showdown text has no place for a team's name, author or notes; a PokéPaste link is how they travel with the team (STR-F23, STR-F26).
 - PokéPaste is only contacted when the user pastes a link (STR-F23) or confirms an export (STR-F26). Teams stay in the browser (D3); PokéPaste is a way in and out, never storage.
-- Analysis covers all six members. In VGC you bring six and choose four per game; choosing four is not modeled.
+- Analysis covers all six members. In VGC you bring six and choose four per game: **the trainer chooses the four** in an opening (STR-F28) and the code describes them; it never picks four, ranks openings or predicts the opponent (D126).
+- **Versions are saved by hand** (D124); restoring one first keeps the current state as a version, the only automatic save. Comparisons state facts, never a verdict.
+- **A formation is the trainer's choice** (D125): the code checks its premises as facts and never recognizes a formation, changes the analyses or picks Pokémon.
+- **The game plan is private** (D126): never in Showdown text or a PokéPaste export; on the team sheet only when chosen.
 - Deleting the active team leaves no team active; nothing else changes.
 - **Team and member view** (D72): coverage (STR-F08, STR-F09) shows the whole team by default. Selecting a member shows that member's own coverage; deselecting returns to the team view.
 - The threat list uses a neutral field by default (no weather, terrain, boosts or screens) and assembles each threat's set from its most-used item, ability, nature, spread and moves; the set used is always shown.
@@ -352,11 +360,11 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 
 ### Data
 
-Reads Pokémon, moves, abilities, items, learnsets, type chart, regulation data and doubles move categories; from Phase 3, usage data. Reads and writes teams in browser storage (D43); the active team is remembered as a preference.
+Reads Pokémon, moves, abilities, items, learnsets, type chart, regulation data and doubles move categories; from Phase 3, usage data and the formation definitions (DAT-F21). Reads and writes teams, with their versions, families and game plans, in browser storage (D43); the active team is remembered as a preference.
 
 ### Connections
 
-Receives Pokémon from M2. Provides the active team to every hall (X-12), above all M4 (calculator and strategy), and later M6 (sync) and M8 (assistant).
+Receives Pokémon from M2. Provides the active team to every hall (X-12), above all M4 (calculator and strategy), and later M6 (sync) and M8 (assistant). Formations link to M4's fundamentals pages (D125); the threat list shows matchup notes (D126); from Phase 4, an opening starts a test battle in M5 (LAB-F07).
 
 ### Acceptance criteria
 
@@ -380,6 +388,11 @@ Receives Pokémon from M2. Provides the active team to every hall (X-12), above 
 - **STR-F14** *Given* I edit a team and reload the page, *then* my changes are still there.
 - **STR-F12** *Given* the Garchomp entry, *when* I choose "Add to team" and pick a team with a free slot, *then* Garchomp appears in that team.
 - **STR-F20** *Given* no team is active, *when* I paste Showdown text from the strip, *then* a new team is created and becomes the active team. *Given* I delete the active team, *then* no team is active and the strip offers to create or import one.
+- **STR-F27** *Given* a team, *when* I save a version "v1", replace Talonflame with Thundurus and save "v2", *then* comparing v1 and v2 shows Talonflame out and Thundurus in, and the analysis differences (for example, Tailwind still covered, Electric coverage gained). *When* I restore v1, *then* the team is v1 again and the state before restoring is a new version. *When* I create a variant from v2 and change its sixth member, *then* the library groups both teams, shows the five shared Pokémon as the core and the sixth slot as flexible. *Given* I only edit moves without saving a version, *then* no version is created.
+- **STR-F28** *Given* a team with Incineroar, Rillaboom, Urshifu and Amoonguss, *when* I create an opening with Incineroar and Rillaboom as leads and the other two in the back, *then* it shows the four's shared weaknesses, their speed order in the normal, Tailwind and Trick Room views, and Fake Out covered by both leads.
+- **STR-F29** *Given* a matchup note against Flutter Mane recommending my "Standard" opening, *then* it links to that opening. (Phase 3) *Given* Flutter Mane is on the threat list, *then* its row shows my note.
+- **STR-F30** (Phase 3) *Given* a team with the formation Trick Room and no member with the move Trick Room, *then* the setter premise is unticked; *when* I add a member with Trick Room, *then* it is ticked and names that member, and no analysis changes.
+- **STR-F24/D126** *Given* a team with a game plan, *when* I open its team sheet, *then* the game plan is hidden until I choose to show it; *when* I export to Showdown text, *then* it is not included.
 - **STR-F21** (Phase 3) *Given* usage data and an active team, *then* each listed threat shows its set, the best KO chance any member has against it, and its best KO chance against each member. *Given* a threat that no member can KO in two hits and that outspeeds the whole team, *then* it is highlighted.
 - **STR-F22** (Phase 3) *Given* a member with its item, ability, nature, spread and moves, *when* I choose "Calcular", *then* ABACUS opens with that member as the attacker, identical in every value.
 
@@ -387,7 +400,7 @@ Receives Pokémon from M2. Provides the active team to every hall (X-12), above 
 
 ### Out of scope
 
-Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing until then, STR-F26), team-preview simulation (choosing four of six), opponent prediction, Showdown text with Spanish names (Showdown's format uses English names only), and reading teams saved inside Showdown or the game. Damage calculations live in M4; LEGIO links to them (STR-F22).
+Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing until then, STR-F26), team-preview simulation (the code choosing four of six; openings chosen by the trainer are in, D126), opponent prediction, recognizing a team's formation automatically or adapting the analyses to it (D125), Showdown text with Spanish names (Showdown's format uses English names only), and reading teams saved inside Showdown or the game. Damage calculations live in M4; LEGIO links to them (STR-F22).
 
 ---
 
@@ -463,7 +476,7 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 | LAB-F04 | **Real damage values.** All numbers come from the battle engine and the calculator, never scripted (closes Q5). | 4 |
 | LAB-F05 | **Playback controls:** play, pause, replay, speed. A calm version for reduced motion (X-06). | 4 |
 | LAB-F06 | **Effect library** by move type and category (generic effects per type, not one per move). | 4 |
-| LAB-F07 | **Battle setup.** Your side starts from the active team (X-12) or any saved team. The rival is another saved team, a pasted Showdown team, or a sample team from usage data. Team preview: each side chooses four of its six and the two leads. | 4 |
+| LAB-F07 | **Battle setup.** Your side starts from the active team (X-12) or any saved team. The rival is another saved team, a pasted Showdown team, or a sample team from usage data. Team preview: each side chooses four of its six and the two leads; "Test this opening" fills your side from one of the team's openings (STR-F28, D126). | 4 |
 | LAB-F08 | **Turn matrix.** Before choosing, every move of each active Pokémon is shown against each possible target: damage range and KO chance (ABACUS), or what the move does if it deals no damage (Protect, Tailwind, Fake Out, stat changes…). | 4 |
 | LAB-F09 | **Play a turn.** Choose an action for each active Pokémon (a move with its target, a switch, or Mega Evolution when available) and resolve the turn with the battle engine: order, damage, effects, fainting and replacements. | 4 |
 | LAB-F10 | **You choose what chance does** (testing mode). Before playing a turn, set the outcome of each random event: damage roll (minimum, average, maximum or a specific roll), critical hit, hit or miss, secondary effects, speed ties. Anything not set is left to **real luck**. | 4 |

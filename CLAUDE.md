@@ -76,6 +76,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   door has Conkeldurr's line by distance (fixed texts); no Gurdurr. Update the current-phase value at each release.
 - Wax tablet (D120, Phase 3): a CIRCUS team opened in LEGIO and left unsaved is kept as a draft (latest only, a week,
   wipeable) and shown as one line at the ATRIUM, framed by Arcanine; saved teams leave no reminder. Nothing else goes on it.
+- LEGIO (D124–D126): a team's family tree (versions saved by hand, variants sharing a core, any two compared with the
+  analysis differences); a formation chosen by the trainer with a checklist of plain premises, never recognized by code
+  (Phase 3); the game plan: openings (four chosen by the trainer, described by code) and matchup notes; private.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup

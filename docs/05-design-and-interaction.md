@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.27 — approved 2026-11-30** · Owner: @Alex
+**Version 1.28 — approved 2026-12-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.27, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.28, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -372,6 +372,14 @@ One page at a time: two tabs, "I · Identidad" and "II · Ciencia", with swipe b
 | **Tool** | LEGIO, ABACUS, ATHENAEUM, CIRCUS | Hall header, main work area (8 columns), analysis panels (4 columns); stacked on phones. In the CIRCUS the player is the main area, with the event panel and the two teams at the side and the row of replays and the top players below |
 | **Stage** | COLOSSEUM | Full-width PixiJS stage with playback controls, the turn matrix and the turn history with its branches (Phase 4); laid out when Phase 4 is specified |
 
+### LEGIO: the family tree, the formation and the game plan (D124–D126)
+
+The editor keeps its Tool layout; three panels join the analysis:
+
+- **Family tree** (D124): the team's versions in date order, each with its name and note, and its variants beside it. «Guardar versión» / "Save version", «Crear variante» / "Create variant", «Comparar» / "Compare", «Restaurar» / "Restore". The library shows a family as one group: the **core** members first, the flexible slots marked «flexible». A comparison is the six of each side by side, then each changed member, then the analysis differences as plain lines ("Debilidad compartida a Tierra: 3 → 1"), in words and numbers, never colour alone.
+- **Formation** (D125, Phase 3): the label under the team name and its checklist, each premise ticked or not with the member that covers it, and a link to the fundamentals page. Plain names only (D59); *testudo* and *cuneus* are Falinks's words.
+- **Game plan** (D126): «Aperturas» / "Openings", each a card with two leads, two in the back, when to use it and turn 1, and the four's facts below; «Enfrentamientos» / "Matchups", each a Pokémon or formation with its note and recommended opening.
+
 ## 10. Components (`ui/`, D49)
 
 Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
@@ -503,7 +511,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D99 | The ARMAMENTARIUM: the BIBLIOTHECA's room for items, with cabinets by category; no menu entry and no presenter of its own (Mew presents it) (section 8). Revised by D110: a book, not a room. |
 | D100 | Every item is shown: battle items with the full page, the rest with encyclopedic data; the list opens on items available in the current game (section 8). Revises D31. |
 
-### Approved (2026-11-24 to 2026-11-30)
+### Approved (2026-11-24 to 2026-12-01)
 
 | ID | Decision |
 | --- | --- |
@@ -526,6 +534,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D121 | Your marks: the ribbon sewn into the spine, with an optional note; never a label tab (section 8). |
 | D122 | The books' navigation bar: previous and next with number and name, a search box inside the book, the List view's filters (section 8). |
 | D123 | Two books open: comparing two Pokémon, one page each, differences marked, no verdict (section 8). |
+| D124 | A team's family tree: versions by hand, variants with a core, comparisons as plain lines (section 9). |
+| D125 | Starting from a formation: a label and a checklist of premises; Latin formation words only in Falinks's voice (section 9). |
+| D126 | The game plan: openings and matchups in LEGIO's editor; optional on the team sheet (section 9). |
 
 ### Proposals awaiting approval
 
