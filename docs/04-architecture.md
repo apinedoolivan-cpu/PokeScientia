@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.22 — approved 2026-12-01** · Owner: @Alex
+**Version 1.23 — approved 2026-12-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.22, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.23, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -134,7 +134,7 @@ In practice, the rule for us is simple: **anything that changes on screen is hel
 | Converter | `EVs = 8 × SP − 4` and the reverse, with warnings | STR-F19 |
 | Team analysis | Defensive, offensive, speed tiers, doubles essentials, rule warnings | STR-F04, STR-F08–F11 |
 | Showdown text | Parse and write team texts; recognize a PokéPaste link; report what was assumed for missing lines | STR-F05, STR-F06, STR-F23 |
-| Damage (Phase 3) | Wrappers around `@smogon/calc`; combined and accuracy-adjusted probabilities | CMP-F03, CMP-F07–F13 |
+| Damage (Phase 3) | Wrappers around `@smogon/calc`; combined and accuracy-adjusted probabilities; benchmarks and the spread optimizer (exhaustive search, run in a Web Worker by ABACUS), and the result line from `@smogon/calc`'s description (D127, D129) | CMP-F03, CMP-F07–F13, CMP-F19, CMP-F20 |
 | Team against the metagame (Phase 3) | Threat list and one-against-the-team: every member against a list of sets, built on the damage wrappers and speed formulas | STR-F21, CMP-F14, CMP-F15 |
 
 **Battle logic (Phase 4)** lives in `halls/colosseum/`, next to the `@pkmn/sim` wrapper, because it depends on the engine's battle state: the action scoring (LAB-F15, D77) and, in Phase 6, the playouts for win estimates (AIA-F03). Both work without the user interface so the assistant can call them. Playouts run in a **Web Worker** so the page stays responsive; their affordable number depends on the speed measured in Q75.
@@ -265,7 +265,7 @@ Parameterized routes list their IDs at build time with `getPrerenderParams`, rea
 
 - **Dexie** over IndexedDB, wrapped by a `TeamRepository` service in `core/`. Halls never use Dexie directly.
 - Database schema has a **version number**; each change adds a migration so saved teams survive updates.
-- **Versions, families and game plans** (D124, D126, Phase 2): a `versions` table (team ID, name, note, date, a full copy of the team) beside `teams`; each team gains a `familyId` (shared by its variants), an optional `formation` (Phase 3, D125) and its `gamePlan` (openings and matchups). Added by a schema migration; `TeamRepository` is still the only way in. The family's core and every comparison are computed by the pure analysis functions, never stored.
+- **Versions, families and game plans** (D124, D126, Phase 2): a `versions` table (team ID, name, note, date, a full copy of the team) beside `teams`; each team gains a `familyId` (shared by its variants), an optional `formation` (Phase 3, D125) and its `gamePlan` (openings and matchups); each member gains its `benchmarks` (Phase 3, D128). Added by a schema migration; `TeamRepository` is still the only way in. The family's core and every comparison are computed by the pure analysis functions, never stored.
 - Every team stores its format (STR-F17) and stat system (STR-F18), plus an optional author and notes (STR-F25).
 - Persistent storage is requested on first save (D43).
 - **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams with their versions, families and game plans (D124, D126) and, from the full backup in Settings, the marks (D121) and the preferences. Importing a file without preferences restores the teams only.
@@ -507,6 +507,7 @@ Approved in review on 2026-11-04.
 | — | D120 | `DraftService` in `core/` keeps the latest unsaved CIRCUS team as one localStorage entry with its opening date; LEGIO writes it, the ATRIUM reads it for the wax tablet (section 10) |
 | — | D121–D123 | `MarksService` in `core/` (localStorage, in the backup); the books' navigation bar is one `ps-book-nav` component reusing the search index and the List view's URL filters; the comparison is a client-rendered `/pokedex/compare/:id/:otherId` route whose "Compare in battle" uses the `/calculator` query parameters (sections 3, 10) |
 | — | D124–D126 | A `versions` table and `familyId`, `formation`, `gamePlan` on teams (schema migration, section 10); comparisons and the family core from the pure analysis functions; formation definitions as JSON from `pipeline/manual/` (Phase 3) |
+| — | D127–D129 | The optimizer as pure functions in `domain/` over the `@smogon/calc` wrappers, run in a Web Worker so the page stays responsive; members' `benchmarks` in the team schema; "Copy result" from the library's own description |
 
 ## Sources
 

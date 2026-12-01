@@ -6,6 +6,22 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-01 · The ABACUS review (D127–D129)
+
+- **Done:**
+  - Checked that commit `ca4a0b2` matches the files sent.
+  - Continued the hall-by-hall review with ABACUS. Checked the NCP VGC Damage Calculator: two sides and quick-set buttons, no spread optimizer.
+  - Decided D127: benchmarks and the spread optimizer. One Pokémon against a list of benchmarks, each with its own opponent; smallest spread by exhaustive search, nature chosen unless fixed; when not all can be met, shows what is met and what is missing. The reverse calculation is the same tool with one benchmark. CMP-F19.
+  - Decided D128: a member keeps its spread's reasons (its benchmarks), shown in LEGIO and on the team sheet. STR-F31.
+  - Decided D129: "Copy result" as the community's standard result line. A calculation link was set aside: it would only work on PokéScientia.
+  - Opened Q97: weighing which benchmarks are worth their cost, with the assistant in Phase 7.
+  - New milestone M3.2b; "Copy result" in M3.1; common-set benchmarks in M3.7.
+  - Docs updated: vision v1.44, decision map, modules v1.33, architecture v1.23, design v1.29, roadmap v1.30, CLAUDE.md.
+- **Next:** the same review for the ATHENAEUM. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber. M3.2b is placed after M3.2 to avoid renumbering the CIRCUS milestones that other decisions cite; renumber Phase 3 when it is specified.
+
+---
+
 ## 2026-12-01 · The LEGIO review (D124–D126)
 
 - **Done:**

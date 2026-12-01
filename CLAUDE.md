@@ -79,6 +79,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - LEGIO (D124–D126): a team's family tree (versions saved by hand, variants sharing a core, any two compared with the
   analysis differences); a formation chosen by the trainer with a checklist of plain premises, never recognized by code
   (Phase 3); the game plan: openings (four chosen by the trainer, described by code) and matchup notes; private.
+- ABACUS (D127–D129): the spread optimizer works on one Pokémon against benchmarks, each with its own opponent;
+  smallest spread by exhaustive search, nature chosen unless fixed; shows what is met and what is missing, never drops
+  one. Members keep their spread's reasons. "Copy result" gives the standard result line; no calculation links.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup

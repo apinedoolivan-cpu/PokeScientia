@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.28 — approved 2026-12-01** · Owner: @Alex
+**Version 1.29 — approved 2026-12-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.28, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.29, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -372,6 +372,10 @@ One page at a time: two tabs, "I · Identidad" and "II · Ciencia", with swipe b
 | **Tool** | LEGIO, ABACUS, ATHENAEUM, CIRCUS | Hall header, main work area (8 columns), analysis panels (4 columns); stacked on phones. In the CIRCUS the player is the main area, with the event panel and the two teams at the side and the row of replays and the top players below |
 | **Stage** | COLOSSEUM | Full-width PixiJS stage with playback controls, the turn matrix and the turn history with its branches (Phase 4); laid out when Phase 4 is specified |
 
+### ABACUS: benchmarks and the optimizer (D127–D129)
+
+Beside the calculator's two sides, a panel «Objetivos» / "Benchmarks": the list in priority order, each a plain line with its opponent («Aguantar Fuerza Lunar de Flutter Mane · ≥ 94 %»), editable and reorderable; «Añadir como objetivo» / "Add as benchmark" under every result. «Optimizar» / "Optimize" shows, in Metagross's order, the assumptions first, then the spread and nature, then each benchmark with its rolls, and the leftover points. When not all can be met, the met ones are ticked and each missing one says what it needs, in words and numbers. «Aplicar al miembro» / "Apply to member" asks first. «Copiar resultado» / "Copy result" sits beside every result. The member's spread reasons (D128) appear in LEGIO under its spread, one line each.
+
 ### LEGIO: the family tree, the formation and the game plan (D124–D126)
 
 The editor keeps its Tool layout; three panels join the analysis:
@@ -537,6 +541,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D124 | A team's family tree: versions by hand, variants with a core, comparisons as plain lines (section 9). |
 | D125 | Starting from a formation: a label and a checklist of premises; Latin formation words only in Falinks's voice (section 9). |
 | D126 | The game plan: openings and matchups in LEGIO's editor; optional on the team sheet (section 9). |
+| D127 | Benchmarks and the optimizer in ABACUS: assumptions first, met and missing benchmarks in words and numbers (section 9). |
+| D128 | A spread's reasons as plain lines under the spread in LEGIO and on the team sheet (section 9). |
+| D129 | "Copy result" beside every result, as the standard result line (section 9). |
 
 ### Proposals awaiting approval
 
