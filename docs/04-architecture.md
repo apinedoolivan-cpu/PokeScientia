@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.24 — approved 2026-12-02** · Owner: @Alex
+**Version 1.25 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.24, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.25, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -221,7 +221,7 @@ Path words are English and identical in both languages (D17). Hall names and Lat
 | `/types` | Type chart | Prerendered |
 | `/teams`, `/teams/:teamId` | LEGIO: team library and editor (Phase 2) | Shell prerendered; content in the browser (teams live in IndexedDB) |
 | `/calculator` | ABACUS: calculator (Phase 3) | Prerendered shell |
-| `/strategy`, `/strategy/fundamentals/:id`, `/strategy/glossary` | ATHENAEUM: usage data and trends, fundamentals pages and the glossary (Phase 3, D106, D107) | Prerendered, every ID |
+| `/strategy`, `/strategy/start`, `/strategy/fundamentals/:id`, `/strategy/formations/:id`, `/strategy/glossary` | ATHENAEUM: usage data and trends (past regulations by query parameter), the learning path, fundamentals and formation pages, and the glossary (Phase 3, D106, D107, D131–D133) | Prerendered, every ID |
 | `/tournaments` | CIRCUS: official VGC tournaments (Phase 3) | Prerendered |
 | `/colosseum` | COLOSSEUM: turn-by-turn battle testing and stage (Phase 4) | Prerendered shell |
 | `/forum`, `/forum/:postId` | FORUM: categories and threads (Phase 6) | Shell prerendered; content loaded from the API in the browser |
@@ -510,6 +510,7 @@ Approved in review on 2026-11-04.
 | — | D124–D126 | A `versions` table and `familyId`, `formation`, `gamePlan` on teams (schema migration, section 10); comparisons and the family core from the pure analysis functions; formation definitions as JSON from `pipeline/manual/` (Phase 3) |
 | — | D127–D129 | The optimizer as pure functions in `domain/` over the `@smogon/calc` wrappers, run in a Web Worker so the page stays responsive; members' `benchmarks` in the team schema; "Copy result" from the library's own description |
 | — | D130 | The match board in `halls/calculator/`: the 36 pairs computed by the `domain/` damage functions in the same Web Worker as the optimizer, under one second; `MatchService` for the current match; the `rival` tag and assumed markers in the team schema (section 10) |
+| — | D131–D133 | `/strategy/start` and `/strategy/formations/:id` prerendered; the path's order as a list in `pipeline/manual/` beside the texts; read marks as one localStorage entry; formation pages read DAT-F21, the same file LEGIO uses; past regulations from the usage history files |
 
 ## Sources
 

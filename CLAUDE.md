@@ -119,6 +119,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - ATHENAEUM (D106, D107): menu Estrategia / Strategy, route `/strategy`; it teaches as well as showing the metagame.
   Fundamentals pages are written once (mechanics only) with a live part from usage data; roles on usage pages; a
   glossary with `ps-term` tooltips from Phase 1 (M1.10), the rest in Phase 3 (M3.5). No separate learning hall.
+  Learning path (D131): beginner pages, then fundamentals, then formations; skippable, read marks only. Formation
+  pages (D132) share LEGIO's definitions, live part by premise. Past regulations in the usage selector (D133).
 - CIRCUS (D102–D105, Phase 3, after the ATHENAEUM): one page to watch official VGC competition, VGC and Masters
   only, Internationals and Worlds; YouTube player (embedded in privacy-enhanced mode, loaded on click; never
   downloaded or re-hosted, nothing over the player), event panel, past replays, both players' open team lists

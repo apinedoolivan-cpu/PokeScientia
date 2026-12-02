@@ -6,6 +6,22 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-02 · The ATHENAEUM review (D131–D133)
+
+- **Done:**
+  - Checked that commit `c41ee71` matches the files sent.
+  - Continued the hall-by-hall review with the ATHENAEUM.
+  - Decided D131: the learning path. "Start here" leads through beginner pages first, then the fundamentals, then the formations; skippable at the start, every page reachable directly; read pages marked in the browser, no points or ranks. CMP-F23.
+  - Decided D132: formation pages in the ATHENAEUM from the same definitions as LEGIO's formations (D125), with a live part by premise; the ATHENAEUM explains what LEGIO's checklist checks. CMP-F24.
+  - Decided D133: past regulations as a selector on the usage overview, from the usage history; no section of its own. CMP-F25. A Latin name for it was set aside.
+  - Opened Q98: tournament teams labelled by formation on formation pages; the owner is still thinking about it.
+  - M3.4 and M3.5 grow.
+  - Docs updated: vision v1.46, decision map, modules v1.35, data strategy v1.16, architecture v1.25, design v1.31, roadmap v1.32, CLAUDE.md.
+- **Next:** the same review for the CIRCUS. A review of all hall and section names comes later: Latin terms should be recognizable in Spanish, and the Roman theme should not add concepts for their own sake. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b).
+
+---
+
 ## 2026-12-02 · The match board (D130)
 
 - **Done:**

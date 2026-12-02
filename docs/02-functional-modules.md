@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.34 — approved 2026-12-02** · Owner: @Alex
+**Version 1.35 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.34, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.35, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -175,7 +175,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F15 | **VGC usage history** (D83): for every Pokémon and form, its best usage rank in any VGC format in Smogon's statistics archive, with the format and month, condensed by the pipeline into one small file. | 3 |
 | DAT-F16 | **Official tournaments** (D104): the hand-curated tournaments file for the CIRCUS (events, video IDs, the two players and their open team lists for each replay, the season's top players, a source link for every fact), validated like the other manual files: every Pokémon, ability, item and move resolves to our IDs, and a replay without both team lists stops the build. | 3 |
 | DAT-F17 | **Glossary** (D107): competitive terms with a short definition in Spanish and English, hand-written in `pipeline/manual/`, each with a stable ID and, from Phase 3, the fundamentals page it links to. | 1 |
-| DAT-F18 | **Fundamentals texts** (D107): one written explanation per concept in both languages, hand-written in `pipeline/manual/`, with the doubles category (DAT-F11) its live part reads. Mechanics only: no usage or regulation-specific claims. | 3 |
+| DAT-F18 | **Fundamentals texts** (D107, D131): one written explanation per concept in both languages, including the beginner pages of the learning path, hand-written in `pipeline/manual/`, with the doubles category (DAT-F11) its live part reads. Mechanics only: no usage or regulation-specific claims. | 3 |
 | DAT-F19 | **Pokémon categories** (D109): each Pokémon's category and sublabel from Showdown's tags, written into the Pokédex data; the PANTHEON's group texts in both languages and the notes where lore differs, hand-written in `pipeline/manual/`. | 1 |
 | DAT-F20 | **Berries** (D111): for every berry, PokéAPI's berry data (flavours, firmness, size, growth time, Natural Gift type and power), its chapter and its functions; chapters and functions start from PokéAPI's item categories and a short hand-maintained list in `pipeline/manual/` for the rest. | 1 |
 | DAT-F21 | **Formation definitions** (D125): for each formation, its name and a short text in both languages and its checklist premises (moves, abilities, doubles categories from DAT-F11, Speed thresholds), hand-written in `pipeline/manual/` and validated by the pipeline. Mechanics only. | 3 |
@@ -393,6 +393,7 @@ Receives Pokémon from M2. Provides the active team to every hall (X-12), above 
 - **STR-F27** *Given* a team, *when* I save a version "v1", replace Talonflame with Thundurus and save "v2", *then* comparing v1 and v2 shows Talonflame out and Thundurus in, and the analysis differences (for example, Tailwind still covered, Electric coverage gained). *When* I restore v1, *then* the team is v1 again and the state before restoring is a new version. *When* I create a variant from v2 and change its sixth member, *then* the library groups both teams, shows the five shared Pokémon as the core and the sixth slot as flexible. *Given* I only edit moves without saving a version, *then* no version is created.
 - **STR-F28** *Given* a team with Incineroar, Rillaboom, Urshifu and Amoonguss, *when* I create an opening with Incineroar and Rillaboom as leads and the other two in the back, *then* it shows the four's shared weaknesses, their speed order in the normal, Tailwind and Trick Room views, and Fake Out covered by both leads.
 - **STR-F29** *Given* a matchup note against Flutter Mane recommending my "Standard" opening, *then* it links to that opening. (Phase 3) *Given* Flutter Mane is on the threat list, *then* its row shows my note.
+- **STR-F30/D132** (Phase 3) *Given* a team with a formation, *then* its checklist links to that formation's page in the ATHENAEUM.
 - **STR-F30** (Phase 3) *Given* a team with the formation Trick Room and no member with the move Trick Room, *then* the setter premise is unticked; *when* I add a member with Trick Room, *then* it is ticked and names that member, and no analysis changes.
 - **STR-F24/D126** *Given* a team with a game plan, *when* I open its team sheet, *then* the game plan is hidden until I choose to show it; *when* I export to Showdown text, *then* it is not included.
 - **STR-F31** (Phase 3) *Given* a member whose spread was optimized against two benchmarks, *then* the editor and the team sheet show both lines; *when* I move 8 points out of HP, *then* a line that no longer holds is marked; *when* I choose "Optimize again", *then* ABACUS opens with the same benchmarks.
@@ -438,6 +439,9 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | CMP-F20 | **Copy result** (D129): every result copies as the community's standard result line, in English, as produced by `@smogon/calc`. | 3 |
 | CMP-F21 | **The opponent's team** (D130): six quick fields (keyboard only, either language), a pasted Showdown text or PokéPaste link, or any saved team; every value not given comes from the most common set (or a plain default before usage data) and is labelled as assumed; revealed values corrected with one click; "Save as team". | 3 |
 | CMP-F22 | **The match board** (D130): the active team against the opponent's six; for each pair the best attack each way with range and KO chance and who moves first, computed in the background in under a second; one click to the full calculation and back; one field bar for the whole board; an optional match state (current HP, stat changes) kept across reloads until cleared. Works on phones. | 3 |
+| CMP-F23 | **The learning path** (D131): "Start here" leads through the beginner pages, then the fundamentals, then the formation pages, in order; previous and next lesson and the reader's place on each page; "Skip to the fundamentals"; pages read marked in the browser. Every page stays reachable directly. | 3 |
+| CMP-F24 | **Formation pages** (D132): one per formation (DAT-F21), with the written part and a live part listing, for each premise, the most used Pokémon providing it in the current regulation; linked from LEGIO's checklist, with "Build with this formation". | 3 |
+| CMP-F25 | **Past regulations** (D133): the usage overview's regulation selector also lists past regulations, each with its final ranking, dates and most used Pokémon, from the usage history. | 3 |
 
 ### Rules
 
@@ -447,6 +451,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 - **The optimizer finds, it never judges** (D127): it meets the benchmarks it is given with the smallest spread, by exhaustive search; it never drops a benchmark or decides which are worth having (Q97). Item, ability and moves are never changed. Its result reaches a team only after confirmation.
 - Mechanics are always the current game's (Champions), whatever the team's stat system (D38).
 - Team-based calculations (CMP-F04, CMP-F14, CMP-F15, STR-F21) always use the team's exact values; when a value comes from usage data instead, it is labelled.
+- **The path guides, it never blocks** (D131): every page is reachable without it; read marks are private and never become points or ranks.
 - **Written once, kept current by data** (D107): fundamentals texts explain mechanics only and never name what is popular now; examples of who uses a concept come from the live part, with its source and period like all usage data.
 
 ### Open questions
@@ -465,6 +470,9 @@ None. Usage data (D41) and the calculator (D42) were decided in the data strateg
 - **CMP-F20** *Given* any result, *when* I choose "Copy result", *then* the clipboard holds the same line `@smogon/calc` produces for it.
 - **CMP-F21** *Given* usage data, *when* I type the first letters of six Pokémon, pressing Enter after each, *then* the opponent has six members, each with its most common set and every value labelled as assumed; *when* I set one member's item to Choice Scarf, *then* only that value stops being assumed and the board updates. *Given* an open team list pasted as Showdown text without spreads, *then* items, abilities and moves are kept and the spreads are assumed.
 - **CMP-F22** *Given* an active team and an opponent's six, *then* the board shows 36 pairs with the best attack each way, its range and KO chance, and who moves first, within one second; *when* I turn on Tailwind for my side, *then* the speed order changes across the board; *when* I set an opponent at 60% HP and reload, *then* it is still at 60%.
+- **CMP-F23** *Given* the ATHENAEUM, *when* I choose "Start here", *then* the first beginner page opens with "Lesson 1 of N" and a next lesson; *when* I choose "Skip to the fundamentals", *then* the first fundamentals page opens; *given* I have read three lessons and reload, *then* they are still marked as read.
+- **CMP-F24** *Given* the Trick Room formation page and usage data, *then* it shows its written part and, for the setter premise, the most used Pokémon with Trick Room in their common sets, with source and period; *when* I choose "Build with this formation", *then* LEGIO opens a new team with that formation and its checklist.
+- **CMP-F25** *Given* usage history for a past regulation, *when* I choose it in the selector, *then* the overview shows its final ranking and dates, labelled as past; the current regulation is the default.
 - **CMP-F14** *Given* a chosen Pokémon and an active team, *then* every one of its damaging moves shows a damage range and KO chance against each of the six members.
 
 **Testing approach:** comparison tests against the reference calculator for a set of known matchups; unit tests for combined and accuracy-adjusted probabilities; validation tests on the usage data files.

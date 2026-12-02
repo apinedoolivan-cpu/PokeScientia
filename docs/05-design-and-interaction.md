@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.30 — approved 2026-12-02** · Owner: @Alex
+**Version 1.31 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.30, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.31, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -376,6 +376,17 @@ One page at a time: two tabs, "I · Identidad" and "II · Ciencia", with swipe b
 
 Beside the calculator's two sides, a panel «Objetivos» / "Benchmarks": the list in priority order, each a plain line with its opponent («Aguantar Fuerza Lunar de Flutter Mane · ≥ 94 %»), editable and reorderable; «Añadir como objetivo» / "Add as benchmark" under every result. «Optimizar» / "Optimize" shows, in Metagross's order, the assumptions first, then the spread and nature, then each benchmark with its rolls, and the leftover points. When not all can be met, the met ones are ticked and each missing one says what it needs, in words and numbers. «Aplicar al miembro» / "Apply to member" asks first. «Copiar resultado» / "Copy result" sits beside every result. The member's spread reasons (D128) appear in LEGIO under its spread, one line each.
 
+### ATHENAEUM: the path, formations and past regulations (D131–D133)
+
+| How it works | What is used |
+| --- | --- |
+| «Empieza aquí» / "Start here": the learning path | Usage overview, with past regulations in its selector |
+| Fundamentals | Common sets and roles |
+| Formations | Trends |
+| Glossary | Your team in the metagame |
+
+The path's start shows its lessons in order and «Saltar a los fundamentos» / "Skip to the fundamentals". Each lesson ends with «Lección anterior» / «Siguiente lección» and «Lección 4 de 15»; a read lesson shows a small mark in the list, nothing more. A past regulation is labelled «Regulación anterior» / "Past regulation" wherever it is shown.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" with the «Rival» tag; «Limpiar» / "Clear" ends the match.
@@ -464,7 +475,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | HERBARIUM design (D111) | M1.13 | Its chapters, the berry spread, the bookmarks, the botanical line drawings |
 | COLOSSEUM design | Phase 4 specification | Includes Three.js exploration (Q63) |
 | CIRCUS design | M3.9 | The player area, the team lists beside it, the replay row, Rillaboom's frame and the herald's notice; the racetrack imagery |
-| ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page. The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
+| ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page; the learning path's start, lesson navigation and read marks (D131); formation pages (D132); the past-regulations selector (D133). The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
 | FORUM design | Phase 6 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97) |
 | Companion presenters | After the MVP | Optional; in Phase 7 a way to reach the assistant (D82, Q82) |
 
@@ -549,6 +560,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D128 | A spread's reasons as plain lines under the spread in LEGIO and on the team sheet (section 9). |
 | D129 | "Copy result" beside every result, as the standard result line (section 9). |
 | D130 | The match board: one keyboard-first screen, your six against the opponent's six, assumed values marked, one list per member on phones (section 9). |
+| D131 | The learning path: start, lessons in order, skippable, read marks only (section 9). |
+| D132 | Formation pages in the ATHENAEUM, from the same definition as LEGIO's (section 9). |
+| D133 | Past regulations in the usage overview's selector, labelled as past (section 9). |
 
 ### Proposals awaiting approval
 

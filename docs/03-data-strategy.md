@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.15 — approved 2026-12-02** · Owner: @Alex
+**Version 1.16 — approved 2026-12-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.15, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.16, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -16,6 +16,7 @@ Version 1.15, approved. Defines where every piece of data comes from, under whic
 - Version 1.13 adds the user's marks in the BIBLIOTHECA (D121) to browser storage, in section 10.
 - Version 1.14 adds the formation definitions (DAT-F21, D125) to our own texts in section 16, and teams' versions, families and game plans (D124, D126) to browser storage in section 10.
 - Version 1.15 adds the match board's current match (D130) to browser storage, in section 10.
+- Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
 ## Summary
@@ -315,7 +316,7 @@ The CIRCUS (M10) shows the big official VGC events. No source offers them as ope
 
 ## 16. Our own texts (Phases 1 and 3, D107)
 
-The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125) are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
+The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125, with the written part of their ATHENAEUM pages, D132), plus the learning path's beginner pages (D131), are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
 
 - **No translation from sources** (D2 is about game data): both languages are written, and the pipeline rejects a term or text missing either.
 - **What they may say:** mechanics only. Anything that changes with the regulation (who is popular, what is legal) is read from the usage and regulation data at build time, never written into the text, so a new regulation needs no rewriting.
