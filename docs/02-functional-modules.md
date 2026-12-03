@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.36 — approved 2026-12-03** · Owner: @Alex
+**Version 1.37 — approved 2026-12-03** · Owner: @Alex
 
 ## Document status
 
-Version 1.36, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.37, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -333,6 +333,7 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 | STR-F30 | **Formation and checklist** (D125): choose the team's formation (optional, one), shown as a label in the library; its checklist of premises, each ticked or not with the member that covers it, and a link to its fundamentals page. No recognition, no change to the analyses. | 3 |
 | STR-F31 | **A spread's reasons** (D128): each member keeps the benchmarks its spread was made for, shown in the editor and on the team sheet as plain lines recalculated with the current spread (a line that no longer holds is marked), with "Optimize again". | 3 |
 | STR-F32 | **Rival teams** (D130): a team saved from the match board keeps its assumed values labelled until edited; an optional "Rival" tag lets the library show the trainer's teams and rivals apart; a rival can be loaded as the opponent against any team. | 3 |
+| STR-F33 | **Test in the Colosseum** (D137): from the editor, opens the COLOSSEUM's battle setup with this team, as "Calcular" opens ABACUS. | 4 |
 | STR-F20 | **Active team** (X-12, D68). Choose the active team from the library or the strip; switch or clear it at any time. The strip shows the six Pokémon, opens the team in LEGIO, and offers to create or import a team when none is active. | 2 |
 | STR-F15 | **Benchmarks.** Speed tiers compared against popular threats in the regulation. | 3 |
 | STR-F16 | **Fill from common set.** Fill a slot with a common set from usage data. | 3 |
@@ -438,7 +439,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | CMP-F19 | **Spread optimizer** (D127): one Pokémon against a list of benchmarks (survive, KO, outspeed, move after under Trick Room), each with its opponent and field, added from any result ("Add as benchmark") or, with usage data, from a threat's common set; finds the smallest spread meeting all of them, and the nature unless fixed; leftover points to a chosen stat; each benchmark's exact result and every assumption shown; when not all can be met, what the best spread meets and what each missing one needs; one benchmark is the reverse calculation; "Apply to member" after confirmation. | 3 |
 | CMP-F20 | **Copy result** (D129): every result copies as the community's standard result line, in English, as produced by `@smogon/calc`. | 3 |
 | CMP-F21 | **The opponent's team** (D130): six quick fields (keyboard only, either language), a pasted Showdown text or PokéPaste link, or any saved team; every value not given comes from the most common set (or a plain default before usage data) and is labelled as assumed; revealed values corrected with one click; "Save as team". | 3 |
-| CMP-F22 | **The match board** (D130): the active team against the opponent's six; for each pair the best attack each way with range and KO chance and who moves first, computed in the background in under a second; one click to the full calculation and back; one field bar for the whole board; an optional match state (current HP, stat changes) kept across reloads until cleared. Works on phones. | 3 |
+| CMP-F22 | **The match board** (D130): the active team against the opponent's six; from Phase 4, "Play this match" opens a COLOSSEUM battle against that opponent (D138); for each pair the best attack each way with range and KO chance and who moves first, computed in the background in under a second; one click to the full calculation and back; one field bar for the whole board; an optional match state (current HP, stat changes) kept across reloads until cleared. Works on phones. | 3 |
 | CMP-F23 | **The learning path** (D131): "Start here" leads through the beginner pages, then the fundamentals, then the formation pages, in order; previous and next lesson and the reader's place on each page; "Skip to the fundamentals"; pages read marked in the browser. Every page stays reachable directly. | 3 |
 | CMP-F24 | **Formation pages** (D132): one per formation (DAT-F21), with the written part and a live part listing, for each premise, the most used Pokémon providing it in the current regulation; linked from LEGIO's checklist, with "Build with this formation". | 3 |
 | CMP-F25 | **Past regulations** (D133): the usage overview's regulation selector also lists past regulations, each with its final ranking, dates and most used Pokémon, from the usage history. | 3 |
@@ -498,7 +499,7 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 | LAB-F04 | **Real damage values.** All numbers come from the battle engine and the calculator, never scripted (closes Q5). | 4 |
 | LAB-F05 | **Playback controls:** play, pause, replay, speed. A calm version for reduced motion (X-06). | 4 |
 | LAB-F06 | **Effect library** by move type and category (generic effects per type, not one per move). | 4 |
-| LAB-F07 | **Battle setup.** Your side starts from the active team (X-12) or any saved team. The rival is another saved team, a pasted Showdown team, or a sample team from usage data. Team preview: each side chooses four of its six and the two leads; "Test this opening" fills your side from one of the team's openings (STR-F28, D126). | 4 |
+| LAB-F07 | **Battle setup.** Your side starts from the active team (X-12) or any saved team. The rival is another saved team (those tagged "Rival" listed first, D138), a pasted Showdown team, a sample team from usage data, or the opponent of ABACUS's match board ("Play this match", D138). The version or variant to test is chosen here (D137). Team preview: each side chooses four of its six and the two leads; "Test this opening" fills your side from one of the team's openings (STR-F28, D126). | 4 |
 | LAB-F08 | **Turn matrix.** Before choosing, every move of each active Pokémon is shown against each possible target: damage range and KO chance (ABACUS), or what the move does if it deals no damage (Protect, Tailwind, Fake Out, stat changes…). | 4 |
 | LAB-F09 | **Play a turn.** Choose an action for each active Pokémon (a move with its target, a switch, or Mega Evolution when available) and resolve the turn with the battle engine: order, damage, effects, fainting and replacements. | 4 |
 | LAB-F10 | **You choose what chance does** (testing mode). Before playing a turn, set the outcome of each random event: damage roll (minimum, average, maximum or a specific roll), critical hit, hit or miss, secondary effects, speed ties. Anything not set is left to **real luck**. | 4 |
@@ -507,6 +508,9 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 | LAB-F13 | **Real match mode.** You choose only your side's actions; the rival chooses automatically with simple, documented rules (D75): the move with the best KO chance or damage according to the calculator, Protect when threatened, speed control when slower. Chance is always real. Open team sheets as in official VGC: the rival's moves, items and abilities are visible; its spreads and natures are not. | 4 |
 | LAB-F14 | **Smarter rival.** A rival that plans ahead and predicts, possibly using the AI assistant (M8). Still a practice partner, not an unbeatable player (D76). | 7+ |
 | LAB-F15 | **Action scoring** (D77). For a given battle state and Pokémon, every possible action (each move with each target, each switch) ranked with a score and its facts: damage, KO chance, speed order, what the rival can do in return. Built for the rival (LAB-F13) and reused by the turn advisor (AIA-F03). Works without the user interface. | 4 |
+| LAB-F16 | **Restart with the current team** (D137): starts the battle again with the team as it is now in LEGIO, keeping the rival and the opening. | 4 |
+| LAB-F17 | **Replay with another variant** (D137): the same turns (rival, opening, actions, forced outcomes) replayed with another variant or version of the family, as a new branch; stops at the first action the other variant cannot take and names it. | 4 |
+| LAB-F18 | **Battle summary** (D139): the result (won, lost or unfinished; tested results labelled, forced outcomes noted) and at most five key moments found by fixed rules from the history, ordered by turn. Facts only. | 4 |
 
 ### Rules
 
@@ -515,6 +519,7 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 - Testing mode controls both sides and allows forced outcomes; real match mode controls one side and never forces outcomes. A tested result is never presented as a real one.
 - Every turn can be read as text in the history; the animation is optional and has a reduced-motion version (X-06).
 - A battle lives in the page while it is open. Saving and sharing battles is not part of the first version.
+- **The battle summary states facts, never a judgment** (D139): its key moments come from fixed rules over the history; why they happened is Incineroar's review in Phase 7 (AIA-F07).
 - The rival and the turn advisor share one action scoring (LAB-F15, D77). Anything that simulates the rival must **not** assume it always plays the top-scored action; simulations include other reasonable choices.
 - Pokémon images come only from the chosen sources; all effects, fields and UI are original work.
 
@@ -524,7 +529,7 @@ Reads Pokémon, moves, abilities, items and saved teams; usage data for sample r
 
 ### Connections
 
-Receives the active team from M3 (X-12) and damage calculations from M4. A turn or matchup can open ABACUS for a closer look. LAB-F14 may later use M8.
+Receives the active team from M3 (X-12), any version or variant of it (D124), and damage calculations from M4. LEGIO's editor opens a test here (STR-F33); ABACUS's match board opens a battle against its opponent (D138). A turn or matchup can open ABACUS for a closer look. LAB-F14 may later use M8.
 
 ### Acceptance criteria (draft)
 
@@ -532,6 +537,9 @@ Receives the active team from M3 (X-12) and damage calculations from M4. A turn 
 - **LAB-F08** *Given* both sides' leads, *then* each move of each active Pokémon shows a damage range and KO chance against each possible target, or a description of its effect.
 - **LAB-F10** *Given* I set Earthquake's roll to minimum and no critical hit, *when* the turn is played, *then* the history shows exactly the minimum damage of the calculator's range against each target, with spread damage applied, and marks the outcome as forced.
 - **LAB-F12** *Given* three turns have been played, *when* I return to turn 2 and choose different moves, *then* a new branch is created and the original turn 3 can still be viewed.
+- **STR-F33/LAB-F16** *Given* a battle started from LEGIO, *when* I change a move in LEGIO and choose "Restart with the current team", *then* the battle restarts with the new move, the same rival and the same opening.
+- **LAB-F17** *Given* three turns played with variant A, *when* I replay with variant B, *then* a new branch plays the same actions and forced outcomes with B and can be compared with A's turn by turn; *given* B lacks a move A used on turn 2, *then* the replay stops before turn 2 and names the move.
+- **LAB-F18** *Given* a finished battle where my Urshifu was knocked out on turn 2 before moving, *then* the summary shows the result and "Urshifu was outsped and knocked out on turn 2 before acting" among at most five key moments; *given* a forced critical hit decided a knockout, *then* that moment says so.
 - **LAB-F13** *Given* real match mode, *then* the rival's actions are chosen automatically, no outcome can be forced, and the rival's spreads and natures are not shown.
 
 **Testing approach:** unit tests for the setup, the rival's rules and the history and branching logic; tests that compare forced outcomes with the calculator's numbers; end-to-end tests for a full test battle and a real match; the animated stage checked visually and in reduced motion.

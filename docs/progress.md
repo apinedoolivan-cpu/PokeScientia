@@ -6,6 +6,21 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-03 · The COLOSSEUM review (D137–D139)
+
+- **Done:**
+  - Checked that commit `d291094` matches the files sent.
+  - Continued the hall-by-hall review with the COLOSSEUM. The owner's frame: testing the LEGIO team is the hall's main purpose; analysis, not recreating the game or Showdown.
+  - Decided D137: "Test in the Colosseum" from LEGIO's editor; choosing a version or variant; "Restart with the current team"; "Replay with another variant" to compare variants turn by turn. STR-F33, LAB-F16, LAB-F17.
+  - Decided D138: rivals listed first; "Play this match" from ABACUS's match board. A direct CIRCUS button not added.
+  - Decided D139: the battle summary: the result and up to five key moments by fixed rules. LAB-F18.
+  - Dropped drills: every turn can already be controlled. Parked a match record (P7) and saving battles (P8). Choosing four at team preview (random or chosen) to be discussed later.
+  - Docs updated: vision v1.48, decision map, modules v1.37, architecture v1.27, design v1.33, roadmap v1.34, CLAUDE.md.
+- **Next:** the same review for the FORUM. Names review later. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b).
+
+---
+
 ## 2026-12-03 · The CIRCUS review (D134–D136)
 
 - **Done:**

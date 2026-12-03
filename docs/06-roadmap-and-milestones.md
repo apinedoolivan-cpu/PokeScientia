@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.33 — approved 2026-12-03** · Owner: @Alex
+**Version 1.34 — approved 2026-12-03** · Owner: @Alex
 
 ## Document status
 
-Version 1.33, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.34, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -401,7 +401,7 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 **Phase 4 — COLOSSEUM (`v0.5.0`).** The largest phase, on purpose (D73). Specify it fully first (LAB features, Q63), then three parts:
 
 1. **Battle engine spike** (Q75): check `@pkmn/sim` for Champions support, forced outcomes, saving and restoring states, and simulation speed.
-2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), including "Test this opening" (D126), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12). Usable as text alone.
+2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), including "Test this opening" (D126), "Test in the Colosseum" from LEGIO, the version or variant choice, "Restart with the current team" and "Play this match" (STR-F33, LAB-F16, D137, D138), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12), replaying with another variant (LAB-F17) and the battle summary (LAB-F18, D139). Usable as text alone.
 3. **The animated stage:** PixiJS setup, doubles stage, effect library, animated turns and playback controls with a reduced-motion version (LAB-F01, F02, F04–F06); the optional Three.js exploration (Q63).
 4. **Real match mode:** the action scoring (LAB-F15, D77) and the simple rival that uses it (LAB-F13, D75).
 
@@ -490,4 +490,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D130 | The match board is built right after the usage data (M3.3b, about 12–16 h), before the ATHENAEUM: it is one of the project's reasons to exist (R20). |
 | D131–D133 | The learning path and formation pages join M3.5 (about 8–13 h more, mostly writing); past regulations join M3.4 (about 2 h). |
 | D134–D136 | Watched marks, the winner after watching and the season calendar join M3.9 (about 2–3 h more). |
+| D137–D139 | The LEGIO link, "Play this match", replaying with another variant and the battle summary join Phase 4's testing mode; the match record (P7) and saving battles (P8) are parked. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

@@ -104,7 +104,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - Animation (D56): 2D stack. GSAP for interface motion and timelines; PixiJS for the COLOSSEUM's stage. Three.js is
   only a Phase 4 exploration option (Q63).
 - COLOSSEUM (D73–D75): turn-by-turn battle testing in doubles. Turns are resolved by Showdown's engine (`@pkmn/sim`);
-  never write battle rules ourselves.
+  never write battle rules ourselves. Analysis, not recreating the game. Joined to LEGIO (D137): "Test in the
+  Colosseum", version or variant choice, restart with the current team, replay the same turns with another variant.
+  "Play this match" from ABACUS's board (D138). Battle summary: result and key moments by fixed rules (D139).
 - AI assistant (D76, D77, Phase 7): its main use is the turn advisor. Code calculates, the AI explains and never
   invents numbers; a predictable tutor, not a perfect opponent. The rival and the advisor share one action scoring.
   Its voice is each hall's presenter, peers that can hand questions to each other (D82; details Q82).
