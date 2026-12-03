@@ -6,6 +6,20 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-03 · The CIRCUS review (D134–D136)
+
+- **Done:**
+  - Checked that commit `d37e180` matches the files sent.
+  - Continued the hall-by-hall review with the CIRCUS. A spoiler-free mode led to the question of why the hall showed the winner at all: it is a place to watch, and the winner gave away the ending of its finals.
+  - Decided D134: no winner in the event panel; a watched final shows "Champion" beside its winning team; replays labelled by round and players. Spoiler-free mode not needed. Revises CIR-F02.
+  - Decided D135: watched marks, undoable by hand, in the backup. Resuming where a video stopped left for later. CIR-F08.
+  - Decided D136: the season calendar of upcoming covered events, from the official Play! Pokémon calendar only, each date marked with when it was checked. CIR-F09.
+  - Docs updated: vision v1.47, modules v1.36, data strategy v1.17, architecture v1.26, design v1.32, roadmap v1.33, CLAUDE.md.
+- **Next:** the same review for the COLOSSEUM. Names review later. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b).
+
+---
+
 ## 2026-12-02 · The ATHENAEUM review (D131–D133)
 
 - **Done:**

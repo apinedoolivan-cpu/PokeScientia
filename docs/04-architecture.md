@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.25 — approved 2026-12-02** · Owner: @Alex
+**Version 1.26 — approved 2026-12-03** · Owner: @Alex
 
 ## Document status
 
-Version 1.25, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.26, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -272,6 +272,7 @@ Parameterized routes list their IDs at build time with `getPrerenderParams`, rea
 - Preferences (language, theme, dismissed presenters, **active team ID**) use localStorage through a `PreferencesService`, with safe defaults if storage is unavailable. If the stored active team no longer exists, no team is active.
 - **The CIRCUS draft** (D120, Phase 3): the latest CIRCUS team left unsaved, with its event, player, round and the date it was opened, as one localStorage entry through a `DraftService` in `core/`, outside the team library and its schema. Opening another CIRCUS team replaces it; it is removed when the team is saved, wiped, a week old (checked on read) or local data is cleared. It is not part of the backup.
 - **Marks** (D121, Phase 1): the user's marked pages and notes, as one localStorage entry through a `MarksService` in `core/`, keyed by the page's kind and stable ID (`pokemon:ninetales-alola`, `item:choice-scarf`). Notes are plain text, at most 200 characters, never rendered as HTML (guideline 10).
+- **Watched replays** (D135, Phase 3): the IDs of replays played, as one localStorage entry through a `WatchedService` in `halls/circus/`; the "Champion" label reads it (D134). In the full backup.
 - **The current match** (D130, Phase 3): the opponent's six and the optional match state as one localStorage entry through a `MatchService` in `halls/calculator/`, kept until cleared.
 
 ## 11. Testing
@@ -511,6 +512,7 @@ Approved in review on 2026-11-04.
 | — | D127–D129 | The optimizer as pure functions in `domain/` over the `@smogon/calc` wrappers, run in a Web Worker so the page stays responsive; members' `benchmarks` in the team schema; "Copy result" from the library's own description |
 | — | D130 | The match board in `halls/calculator/`: the 36 pairs computed by the `domain/` damage functions in the same Web Worker as the optimizer, under one second; `MatchService` for the current match; the `rival` tag and assumed markers in the team schema (section 10) |
 | — | D131–D133 | `/strategy/start` and `/strategy/formations/:id` prerendered; the path's order as a list in `pipeline/manual/` beside the texts; read marks as one localStorage entry; formation pages read DAT-F21, the same file LEGIO uses; past regulations from the usage history files |
+| — | D134–D136 | `WatchedService` in `halls/circus/` (localStorage, in the backup); the tournaments file gains upcoming events with check dates and each final's winner, validated by the pipeline |
 
 ## Sources
 

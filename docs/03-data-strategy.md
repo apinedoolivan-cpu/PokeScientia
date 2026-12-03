@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.16 — approved 2026-12-02** · Owner: @Alex
+**Version 1.17 — approved 2026-12-03** · Owner: @Alex
 
 ## Document status
 
-Version 1.16, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.17, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -17,6 +17,7 @@ Version 1.16, approved. Defines where every piece of data comes from, under whic
 - Version 1.14 adds the formation definitions (DAT-F21, D125) to our own texts in section 16, and teams' versions, families and game plans (D124, D126) to browser storage in section 10.
 - Version 1.15 adds the match board's current match (D130) to browser storage, in section 10.
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
+- Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
 ## Summary
@@ -230,6 +231,7 @@ Stat formulas (both systems and the converter, DS-3) are written by us, because 
 | The current match (D130, Phase 3) | localStorage | Small: the opponent's six and the optional match state, until cleared; a rival saved as a team goes with the teams |
 | The CIRCUS draft (D120, Phase 3) | localStorage | One small team, temporary: the latest CIRCUS team left unsaved, kept a week, outside the team library and the backup |
 | Marks and their notes (D121, Phase 1) | localStorage | Small: page IDs and short notes; in the full backup from Phase 2 |
+| Watched replays (D135, Phase 3) | localStorage | Small: replay IDs; in the full backup |
 | Pokédex data for offline use | Service worker cache | Later, optional |
 
 **DS-8, approved as D43:** adopt this split, and ask the browser for persistent storage so teams aren't cleared under storage pressure. Backup export (STR-F07) remains the safety net. This closes Q26.

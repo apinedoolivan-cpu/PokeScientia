@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.31 — approved 2026-12-02** · Owner: @Alex
+**Version 1.32 — approved 2026-12-03** · Owner: @Alex
 
 ## Document status
 
-Version 1.31, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.32, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -474,7 +474,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | PANTHEON design (D108) | M1.12 | Its four chapters, the allowed mark, the frontispiece, the category bookmark on the entry |
 | HERBARIUM design (D111) | M1.13 | Its chapters, the berry spread, the bookmarks, the botanical line drawings |
 | COLOSSEUM design | Phase 4 specification | Includes Three.js exploration (Q63) |
-| CIRCUS design | M3.9 | The player area, the team lists beside it, the replay row, Rillaboom's frame and the herald's notice; the racetrack imagery |
+| CIRCUS design | M3.9 | The player area, the team lists beside it, the replay row with round, players and watched marks («Visto» / "Watched", undoable), the "Champion" label after a watched final (D134), the season calendar with «comprobado el [fecha]» (D136), Rillaboom's frame and the herald's notice; the racetrack imagery |
 | ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page; the learning path's start, lesson navigation and read marks (D131); formation pages (D132); the past-regulations selector (D133). The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
 | FORUM design | Phase 6 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97) |
 | Companion presenters | After the MVP | Optional; in Phase 7 a way to reach the assistant (D82, Q82) |
@@ -530,7 +530,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D99 | The ARMAMENTARIUM: the BIBLIOTHECA's room for items, with cabinets by category; no menu entry and no presenter of its own (Mew presents it) (section 8). Revised by D110: a book, not a room. |
 | D100 | Every item is shown: battle items with the full page, the rest with encyclopedic data; the list opens on items available in the current game (section 8). Revises D31. |
 
-### Approved (2026-11-24 to 2026-12-02)
+### Approved (2026-11-24 to 2026-12-03)
 
 | ID | Decision |
 | --- | --- |
@@ -563,6 +563,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D131 | The learning path: start, lessons in order, skippable, read marks only (section 9). |
 | D132 | Formation pages in the ATHENAEUM, from the same definition as LEGIO's (section 9). |
 | D133 | Past regulations in the usage overview's selector, labelled as past (section 9). |
+| D134 | The CIRCUS shows no winner; "Champion" beside a watched final's winning team; replays labelled by round and players (section 14). |
+| D135 | Watched marks on replays, undoable (section 14). |
+| D136 | The season calendar, each date "checked on" against the official calendar (section 14). |
 
 ### Proposals awaiting approval
 

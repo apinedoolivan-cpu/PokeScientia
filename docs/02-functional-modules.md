@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.35 — approved 2026-12-02** · Owner: @Alex
+**Version 1.36 — approved 2026-12-03** · Owner: @Alex
 
 ## Document status
 
-Version 1.35, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.36, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -103,7 +103,7 @@ These rules apply to every module and are not repeated in module sections.
 | SHL-F08 | **Presenter area** in each hall (X-10). | 0 |
 | SHL-F09 | **Music** (D80). A small control in the header: play or pause, volume, track name. Off by default and remembered (X-14); files load only when played. Only free-licensed tracks in a style that fits the academy or Pokémon, credited on About; optionally a different track per hall. | 1 |
 | SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), and restoring dismissed presenter introductions. **Clear local data**, after a confirmation that says what will be removed. | 1 |
-| SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks and preferences, D121) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. | 2 |
+| SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks, watched replays and preferences, D121, D135) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. | 2 |
 | SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
 | SHL-F14 | **The wax tablet** (D120): at the ATRIUM, a small wax tablet with one line while a CIRCUS team opened in LEGIO is left unsaved (CIR-F05): the player, the event and the round, with "Open in LEGIO" and "Wipe", framed by Arcanine in a fixed text. Only the latest unsaved team; it expires one week after it was opened. Not shown when there is no draft. | 3 |
@@ -173,7 +173,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F13 | **Type combination tiers** (D71): the owner's hand-made ranking of all 171 type combinations (18 single types, 153 pairs) in six tiers, S, A, B, C, D and F, kept in `pipeline/manual/type-tiers.csv`. | 0 |
 | DAT-F14 | **Smogon tiers** (D81, D83): for every Pokémon and form, read from Showdown's data: the Champions singles tier, the National Dex tier, and the Doubles tier from the most recent generation in which it was legal, with that generation. Nothing is maintained by hand; values change only when the `@pkmn` packages are updated. | 0 |
 | DAT-F15 | **VGC usage history** (D83): for every Pokémon and form, its best usage rank in any VGC format in Smogon's statistics archive, with the format and month, condensed by the pipeline into one small file. | 3 |
-| DAT-F16 | **Official tournaments** (D104): the hand-curated tournaments file for the CIRCUS (events, video IDs, the two players and their open team lists for each replay, the season's top players, a source link for every fact), validated like the other manual files: every Pokémon, ability, item and move resolves to our IDs, and a replay without both team lists stops the build. | 3 |
+| DAT-F16 | **Official tournaments** (D104): the hand-curated tournaments file for the CIRCUS (events, video IDs, the two players and their open team lists for each replay, the season's top players, the upcoming covered events with the date each was checked against the official calendar (D136), the winner of each final, used only after it is watched (D134), a source link for every fact), validated like the other manual files: every Pokémon, ability, item and move resolves to our IDs, and a replay without both team lists stops the build. | 3 |
 | DAT-F17 | **Glossary** (D107): competitive terms with a short definition in Spanish and English, hand-written in `pipeline/manual/`, each with a stable ID and, from Phase 3, the fundamentals page it links to. | 1 |
 | DAT-F18 | **Fundamentals texts** (D107, D131): one written explanation per concept in both languages, including the beginner pages of the learning path, hand-written in `pipeline/manual/`, with the doubles category (DAT-F11) its live part reads. Mechanics only: no usage or regulation-specific claims. | 3 |
 | DAT-F19 | **Pokémon categories** (D109): each Pokémon's category and sublabel from Showdown's tags, written into the Pokédex data; the PANTHEON's group texts in both languages and the notes where lore differs, hand-written in `pipeline/manual/`. | 1 |
@@ -662,25 +662,28 @@ Private messages, image uploads, custom avatars, real-time chat, email notificat
 | ID | Feature | Phase |
 | --- | --- | --- |
 | CIR-F01 | **The player** (D103). The centre of the page: Pokémon's official YouTube broadcast of the current or latest big event, live while it runs, otherwise its recorded matches. YouTube's embedded player in privacy-enhanced mode, loaded only when I press play (D104). | 3 |
-| CIR-F02 | **The event panel.** Beside the player: the event's name, dates, place, game, regulation and division, the winner when known, and links to the official results and to community sources for the full standings. | 3 |
-| CIR-F03 | **Past replays.** A row of recorded matches to choose from, mainly the top cut and finals of past Internationals and Worlds, grouped by season; choosing one loads it in the player and updates the panel. | 3 |
+| CIR-F02 | **The event panel.** Beside the player: the event's name, dates, place, game, regulation and division, and links to the official results and to community sources for the full standings. | 3 |
+| CIR-F03 | **Past replays.** A row of recorded matches to choose from, mainly the top cut and finals of past Internationals and Worlds, grouped by season, each labelled with its round and the two players' names; choosing one loads it in the player and updates the panel. A watched final shows "Champion" beside its winning team (D134). | 3 |
 | CIR-F04 | **Both teams beside the replay** (D103). The two players' open team lists, shown beside the video and never over it: species, ability, item and moves, plus Tera Type in Scarlet and Violet events. Each Pokémon links to its Pokédex entry. Source linked. | 3 |
 | CIR-F05 | **Open in LEGIO.** Each team opens in LEGIO with one click as a new, unsaved team: Free format with warnings for teams from earlier games (D27, D32); spreads, missing from the lists, get defaults marked as such. Nothing goes into the team library until I save it; until then it is kept as a draft for one week, only the latest, and the ATRIUM's wax tablet reminds me of it (SHL-F14, D120). | 3 |
 | CIR-F06 | **The season's top players.** A short list, about the top ten of the Masters Championship Points standings: name, country and points, with the date of the standings and a link to the official standings. | 3 |
 | CIR-F07 | **The herald's notices** (D105). Rillaboom announces the big events, from the dates in the data: before and during an event, the CIRCUS door at the ATRIUM shows the event and when it airs; while it is live, a small notice that can be dismissed appears in every hall and leads to the CIRCUS. | 3 |
+| CIR-F08 | **Watched marks** (D135): a replay is marked as watched once played; the mark can be undone by hand; stored in the browser and in the full backup. | 3 |
+| CIR-F09 | **Season calendar** (D136): the upcoming International and World Championships with name, dates, place and regulation, each "from the official calendar, checked on [date]", and a link to the official calendar. | 3 |
 
 ### Rules (D102–D104)
 
 - **VGC only, Masters only,** and only the big events of the official circuit: the International Championships and the World Championships. Other tournaments wait for Q95, under the same coverage rule.
 - **Coverage rule:** an event is shown only when its data is complete and the teams of every replay shown are public (open team lists). In practice the archive starts at the 2023 season at most.
 - **Embed only:** videos come from Pokémon's official channel and are never downloaded, re-uploaded or restreamed. Nothing is drawn over the player. If a video is removed or can't be embedded, the panel offers a link to watch it on YouTube.
-- **Facts with sources:** every event, team and ranking shows where it comes from; nothing is copied from articles or reports.
+- **Facts with sources:** every event, team and ranking shows where it comes from; nothing is copied from articles or reports. Event dates come only from the official Play! Pokémon calendar (D136).
+- **No result before the match** (D134): the hall never shows who won an event; a final's winner appears only on its teams, after that final is watched. The official results are linked.
 - **Players:** adults of the Masters division only; name, country, results and teams as the official results publish them; no profiles, photos or personal details. A player who asks to be removed is removed.
 - **No live detection:** "live" means the event's broadcast times in the data. The CIRCUS never reads any API.
 
 ### Data
 
-Reads the tournaments file (DAT-F16). Stores only a dismissed herald notice and, through LEGIO, the latest team left unsaved as a draft (D120), both in the browser.
+Reads the tournaments file (DAT-F16). Stores a dismissed herald notice, the watched marks (D135) and, through LEGIO, the latest team left unsaved as a draft (D120), all in the browser.
 
 ### Connections
 
@@ -692,6 +695,9 @@ Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon
 - **CIR-F04** *Given* a replay, *then* both players' teams are shown beside the video, and no element covers the player.
 - **CIR-F05** *Given* a team from a Scarlet and Violet event, *when* I open it in LEGIO, *then* it opens unsaved in the Free format, with warnings for anything not available in the current game and its spreads marked as defaults; *if* I leave without saving, *then* it is kept as the draft shown on the ATRIUM's wax tablet (SHL-F14).
 - **DAT-F16** *Given* a replay in the tournaments file with only one team list, *then* the pipeline stops and names the replay.
+- **CIR-F02/D134** *Given* a past event, *then* the panel names no winner and the replay row labels each replay with its round and players; *when* I watch its final, *then* "Champion" appears beside the winning team; *when* I undo the watched mark, *then* the label disappears.
+- **CIR-F08** *Given* I play a replay and reload, *then* it is marked as watched; *when* I undo the mark, *then* it is unwatched; *when* I export a full backup and import it elsewhere, *then* the marks come with it.
+- **CIR-F09** *Given* the tournaments file lists an upcoming International with its checked date, *then* the calendar shows it with dates, place, regulation and "checked on", and links to the official calendar; *given* an event's dates have passed, *then* it leaves the calendar.
 - **CIR-F07** *Given* an event's broadcast times include now, *when* I open any hall, *then* I see the herald's notice, and once dismissed it stays dismissed for that event.
 
 **Testing approach:** pipeline validation tests on the tournaments file; end-to-end tests of loading on click, opening a team in LEGIO and the herald's notice.

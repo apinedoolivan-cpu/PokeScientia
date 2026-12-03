@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.32 — approved 2026-12-02** · Owner: @Alex
+**Version 1.33 — approved 2026-12-03** · Owner: @Alex
 
 ## Document status
 
-Version 1.32, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.33, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -46,7 +46,7 @@ A milestone is done when all of these hold:
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 60–90 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
 | 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan | 14 | 86–132 h | `v0.3.0` |
-| 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 13 | 133–206 h | `v0.4.0` |
+| 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 13 | 135–209 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing, animated stage, real match | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
 | 6 | FORUM | Reddit-style discussion with attachments from the halls; moderation in layers | outline | 90–150 h | `v0.7.0` |
@@ -392,7 +392,7 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 - [ ] **M3.6 — Threat list** (STR-F21): the most-used threats against the active team, with "Calcular" on each row and the team's matchup note on its threat's row (STR-F29, D126).
 - [ ] **M3.7 — Teams meet the metagame** (CMP-F05, CMP-F12, CMP-F15, STR-F15, STR-F16): benchmarks, one against many, your team in the metagame, fill from common set; benchmarks from a threat's common set in the optimizer (CMP-F19).
 - [ ] **M3.8 — CIRCUS data** (DAT-F16, D104) · ~6–10 h: the tournaments file in `pipeline/manual/` and its validation; the current season's Internationals and Worlds, with the top cut replays and both team lists for each, and the top players; check how a live broadcast is embedded (the live video's ID by hand, or a channel-level live address).
-- [ ] **M3.9 — CIRCUS** (CIR-F01 to CIR-F07, SHL-F14, D102, D103, D105, D120) · ~11–15 h: the page with the player (privacy-enhanced, loaded on click), the event panel, the replay row, both teams beside each replay with "open in LEGIO", the season's top players; Rillaboom in the hall header and its event notices at the ATRIUM and in every hall; the draft of a team left unsaved and the wax tablet at the ATRIUM (SHL-F14, D120). Design review of the page (design §14).
+- [ ] **M3.9 — CIRCUS** (CIR-F01 to CIR-F09, SHL-F14, D102, D103, D105, D120, D134–D136) · ~13–18 h: watched marks and the "Champion" label after a watched final; the season calendar from the official calendar; the page with the player (privacy-enhanced, loaded on click), the event panel, the replay row, both teams beside each replay with "open in LEGIO", the season's top players; Rillaboom in the hall header and its event notices at the ATRIUM and in every hall; the draft of a team left unsaved and the wax tablet at the ATRIUM (SHL-F14, D120). Design review of the page (design §14).
 - [ ] **M3.10 — Stretch** (CMP-F06, CMP-F13): trends and the formula explainer.
 - [ ] **M3.11 — Close Phase 3** and tag `v0.4.0`.
 
@@ -489,4 +489,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D127–D129 | "Copy result" in M3.1; the optimizer and spread reasons in their own milestone after M3.2 (about 12–18 h); benchmarks from common sets in M3.7. |
 | D130 | The match board is built right after the usage data (M3.3b, about 12–16 h), before the ATHENAEUM: it is one of the project's reasons to exist (R20). |
 | D131–D133 | The learning path and formation pages join M3.5 (about 8–13 h more, mostly writing); past regulations join M3.4 (about 2 h). |
+| D134–D136 | Watched marks, the winner after watching and the season calendar join M3.9 (about 2–3 h more). |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |
