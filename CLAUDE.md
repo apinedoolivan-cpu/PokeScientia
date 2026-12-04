@@ -136,7 +136,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   private messages or image uploads at launch), entrance limits, trust levels, filters that only hold posts for
   review, reports, public rules with logged actions. Every user looks the same: trust levels are internal, never
   shown (D97). Roman civic framing (D96): rules as the LEX FORI in twelve tablets (real-world politics off-topic),
-  appeals as *provocatio*, the public ACTA log. Quiz and AI assistant are Phase 7 (D86).
+  appeals as *provocatio*, the public ACTA log. Quiz and AI assistant are Phase 7 (D86). Replies sorted by votes,
+  no accepted answer (D140); polls with anonymous totals (D141); event threads with a results warning, CIRCUS
+  replays as attachments, every team in a post importable or copyable as Showdown text (D142).
 - UI (D19, D20): light and dark themes on design tokens; WCAG 2.2 AA; always honor `prefers-reduced-motion`.
 - Identity (D58–D64): a Roman academy. Menu labels are plain words (Inicio, Pokédex, Equipos, Calculadora,
   Estrategia, Torneos, Coliseo, Foro, Quiz); halls carry Latin inscriptions (ATRIUM, BIBLIOTHECA, LEGIO, ABACUS,

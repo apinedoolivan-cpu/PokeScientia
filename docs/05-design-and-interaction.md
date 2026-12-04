@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.33 — approved 2026-12-03** · Owner: @Alex
+**Version 1.34 — approved 2026-12-04** · Owner: @Alex
 
 ## Document status
 
-Version 1.33, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.34, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -476,7 +476,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | COLOSSEUM design | Phase 4 specification | Includes Three.js exploration (Q63); the setup's version or variant choice and "Restart with the current team" (D137); comparing two variants' branches turn by turn (D137); the battle summary at the end, result first, then the key moments as plain lines (D139) |
 | CIRCUS design | M3.9 | The player area, the team lists beside it, the replay row with round, players and watched marks («Visto» / "Watched", undoable), the "Champion" label after a watched final (D134), the season calendar with «comprobado el [fecha]» (D136), Rillaboom's frame and the herald's notice; the racetrack imagery |
 | ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page; the learning path's start, lesson navigation and read marks (D131); formation pages (D132); the past-regulations selector (D133). The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
-| FORUM design | Phase 6 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97) |
+| FORUM design | Phase 6 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
 | Companion presenters | After the MVP | Optional; in Phase 7 a way to reach the assistant (D82, Q82) |
 
 ## 15. Decisions and proposals
@@ -569,6 +569,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D137 | "Test in the Colosseum" in LEGIO's editor; restart and replay with another variant in the COLOSSEUM (section 14). |
 | D138 | Rivals first in the setup; "Play this match" on the match board (section 14). |
 | D139 | The battle summary: result, then up to five key moments (section 14). |
+| D140 | Replies sorted by votes by default (section 14). |
+| D141 | Polls with anonymous totals (section 14). |
+| D142 | Event threads with a results warning, replay attachments, teams importable from posts (section 14). |
 
 ### Proposals awaiting approval
 

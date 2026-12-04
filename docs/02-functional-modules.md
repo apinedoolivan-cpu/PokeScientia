@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.37 — approved 2026-12-03** · Owner: @Alex
+**Version 1.38 — approved 2026-12-04** · Owner: @Alex
 
 ## Document status
 
-Version 1.37, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.38, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -623,10 +623,10 @@ A **daily riddle**, the same for everyone with hints that unlock during the day,
 | --- | --- | --- |
 | FOR-F01 | **Read** without an account: categories, post lists and threads. | 6 |
 | FOR-F02 | **Open a topic:** a post with a title, text and a category. Needs an account (M6). | 6 |
-| FOR-F03 | **Attachments:** a post can carry one item from another hall: a team (LEGIO, with its analysis), a Pokémon (BIBLIOTHECA), a calculation (ABACUS) or a battle (COLOSSEUM). It is shown as a card that opens the item in its hall. | 6 |
+| FOR-F03 | **Attachments:** a post can carry one item from another hall: a team (LEGIO, with its analysis), a Pokémon (BIBLIOTHECA), a calculation (ABACUS) or a battle (COLOSSEUM). It is shown as a card that opens the item in its hall. A **CIRCUS replay** can also be attached, as a card with both teams (D142). Every team in a post, attached or in a replay, has "Import into my teams" and "Copy as Showdown text"; a team's game plan is never included (D126). | 6 |
 | FOR-F04 | **Replies**, nested up to 3–4 levels, readable on a phone. | 6 |
 | FOR-F05 | **Votes** up and down on posts and replies. | 6 |
-| FOR-F06 | **Sorting:** Hot, New and Top. | 6 |
+| FOR-F06 | **Sorting:** topics by Hot, New and Top; replies within a thread by votes ("Best") by default, or New, at each level of nesting (D140). | 6 |
 | FOR-F07 | **Categories:** a few at launch (for example Competitive, Team rating, Questions, Pokédex and lore, General); new ones only when the existing ones are busy. | 6 |
 | FOR-F08 | **Edit and delete** my own posts and replies. | 6 |
 | FOR-F09 | **Report** a post or reply, with a reason. | 6 |
@@ -637,6 +637,8 @@ A **daily riddle**, the same for everyone with hints that unlock during the day,
 | FOR-F14 | **Reply notices** on the site when someone answers my post or reply. | 6 |
 | FOR-F15 | **LEX FORI** (D96): the public rules as twelve tablets, *TABULA I* to *TABULA XII*, each with the rule in plain language in both languages. Moderation actions, reports and appeals refer to a tablet by its number. | 6 |
 | FOR-F16 | **ACTA** (D96): the public log of moderation actions, each with the date, the tablet it applies and the reason. Whether it names the user is decided with Q86. | 6 |
+| FOR-F17 | **Polls** (D141): one poll per post, 2–6 options, one choice per account, optional closing date; anonymous totals; results after voting, or at close if the author chooses. | 6 |
+| FOR-F18 | **Event threads** (D142): opened automatically in Competitive when a covered event starts, one per event, in Rillaboom's name, linking to the CIRCUS; a "contains results" warning in the thread and on the CIRCUS's link to it. | 6 |
 
 ### Rules (D87)
 
@@ -647,13 +649,15 @@ A **daily riddle**, the same for everyone with hints that unlock during the day,
 - **Filters never delete:** they hold a post for review, and a person decides.
 - **Reports:** a post reported by several trusted users is hidden until a moderator reviews it.
 - **Rules are public**, in plain language and in both languages, as the LEX FORI (FOR-F15, D96). Real-world politics is off-topic. Moderation follows a ladder (warning, temporary mute, suspension, ban). Every action is logged with its reason in the public ACTA (FOR-F16); the user is told why and can appeal (*provocatio*), always to a person.
-- Votes rank content and feed trust levels. Nobody votes on their own posts.
+- Votes rank content and feed trust levels. Nobody votes on their own posts. Replies are sorted by votes by default; there is no "accepted answer" (D140).
+- **Poll votes are anonymous** (D141): only totals are ever shown or stored with a post.
+- **Results are flagged** (D142): event threads and the CIRCUS's links to them warn that they contain results.
 - Deleting an account (ACC-F04) removes or anonymises its posts; the exact rule is part of Q86.
 - Personal data, the minimum age to sign up and the duties of a hosting service follow EU law (Q86).
 
 ### Connections
 
-Needs accounts (M6). Attachments open in LEGIO, BIBLIOTHECA, ABACUS and the COLOSSEUM; a shared team reuses share by link (ACC-F05). Seeded threads read ATHENAEUM's usage data (M4). From Phase 7 the AI assistant (M8) speaks as Braviary and becomes the main way to report and moderate (AIA-F04, D90): it handles reports and proposes actions, and a moderator confirms penalties. It may also summarise threads or analyse attached teams.
+Needs accounts (M6). Attachments open in LEGIO, BIBLIOTHECA, ABACUS, the COLOSSEUM and the CIRCUS (D142); teams in posts import into the reader's LEGIO through the Showdown text import (STR-F05, STR-F06); a shared team reuses share by link (ACC-F05). Seeded threads read ATHENAEUM's usage data (M4). From Phase 7 the AI assistant (M8) speaks as Braviary and becomes the main way to report and moderate (AIA-F04, D90): it handles reports and proposes actions, and a moderator confirms penalties. It may also summarise threads or analyse attached teams.
 
 ### Out of scope (for now)
 
@@ -695,7 +699,7 @@ Reads the tournaments file (DAT-F16). Stores a dismissed herald notice, the watc
 
 ### Connections
 
-Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. A team left unsaved is remembered on the ATRIUM's wax tablet (SHL-F14, D120). From Phase 7 Rillaboom is also the assistant's voice here (M8, D82).
+Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. From Phase 6, each event links to its FORUM thread, with a "contains results" warning (D142). A team left unsaved is remembered on the ATRIUM's wax tablet (SHL-F14, D120). From Phase 7 Rillaboom is also the assistant's voice here (M8, D82).
 
 ### Acceptance criteria (outline)
 

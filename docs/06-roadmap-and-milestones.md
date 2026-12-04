@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.34 — approved 2026-12-03** · Owner: @Alex
+**Version 1.35 — approved 2026-12-04** · Owner: @Alex
 
 ## Document status
 
-Version 1.34, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.35, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -413,8 +413,8 @@ The smarter rival (LAB-F14) waits for Phase 7.
 
 1. **Reading:** categories, post lists and threads from the API (FOR-F01, FOR-F06, FOR-F07).
 2. **Writing:** posts, nested replies, editing and deleting (FOR-F02, FOR-F04, FOR-F08), with entrance and rate limits from the first day (D87).
-3. **Attachments** from the other halls (FOR-F03).
-4. **Votes, trust levels and reply notices** (FOR-F05, FOR-F10, FOR-F14). Trust levels stay internal (D97).
+3. **Attachments** from the other halls, CIRCUS replays included, and importing teams from posts (FOR-F03, D142).
+4. **Votes, trust levels and reply notices** (FOR-F05, FOR-F10, FOR-F14), with replies sorted by votes (D140) and polls (FOR-F17, D141). Trust levels stay internal (D97). Event threads (FOR-F18, D142) join the seeded threads.
 5. **Moderation:** reports, filters, review queue, penalty ladder, appeals, the LEX FORI and the public ACTA (FOR-F09, FOR-F11, FOR-F12, FOR-F15, FOR-F16; D96). Complete **before** the forum opens to the public.
 6. **Launch content:** the first categories and seeded threads (FOR-F13).
 
@@ -491,4 +491,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D131–D133 | The learning path and formation pages join M3.5 (about 8–13 h more, mostly writing); past regulations join M3.4 (about 2 h). |
 | D134–D136 | Watched marks, the winner after watching and the season calendar join M3.9 (about 2–3 h more). |
 | D137–D139 | The LEGIO link, "Play this match", replaying with another variant and the battle summary join Phase 4's testing mode; the match record (P7) and saving battles (P8) are parked. |
+| D140–D142 | Reply sorting, polls, event threads, replay attachments and team import join Phase 6's FORUM parts 3 and 4. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

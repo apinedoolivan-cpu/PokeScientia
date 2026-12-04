@@ -6,6 +6,20 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-04 · The FORUM review (D140–D142)
+
+- **Done:**
+  - Checked that commit `5d63253` matches the files sent.
+  - Continued the hall-by-hall review with the FORUM. Dropped an "answered question" mark: competitive forums discuss, and the community's votes decide the best reply.
+  - Decided D140: replies sorted by votes by default, at each level of nesting. FOR-F06 extended.
+  - Decided D141: polls, one per post, anonymous totals, results after voting or at close. FOR-F17.
+  - Decided D142: event threads opened automatically when a covered event starts, with a "contains results" warning both ways; CIRCUS replays as attachments; every team in a post importable into the reader's LEGIO or copyable as Showdown text, never with its game plan. FOR-F18, FOR-F03 extended.
+  - Docs updated: vision v1.49, modules v1.38, architecture v1.28, design v1.34, roadmap v1.35, CLAUDE.md.
+- **Next:** the same review for AENIGMA. Names review later. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b).
+
+---
+
 ## 2026-12-03 · The COLOSSEUM review (D137–D139)
 
 - **Done:**
