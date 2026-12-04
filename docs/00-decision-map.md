@@ -1,6 +1,6 @@
 # Pokescientia — Decision Map
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 Every product and technical decision, grouped by when it must be made. This file is the only place open questions are tracked. When a question is decided, its approved text goes into [`01-vision-and-requirements.md`](01-vision-and-requirements.md) (or the relevant doc) as a `D` entry, and its row here changes to **Decided**.
 
@@ -14,7 +14,7 @@ Every product and technical decision, grouped by when it must be made. This file
 | B. Architecture (before `ng new`) | 19 | 0 |
 | C. Data strategy | 8 | 0 |
 | D. Design spec | 8 | 3 |
-| E. Later phases | 3 | 21 |
+| E. Later phases | 4 | 20 |
 | F. Working process | 5 | 0 |
 
 Parked ideas (section G) are not counted: they are out of scope until the owner reopens them.
@@ -124,7 +124,7 @@ Parked ideas (section G) are not counted: they are out of scope until the owner 
 | Q86 | **Legal requirements for user content** (research): EU data protection (GDPR) and the duties of a hosting service under the Digital Services Act (reporting illegal content, giving reasons for removals); the minimum age to sign up in Spain; terms of use and privacy policy; what happens to posts when an account is deleted (ACC-F04); whether the public ACTA names the user (D96). | Phase 6 specification |
 | Q87 | **Free tools for the CAPTCHA and the automatic filters** (R7), and how filtered posts reach the review queue (D87). | Phase 6 specification |
 | Q88 | **Braviary acting alone on clear cases** (D90, option B of the review). Once its moderation runs, measure how often moderators agree with its proposals; if it proves reliable, let it remove obvious spam and flagrant abuse and apply the penalty by itself, with every decision open to appeal to a person. Revises D87 for those cases only. Prompt injection (a post written to make Braviary approve it or punish someone else) is part of that measurement (Q91). | After Braviary's moderation has run (Phase 7) |
-| Q89 | **Daily riddle** (D94). One riddle a day by Delphox, the same for everyone, with hints that unlock during the day; it could also show as a small card at the entrance, still Delphox's riddle. Possible, not decided. | Phase 7 specification (AENIGMA) |
+| Q89 | **Daily riddle** (D94). Decided → **D143**: the daily riddle is one of AENIGMA's daily puzzles. | Decided |
 | Q90 | **Hint mode in every hall** (D94). A "give me a hint, not the answer" option, where each presenter gives a nudge in its own voice (for example Incineroar in the COLOSSEUM), useful for learning. Never Delphox outside AENIGMA (D82). | Phase 7 specification (assistant) |
 | Q91 | **Account security checklist** (D98), part of the accounts specification. Proposed, not decided: prefer a sign-in that stores no passwords (Google or GitHub sign-in, or email links; tied to Q6), otherwise hash with Argon2id or bcrypt; store only email, display name and teams; sessions in HttpOnly, Secure, SameSite cookies, never tokens in localStorage; the server checks that every team or post belongs to the signed-in user, with a test per endpoint; parameterised SQL only (tied to Q34); secrets in the host's environment variables (`.env` is never committed); rate limits on sign-in; account deletion really deletes (ACC-F04). **From Phase 6:** posts rendered from a small Markdown subset and sanitised on the server. **From Phase 7:** a user's own AI key (Q8) stays in their browser and never reaches our server; post text is treated as data, never as instructions (prompt injection, Q88). | Phase 5 specification |
 | Q92 | **Item usage** (D99, D100). Proposed, not decided: on each battle item's page, the Pokémon that hold it most and how often; in the ATHENAEUM, a ranking of the most used items in the regulation, each with its top holders; in LEGIO, the team's six items at a glance. All from the Smogon statistics already planned (D41). | Phase 3 specification |
@@ -162,3 +162,4 @@ Ideas discussed and deliberately set aside. Nothing is built for them now. A par
 | P6 | **Milotic as a marginal aesthetic touch**: a Milotic resting in an *impluvium* (the atrium's rain pool of a Roman house) in the ATRIUM, through its official image. Its Roman links: Lucretius' *De rerum natura* opens with Venus calming Mars, as Milotic's Pokédex says it calms anger and hostility; the Pompeii fresco of Venus rising from the sea; Ovid's *Metamorphoses*, as Feebas becomes Milotic. No role and no feature. | 2026-11-27 | The link is real but not strong enough for a role, and beauty deities exist in almost every culture; the impluvium is hard to pull off. | Keep it marginal. When Mew's introductions are written, consider a brief mention of these links (without forcing Roman references); when Delphox's riddles are written, consider a riddle hiding Milotic behind Venus. |
 | P7 | **Match record**: each real match saved with the team version or variant, the opening, the rival and the result, to compare how openings and variants do against a rival. | 2026-12-03 | Analysis is the COLOSSEUM's point, not results: every turn can be controlled and there is no real competition, so wins and losses are secondary. | Real match mode only; stored in the browser; shown beside the game plan's matchups (D126). |
 | P8 | **Saving battles** in the browser, with their branches, to come back to a position. | 2026-12-03 | Not needed yet; the rule "a battle lives in the page while it is open" stays. | Local saving only; sharing would need the server. |
+| P9 | **Cries** in Who's That Pokémon? (recognise a Pokémon by its sound). | 2026-12-04 | Cries are out of the BIBLIOTHECA's scope and no source for them has been chosen. | Choose a free, reliable source first; then an extra way to play Who's That Pokémon? (D144). |

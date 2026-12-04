@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.38 — approved 2026-12-04** · Owner: @Alex
+**Version 1.39 — approved 2026-12-04** · Owner: @Alex
 
 ## Document status
 
-Version 1.38, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.39, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -32,7 +32,7 @@ Each module is presented as a hall of the Roman academy; the Latin hall names an
 | M4 | Calculator and strategy · ABACUS, ATHENAEUM | `CMP` | 3 | M1, M2, M3 |
 | M5 | Battle stage · COLOSSEUM | `LAB` | 4 | M1, M4 |
 | M6 | Accounts | `ACC` | 5 | M3 |
-| M7 | Quiz · AENIGMA | `QUZ` | 7 | M1, M2 |
+| M7 | Games · AENIGMA | `QUZ` | 7 | M1, M2 |
 | M8 | AI assistant | `AIA` | 7 | M2, M3, M4 |
 | M9 | Forum · FORUM | `FOR` | 6 | M6 (attachments from M2–M5) |
 | M10 | Tournaments · CIRCUS | `CIR` | 3 | M0, M1, M3 |
@@ -179,6 +179,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F19 | **Pokémon categories** (D109): each Pokémon's category and sublabel from Showdown's tags, written into the Pokédex data; the PANTHEON's group texts in both languages and the notes where lore differs, hand-written in `pipeline/manual/`. | 1 |
 | DAT-F20 | **Berries** (D111): for every berry, PokéAPI's berry data (flavours, firmness, size, growth time, Natural Gift type and power), its chapter and its functions; chapters and functions start from PokéAPI's item categories and a short hand-maintained list in `pipeline/manual/` for the rest. | 1 |
 | DAT-F21 | **Formation definitions** (D125): for each formation, its name and a short text in both languages and its checklist premises (moves, abilities, doubles categories from DAT-F11, Speed thresholds), hand-written in `pipeline/manual/` and validated by the pipeline. Mechanics only. | 3 |
+| DAT-F22 | **Grand Quiz question bank** (D144): hand-written questions about lore, the anime and the games, each with four answers, the correct one, a difficulty and a source, in both languages, in `pipeline/manual/`, validated by the pipeline. Never competitive. | 7 |
 
 ### Rules
 
@@ -559,15 +560,43 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 ---
 
-## M7 — Quiz · AENIGMA (`QUZ`) · Phase 7 candidate
+## M7 — Games · AENIGMA (`QUZ`) · Phase 7
 
-**Purpose.** Test Pokémon knowledge in a playful way (D15). Outline; presenter: Delphox (D84).
+**Purpose.** A games room (D143): short Pokémon-themed browser games for fun, hosted by Delphox (D84). Not about competitive data: Pokémon data is the games' material, never what is tested. Two sections: **Daily**, one puzzle of each game a day, the same for everyone; **Unlimited**, the Grand Quiz and endless versions of the other games. Outline; specified fully at the start of Phase 7. The menu label "Quiz" goes to the names review.
 
-- **QUZ-F01** Question types built from existing data: silhouettes, type matchups, "which is faster", ability or move identification.
-- **QUZ-F02** Scores kept in the browser.
-- **QUZ-F03** **Ladder of hints** (D94). Each question has a riddle and two clues built by code from the data: the first narrows it down (a type, a generation, a region), the second almost gives it away (a sharper silhouette, the first letter). Each hint used lowers the points the question is worth. Works without a language model, as templates; from Phase 7 Delphox words them (AIA-F08).
+### Features
 
-A **daily riddle**, the same for everyone with hints that unlock during the day, is possible but not decided (Q89).
+| ID | Feature | Phase |
+| --- | --- | --- |
+| QUZ-F01 | **Daily and Unlimited** (D143; formerly question types from data). Daily: today's puzzle of each game, chosen from the date, the same for everyone, no server; the entrance shows today's puzzles and which are solved. Unlimited: every game without limit, the answer chosen at random. Which midnight starts a new day is settled when built. | 7 |
+| QUZ-F02 | **Scores** of every game kept in the browser. | 7 |
+| QUZ-F03 | **Ladder of hints** (D94). A riddle and two clues built by code from the data: the first narrows it down (a type, a generation, a region), the second almost gives it away (a sharper silhouette, the first letter). Each hint used lowers the points. Works as templates without a language model; from Phase 7 Delphox words them (AIA-F08). Used by the riddles and any guessing game. | 7 |
+| QUZ-F04 | **The oracle's riddles** (D144): Delphox's riddle about a Pokémon, with the ladder of hints; daily and unlimited. | 7 |
+| QUZ-F05 | **Pokémon Deduction** (D144): guess a hidden Pokémon; each guess shows, for types, generation, colour, evolution stage, height and weight, whether it matches, partly matches or is higher or lower; daily and unlimited. | 7 |
+| QUZ-F06 | **Pokémon Wordle** (D144): guess a Pokémon's name from letter-position clues; length shown; only Pokémon names accepted; daily and unlimited. | 7 |
+| QUZ-F07 | **Who's That Pokémon?** (D144): recognise a Pokémon from its silhouette or a progressively revealed image; daily and unlimited. Cries parked (P9). | 7 |
+| QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines; questions built from data with rule-based difficulty plus a hand-written bank (DAT-F22); unlimited only. | 7 |
+| QUZ-F09 | **Share and streaks** (D145): a spoiler-free grid of symbols to share after a daily; the days in a row each daily is solved, kept in the browser. | 7 |
+
+### Rules
+
+- **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game.
+- **Answers come from the data**, so every game is fair; the Grand Quiz's hand-written questions are reviewed like the other manual texts (DAT-F22).
+- **Original games on known formats:** no code, art, levels, names or branding copied from existing games or shows. Pokémon images only from the chosen sources (D29).
+- **Personal, never a ranking** (D97, D145): scores and streaks stay in the browser; no public leaderboards.
+- **Calm and accessible:** no timers by default; every game playable by keyboard; clues never by colour alone (each has a symbol); a reduced-motion version (X-06).
+
+### Data
+
+Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the Grand Quiz's question bank (DAT-F22). Writes scores, streaks and today's progress in the browser.
+
+### Build order (D144)
+
+Wordle (sets up the daily seed, scores and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz. The hall opens when the first games are ready and grows one game at a time.
+
+### Connections
+
+Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 7, Delphox hosts the games as the assistant's voice here (AIA-F08, D82).
 
 ---
 
@@ -592,7 +621,7 @@ A **daily riddle**, the same for everyone with hints that unlock during the day,
 | AIA-F05 | **Inspection and fixes by Falinks** (D94). After a critique, Falinks proposes concrete fixes (a move or item swap, an illegal set, a spread conversion with STR-F19); the trainer accepts or rejects each one, and only accepted fixes change the team. It offers an inspection when a team enters the COLOSSEUM (LAB-F07) or is attached to a FORUM post (FOR-F03). It warns and proposes, never blocks (D27). | 7 |
 | AIA-F06 | **Metagame report by Noctowl** (D94). Noctowl writes the weekly "metagame of the week" thread (FOR-F13) from ATHENAEUM's data, and a briefing when a new regulation arrives: what changed, what rose and fell, what to watch. Every figure comes from the usage data; Noctowl explains it. | 7 |
 | AIA-F07 | **Battle review by Incineroar** (D94). After a battle, Incineroar goes through the turn history (LAB-F11) and points out the two or three turns that decided it. The turns are found by code, where the estimated win chance (AIA-F03 step 3) swung most; Incineroar explains why. | 7 |
-| AIA-F08 | **Delphox runs the quiz** (D94). It phrases each question (QUZ-F01) as a riddle, gives the ladder of hints (QUZ-F03), accepts answers written in the player's own words and keeps the score. The correct answer always comes from the data. | 7 |
+| AIA-F08 | **Delphox hosts the games** (D94, D143). It words the riddles (QUZ-F04) and the ladder of hints (QUZ-F03), hosts the Grand Quiz (QUZ-F08) and its lifelines, accepts answers written in the player's own words and keeps the score. The correct answer always comes from the data. | 7 |
 
 ### Turn advisor steps (AIA-F03)
 

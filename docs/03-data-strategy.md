@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.17 — approved 2026-12-03** · Owner: @Alex
+**Version 1.18 — approved 2026-12-04** · Owner: @Alex
 
 ## Document status
 
-Version 1.17, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.18, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -18,6 +18,7 @@ Version 1.17, approved. Defines where every piece of data comes from, under whic
 - Version 1.15 adds the match board's current match (D130) to browser storage, in section 10.
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
+- Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
 ## Summary
@@ -229,6 +230,7 @@ Stat formulas (both systems and the converter, DS-3) are written by us, because 
 | Teams (STR-F01, STR-F14) | IndexedDB, through **Dexie** (Apache-2.0) | Structured, large, asynchronous; Dexie makes it simple |
 | Versions, families and game plans (D124, D126, Phase 2) | IndexedDB, with the teams | Grows with the versions kept; how many is settled when built, after measuring |
 | The current match (D130, Phase 3) | localStorage | Small: the opponent's six and the optional match state, until cleared; a rival saved as a team goes with the teams |
+| AENIGMA's scores, streaks and today's progress (D143, D145, Phase 7) | localStorage | Small; personal, never shared except as a spoiler-free result grid |
 | The CIRCUS draft (D120, Phase 3) | localStorage | One small team, temporary: the latest CIRCUS team left unsaved, kept a week, outside the team library and the backup |
 | Marks and their notes (D121, Phase 1) | localStorage | Small: page IDs and short notes; in the full backup from Phase 2 |
 | Watched replays (D135, Phase 3) | localStorage | Small: replay IDs; in the full backup |
@@ -318,7 +320,7 @@ The CIRCUS (M10) shows the big official VGC events. No source offers them as ope
 
 ## 16. Our own texts (Phases 1 and 3, D107)
 
-The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125, with the written part of their ATHENAEUM pages, D132), plus the learning path's beginner pages (D131), are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
+The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125, with the written part of their ATHENAEUM pages, D132), plus the learning path's beginner pages (D131) and the Grand Quiz's question bank (DAT-F22, D144), are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
 
 - **No translation from sources** (D2 is about game data): both languages are written, and the pipeline rejects a term or text missing either.
 - **What they may say:** mechanics only. Anything that changes with the regulation (who is popular, what is legal) is read from the usage and regulation data at build time, never written into the text, so a new regulation needs no rewriting.

@@ -116,7 +116,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   and role. Each has a vivid personality of its own matching its hall, and is shown alive, never as a statue (D91,
   design §7). In Phase 7 Braviary is the AI face of reporting and moderation; a moderator confirms penalties (D90). A
   presenter has a responsibility only when it acts, owns a process and would be missed (D94): Falinks inspects and
-  fixes teams, Noctowl writes the metagame report, Incineroar coaches the battle, Delphox runs the quiz, Rillaboom
+  fixes teams, Noctowl writes the metagame report, Incineroar coaches the battle, Delphox hosts the games, Rillaboom
   announces the big events (from Phase 3, by code); Arcanine, Mew and Metagross only answer, each in its own way.
 - ATHENAEUM (D106, D107): menu Estrategia / Strategy, route `/strategy`; it teaches as well as showing the metagame.
   Fundamentals pages are written once (mechanics only) with a live part from usage data; roles on usage pages; a
@@ -136,9 +136,12 @@ when they choose. Small throwaway experiments outside the repository are welcome
   private messages or image uploads at launch), entrance limits, trust levels, filters that only hold posts for
   review, reports, public rules with logged actions. Every user looks the same: trust levels are internal, never
   shown (D97). Roman civic framing (D96): rules as the LEX FORI in twelve tablets (real-world politics off-topic),
-  appeals as *provocatio*, the public ACTA log. Quiz and AI assistant are Phase 7 (D86). Replies sorted by votes,
+  appeals as *provocatio*, the public ACTA log. AENIGMA and AI assistant are Phase 7 (D86). Replies sorted by votes,
   no accepted answer (D140); polls with anonymous totals (D141); event threads with a results warning, CIRCUS
   replays as attachments, every team in a post importable or copyable as Showdown text (D142).
+- AENIGMA (D143–D145, Phase 7): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
+  date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, Pokémon Wordle, Who's That Pokémon?,
+  Grand Quiz. Data is material, never competitive; original games on known formats; scores and streaks local only.
 - UI (D19, D20): light and dark themes on design tokens; WCAG 2.2 AA; always honor `prefers-reduced-motion`.
 - Identity (D58–D64): a Roman academy. Menu labels are plain words (Inicio, Pokédex, Equipos, Calculadora,
   Estrategia, Torneos, Coliseo, Foro, Quiz); halls carry Latin inscriptions (ATRIUM, BIBLIOTHECA, LEGIO, ABACUS,

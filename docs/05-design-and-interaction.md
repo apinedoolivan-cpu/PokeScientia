@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.34 — approved 2026-12-04** · Owner: @Alex
+**Version 1.35 — approved 2026-12-04** · Owner: @Alex
 
 ## Document status
 
-Version 1.34, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.35, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -236,9 +236,9 @@ Like every voice, a responsibility follows D76: code produces every fact and num
 | **Incineroar** (COLOSSEUM) | The showman in your corner. Loud and theatrical while a battle plays: narrates big plays, hypes a good read, loves a comeback. Between turns it drops the act and gives straight advice like a coach. Owns mistakes ("That one's on us") and never sugarcoats a losing position | **Coaching the battle:** the turn advisor (AIA-F03, D76) and a review after each battle that points out the two or three turns that decided it (AIA-F07) | — |
 | **Rillaboom** (CIRCUS) | The herald of the games. Warm, rhythmic and generous with praise; opens every event with a drum roll, builds the tension before a final and celebrates the winner, whoever it is. Never takes sides: it respects whoever performs best, as its troop follows its best drummer. Gentle off the stage, values harmony, and loves telling you which match not to miss | **Announcing the big events** (CIR-F07, D105), from Phase 3 and by code, without the assistant: its door at the ATRIUM shows the next or current event and when it airs, and while one is live a small notice appears in every hall | — |
 | **Braviary** (FORUM) | A proud, brave standard-bearer and the guardian of the square. Welcomes newcomers loudly, raises the best discussions high, and as a bird of prey swoops on abusive posts. Moderation first, messages second | **Reporting and moderation** (AIA-F04, D90): handles every report, may hide a post while it is reviewed, proposes the penalty; a moderator confirms | — |
-| **Delphox** (AENIGMA) | The oracle. Enigmatic and playful; speaks in riddles while you play and explains plainly once you answer. Never mocks a wrong answer. Reads the future in the flames ("The embers say… a Water type?") | **Running the quiz** (AIA-F08): phrases each question as a riddle, gives the ladder of hints (QUZ-F03), accepts answers in your own words and keeps the score. A daily riddle is possible (Q89) | — |
+| **Delphox** (AENIGMA) | The oracle. Enigmatic and playful; speaks in riddles while you play and explains plainly once you answer. Never mocks a wrong answer. Reads the future in the flames ("The embers say… a Water type?") | **Hosting the games** (AIA-F08, D143): words the riddles and the ladder of hints (QUZ-F03), hosts the Grand Quiz and its lifelines, accepts answers in your own words and keeps the score | — |
 
-Ideas kept open: a **daily riddle** by Delphox (Q89), and a **hint mode** in every hall, where each presenter gives a nudge in its own voice instead of the answer (Q90). Hints stay in each hall's own voice: Delphox does not give hints outside AENIGMA (D82).
+The daily riddle is now one of AENIGMA's daily puzzles (D143). Idea kept open: a **hint mode** in every hall, where each presenter gives a nudge in its own voice instead of the answer (Q90). Hints stay in each hall's own voice: Delphox does not give hints outside AENIGMA (D82).
 
 **Braviary in detail (D89).** No Pokémon stands for public discussion itself, so, as with Arcanine at the ATRIUM, the cast follows a clearly Roman symbol given a fitting role.
 
@@ -386,6 +386,10 @@ Beside the calculator's two sides, a panel «Objetivos» / "Benchmarks": the lis
 | Glossary | Your team in the metagame |
 
 The path's start shows its lessons in order and «Saltar a los fundamentos» / "Skip to the fundamentals". Each lesson ends with «Lección anterior» / «Siguiente lección» and «Lección 4 de 15»; a read lesson shows a small mark in the list, nothing more. A past regulation is labelled «Regulación anterior» / "Past regulation" wherever it is shown.
+
+### AENIGMA: the games room (D143–D145)
+
+The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards (riddle, Deduction, Wordle, Who's That Pokémon?), each marked solved or not, with the streak; then **«Sin límite» / "Unlimited"**: the Grand Quiz and the endless versions. Each game is one calm screen: the board, the guessing input (keyboard first, with suggestions of Pokémon names), and the result with «Compartir» / "Share". Clues use a symbol and a colour (✓ match, ~ partial, ↑ ↓ higher or lower, · miss), never colour alone. The Grand Quiz is the only staged game: Delphox as host, the question, four answers, the ladder of rising difficulty and the three lifelines. No TV-show look-alikes.
 
 ### ABACUS: the match board (D130)
 
@@ -572,6 +576,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D140 | Replies sorted by votes by default (section 14). |
 | D141 | Polls with anonymous totals (section 14). |
 | D142 | Event threads with a results warning, replay attachments, teams importable from posts (section 14). |
+| D143 | AENIGMA as a games room: «Hoy» and «Sin límite» (section 9). |
+| D144 | The five games, each one calm screen; the Grand Quiz staged with Delphox as host (section 9). |
+| D145 | A spoiler-free share grid and streaks (section 9). |
 
 ### Proposals awaiting approval
 

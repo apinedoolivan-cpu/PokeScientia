@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.28 — approved 2026-12-04** · Owner: @Alex
+**Version 1.29 — approved 2026-12-04** · Owner: @Alex
 
 ## Document status
 
-Version 1.28, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.29, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -86,7 +86,7 @@ frontend/src/app/
     ├── tournaments/  CIRCUS: player, event panel, replays, teams, top players (M10, Phase 3)
     ├── colosseum/    COLOSSEUM: turn-by-turn battle testing and stage (M5, Phase 4)
     ├── forum/        FORUM: categories, threads, moderation (M9, Phase 6)
-    ├── quiz/         AENIGMA (M7, later)
+    ├── quiz/         AENIGMA (M7, Phase 7): the games room, one folder per game
     ├── settings/     Settings: preferences, data, later the account (D112)
     └── about/        About and credits, not-found page
 ```
@@ -515,6 +515,7 @@ Approved in review on 2026-11-04.
 | — | D134–D136 | `WatchedService` in `halls/circus/` (localStorage, in the backup); the tournaments file gains upcoming events with check dates and each final's winner, validated by the pipeline |
 | — | D137–D139 | Battle setup takes a team copy (any version or variant) from `TeamRepository`; "Replay with another variant" re-feeds the recorded actions and forced outcomes to the engine wrapper as a new branch; the battle summary is pure functions in `halls/colosseum/` over the turn history; "Play this match" passes the match board's opponent to the setup |
 | — | D140–D142 | Replies sorted by votes per nesting level in the API; polls as their own table with per-option totals and a per-account vote record kept only to prevent double voting, never exposed; event threads opened by a scheduled job from the tournaments file's dates; replay attachments by replay ID; team import through the existing Showdown text parser |
+| — | D143–D145 | AENIGMA's games as separate lazy-loaded routes under `halls/quiz/`; the daily answer from a seeded pure function of the date and the game (same for everyone, no server); a shared guessing input and scores service; scores, streaks and progress in localStorage |
 
 ## Sources
 

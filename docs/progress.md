@@ -6,6 +6,21 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-04 · The AENIGMA review (D143–D145)
+
+- **Done:**
+  - Checked that commit `02e28e1` matches the files sent.
+  - Finished the hall-by-hall review with AENIGMA. The owner reframed it: the hall is for fun, not for Pokémon data, and a quiz alone felt like an exam.
+  - Decided D143: AENIGMA as a games room hosted by Delphox, with Daily (one puzzle of each game a day, the same for everyone, from the date) and Unlimited. Data is material, never competitive. Closes Q89; revises D15 and QUZ-F01.
+  - Decided D144: five games: the oracle's riddles, Pokémon Deduction (in the style of Pokédle), Pokémon Wordle, Who's That Pokémon?, and the Grand Quiz (questions from data plus a hand-written bank, DAT-F22). Build order from Wordle to the Grand Quiz. QUZ-F04 to QUZ-F08.
+  - Decided D145: a spoiler-free share grid and streaks. QUZ-F09.
+  - Parked cries (P9). Delphox's responsibility becomes hosting the games (AIA-F08).
+  - Docs updated: vision v1.50, decision map, modules v1.39, data strategy v1.18, architecture v1.29, design v1.35, roadmap v1.36, CLAUDE.md.
+- **Next:** the hall-by-hall review is complete (ATRIUM to AENIGMA). Pending: the names review (Latin terms recognizable in Spanish, no Roman concepts for their own sake), choosing four at team preview in the COLOSSEUM, Q98. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b).
+
+---
+
 ## 2026-12-04 · The FORUM review (D140–D142)
 
 - **Done:**
