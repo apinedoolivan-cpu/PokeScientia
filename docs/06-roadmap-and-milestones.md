@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.36 — approved 2026-12-04** · Owner: @Alex
+**Version 1.37 — approved 2026-12-07** · Owner: @Alex
 
 ## Document status
 
-Version 1.36, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.37, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -420,7 +420,7 @@ The smarter rival (LAB-F14) waits for Phase 7.
 
 **Phase 7 — AENIGMA and the AI assistant (`v0.8.0`+).** Specify each first (QUZ, AIA features, Q8, Q82). Each hall's presenter is the assistant's voice there (D82). The assistant's primary feature is the turn advisor (AIA-F03, D76), built in its four steps: facts, ranking and win estimates first (no language model needed), explanations last. In the FORUM the assistant speaks as Braviary and becomes the main way to report and moderate (AIA-F04, D90): it handles reports and proposes actions, a moderator confirms penalties. Whether it may act alone on clear cases is decided once it has run (Q88). The other presenters' responsibilities come with it (D94): Falinks's inspection and fixes (AIA-F05), Noctowl's metagame report (AIA-F06, taking over FOR-F13's template), Incineroar's battle review (AIA-F07) and Delphox hosting the games (AIA-F08) with its ladder of hints (QUZ-F03), which works without a language model. Decide the hint mode (Q90) in the specification.
 
-**AENIGMA's games** (D143–D145) are built one at a time, each one or two small milestones, in this order: Wordle (with the shared daily seed, scores, streaks and share grid), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz with its question bank (DAT-F22). The hall opens when the first games are ready. The games depend only on the Phase 1 data, so the owner may build them earlier if wanted.
+**AENIGMA's games** (D143–D145) are built one at a time, each one or two small milestones, in this order: Voltorb Flip (D146, with the hall and the scores), Wordle (with the shared daily seed, streaks and share grid), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz with its question bank (DAT-F22). The hall opens when the first games are ready. The games depend only on the Phase 1 data, so the owner may build them earlier if wanted.
 
 **Public deployment** is not tied to a phase. When the owner wants the site online, a short milestone decides hosting and address (Q7, Q35) and adds a deployment step to CI, with a Content Security Policy (D98). A natural moment is after Phase 1, when the Pokédex is usable. It must happen before Phase 6: the FORUM only makes sense online (D86).
 
@@ -495,4 +495,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D137–D139 | The LEGIO link, "Play this match", replaying with another variant and the battle summary join Phase 4's testing mode; the match record (P7) and saving battles (P8) are parked. |
 | D140–D142 | Reply sorting, polls, event threads, replay attachments and team import join Phase 6's FORUM parts 3 and 4. |
 | D143–D145 | AENIGMA's games in Phase 7, one at a time in the order Wordle, Deduction, Who's That Pokémon?, the riddles, the Grand Quiz; they need only Phase 1 data. |
+| D146 | Voltorb Flip is AENIGMA's first game; it needs no Pokémon data beyond one image, so it can be built at any time. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

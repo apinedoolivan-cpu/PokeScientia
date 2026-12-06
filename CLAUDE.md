@@ -142,6 +142,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - AENIGMA (D143–D145, Phase 7): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
   date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, Pokémon Wordle, Who's That Pokémon?,
   Grand Quiz. Data is material, never competitive; original games on known formats; scores and streaks local only.
+  Voltorb Flip (D146) is built first: the HGSS minigame recreated in its rules only, Unlimited, reset on leaving,
+  coins only a score, Delphox explains but never solves, Hisuian Voltorb on a Roman wooden board.
 - UI (D19, D20): light and dark themes on design tokens; WCAG 2.2 AA; always honor `prefers-reduced-motion`.
 - Identity (D58–D64): a Roman academy. Menu labels are plain words (Inicio, Pokédex, Equipos, Calculadora,
   Estrategia, Torneos, Coliseo, Foro, Quiz); halls carry Latin inscriptions (ATRIUM, BIBLIOTHECA, LEGIO, ABACUS,

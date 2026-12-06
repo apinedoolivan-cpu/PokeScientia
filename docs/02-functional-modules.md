@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.39 — approved 2026-12-04** · Owner: @Alex
+**Version 1.40 — approved 2026-12-07** · Owner: @Alex
 
 ## Document status
 
-Version 1.39, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.40, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -577,22 +577,25 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F07 | **Who's That Pokémon?** (D144): recognise a Pokémon from its silhouette or a progressively revealed image; daily and unlimited. Cries parked (P9). | 7 |
 | QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines; questions built from data with rule-based difficulty plus a hand-written bank (DAT-F22); unlimited only. | 7 |
 | QUZ-F09 | **Share and streaks** (D145): a spoiler-free grid of symbols to share after a daily; the days in a row each daily is solved, kept in the browser. | 7 |
+| QUZ-F10 | **Voltorb Flip** (D146): the HeartGold and SoulSilver minigame recreated in its rules: 5×5 hidden tiles (1, 2, 3 or Voltorb), row and column clues (points and Voltorbs), coins multiplied per flip, eight levels with the original's progression and drops, memo marks, quitting keeps the coins, leaving resets to level 1. Unlimited only. Coins are a score. Delphox explains the rules and reasoning, never the current board. Hisuian Voltorb on a Roman wooden board. | 7 |
 
 ### Rules
 
 - **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game.
 - **Answers come from the data**, so every game is fair; the Grand Quiz's hand-written questions are reviewed like the other manual texts (DAT-F22).
-- **Original games on known formats:** no code, art, levels, names or branding copied from existing games or shows. Pokémon images only from the chosen sources (D29).
+- **Original games on known formats:** no code, art, levels, names or branding copied from existing games or shows. An official Pokémon minigame may be recreated in its rules (Voltorb Flip, D146); its code, art, sounds and music never. Pokémon images only from the chosen sources (D29).
+- **Coins are a score** (D146): never bought, spent or exchanged.
+- **Help explains, never solves** (D146): in Voltorb Flip, Delphox explains rules and reasoning, never which tiles are safe on the board in play.
 - **Personal, never a ranking** (D97, D145): scores and streaks stay in the browser; no public leaderboards.
 - **Calm and accessible:** no timers by default; every game playable by keyboard; clues never by colour alone (each has a symbol); a reduced-motion version (X-06).
 
 ### Data
 
-Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the Grand Quiz's question bank (DAT-F22). Writes scores, streaks and today's progress in the browser.
+Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the Grand Quiz's question bank (DAT-F22). Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
 ### Build order (D144)
 
-Wordle (sets up the daily seed, scores and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz. The hall opens when the first games are ready and grows one game at a time.
+Voltorb Flip first (D146; it sets up the scores and the hall), then Wordle (the daily seed and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz. The hall opens when the first games are ready and grows one game at a time.
 
 ### Connections
 

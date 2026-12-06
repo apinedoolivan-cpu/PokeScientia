@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.35 — approved 2026-12-04** · Owner: @Alex
+**Version 1.36 — approved 2026-12-07** · Owner: @Alex
 
 ## Document status
 
-Version 1.35, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.36, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -391,6 +391,8 @@ The path's start shows its lessons in order and «Saltar a los fundamentos» / "
 
 The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards (riddle, Deduction, Wordle, Who's That Pokémon?), each marked solved or not, with the streak; then **«Sin límite» / "Unlimited"**: the Grand Quiz and the endless versions. Each game is one calm screen: the board, the guessing input (keyboard first, with suggestions of Pokémon names), and the result with «Compartir» / "Share". Clues use a symbol and a colour (✓ match, ~ partial, ↑ ↓ higher or lower, · miss), never colour alone. The Grand Quiz is the only staged game: Delphox as host, the question, four answers, the ladder of rising difficulty and the three lifelines. No TV-show look-alikes.
 
+**Voltorb Flip (D146)** has its own board: **a Roman wooden table**, the 5×5 tiles carved in wood, the row and column clues engraved at the edges (points above, Voltorbs below, in numerals large enough to read at a glance), classical ornament on the frame. Flipped tiles show 1, 2 or 3 carved, or Hisuian Voltorb by its official artwork. Memo marks are small engraved symbols in a tile's corners. Level, round coins and total coins sit above the board. Keyboard: arrows to move, Enter to flip, M for memo mode, 1–3 and V to mark. With reduced motion the flip is a crossfade. Nothing copies the original's screens.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" with the «Rival» tag; «Limpiar» / "Clear" ends the match.
@@ -579,6 +581,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D143 | AENIGMA as a games room: «Hoy» and «Sin límite» (section 9). |
 | D144 | The five games, each one calm screen; the Grand Quiz staged with Delphox as host (section 9). |
 | D145 | A spoiler-free share grid and streaks (section 9). |
+| D146 | Voltorb Flip on a Roman wooden board with Hisuian Voltorb; readability first (section 9). |
 
 ### Proposals awaiting approval
 

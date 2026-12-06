@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-07 · Voltorb Flip (D146)
+
+- **Done:**
+  - Checked that commit `56ff115` matches the files sent.
+  - Checked the original rules (Bulbapedia and guides): eight levels, the eighth reached by winning level 7 a random number of times; voltorbflip.com is a solver, not the game.
+  - Decided D146: Voltorb Flip as AENIGMA's first game. A faithful recreation of the rules, Unlimited only, eight levels, memo, quitting keeps the coins, leaving resets to level 1; coins only a score; Delphox explains rules and reasoning, never the board in play; Hisuian Voltorb on a Roman wooden board. QUZ-F10. Revises D143's originality rule (official minigames may be recreated in their rules, never their code, art, sounds or music) and D144's build order.
+  - Docs updated: vision v1.51, modules v1.40, architecture v1.30, design v1.36, roadmap v1.37, CLAUDE.md.
+- **Next:** the names review; choosing four at team preview; Q98. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b).
+
+---
+
 ## 2026-12-04 · The AENIGMA review (D143–D145)
 
 - **Done:**

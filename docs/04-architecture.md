@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.29 — approved 2026-12-04** · Owner: @Alex
+**Version 1.30 — approved 2026-12-07** · Owner: @Alex
 
 ## Document status
 
-Version 1.29, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.30, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -516,6 +516,7 @@ Approved in review on 2026-11-04.
 | — | D137–D139 | Battle setup takes a team copy (any version or variant) from `TeamRepository`; "Replay with another variant" re-feeds the recorded actions and forced outcomes to the engine wrapper as a new branch; the battle summary is pure functions in `halls/colosseum/` over the turn history; "Play this match" passes the match board's opponent to the setup |
 | — | D140–D142 | Replies sorted by votes per nesting level in the API; polls as their own table with per-option totals and a per-account vote record kept only to prevent double voting, never exposed; event threads opened by a scheduled job from the tournaments file's dates; replay attachments by replay ID; team import through the existing Showdown text parser |
 | — | D143–D145 | AENIGMA's games as separate lazy-loaded routes under `halls/quiz/`; the daily answer from a seeded pure function of the date and the game (same for everyone, no server); a shared guessing input and scores service; scores, streaks and progress in localStorage |
+| — | D146 | Voltorb Flip under `halls/quiz/`: board generation from the original level table and the rules as pure, tested functions; the level kept in memory only (leaving resets it); coins in the scores service |
 
 ## Sources
 
