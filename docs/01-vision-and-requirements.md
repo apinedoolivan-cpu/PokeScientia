@@ -1,10 +1,10 @@
 # Pokescientia — Vision & Requirements
 
-**Version 1.52 — approved 2026-12-07** · Owner: @Alex
+**Version 1.53 — approved 2026-12-07** · Owner: @Alex
 
 ## Document status
 
-Version 1.52, approved. Changes are made by editing this file and adding an entry to the Decision log.
+Version 1.53, approved. Changes are made by editing this file and adding an entry to the Decision log.
 
 Every statement carries one of five labels:
 
@@ -66,7 +66,7 @@ The primary user is the owner: a Spanish-speaking player who follows official VG
 | U8 | See the most common sets for a Pokémon in the current format | Usage data | 3 |
 | U9 | Calculate damage between Pokémon, including doubles conditions | Calculator | 3 |
 | U14 | Keep one team active while I move between halls, and import it by pasting Showdown text | Team builder | 2 |
-| U19 | Import a team by pasting a PokéPaste link, read any team as a clear team sheet, and share mine as a PokéPaste link | Team builder | 2 |
+| U28 | Import a team by pasting a PokéPaste link, read any team as a clear team sheet, and share mine as a PokéPaste link | Team builder | 2 |
 | U15 | Run calcs with my own team: its members against any Pokémon, and the most-used threats against my team | Calculator and strategy | 3 |
 | U10 | Test my team turn by turn against a rival team: see what every move does, choose what chance does, rewind and branch, and watch each turn animated | Battle stage (COLOSSEUM) | 4 |
 | U16 | Play a match with my team against a rival that decides by itself | Battle stage (COLOSSEUM) | 7 |
@@ -392,6 +392,7 @@ Newest first.
 
 | Date | Decision | Source |
 | --- | --- | --- |
+| 2026-12-07 | Version 1.53: the user story for PokéPaste import, team sheet and sharing, numbered U19 by version 1.27 although U19 already belonged to the FORUM's votes and reports (version 1.21), is renumbered U28. No decision changes | Housekeeping |
 | 2026-12-07 | Version 1.52: D147 the COLOSSEUM is practice: testing mode is the hall, the trainer chooses both sides' four and leads, real match mode and the automatic rival move to Phase 7 (U16), standing luck rules opened as Q99; D148 one rival, loaded automatically in the match board and the COLOSSEUM, a fixed copy with no versions or variants; D149 sample games on formation pages (closes Q98); decision map, modules v1.41, architecture v1.31, design v1.37, roadmap v1.38, CLAUDE.md | Pending items |
 | 2026-12-07 | Version 1.51: D146 Voltorb Flip as AENIGMA's first game: a faithful recreation in Unlimited, eight levels, memo, reset on leaving, coins only as a score, Delphox explaining how it works, Hisuian Voltorb on a Roman wooden board (QUZ-F10); revises D143's originality rule and D144's build order; modules v1.40, architecture v1.30, design v1.36, roadmap v1.37, CLAUDE.md | AENIGMA review |
 | 2026-12-04 | Version 1.50: D143 AENIGMA as a games room: Daily and Unlimited, data as material, no competitive data (closes Q89; revises D15, QUZ-F01); D144 five games: the oracle's riddles, Pokémon Deduction, Pokémon Wordle, Who's That Pokémon?, Grand Quiz, with a build order (QUZ-F04 to QUZ-F08); D145 a spoiler-free share grid and streaks (QUZ-F09); cries parked (P9); U12 revised; decision map, modules v1.39, data strategy v1.18, architecture v1.29, design v1.35, roadmap v1.36, CLAUDE.md | AENIGMA review |

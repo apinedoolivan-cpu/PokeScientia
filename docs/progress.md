@@ -6,6 +6,16 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-07 · Housekeeping: user story U28
+
+- **Done:**
+  - Checked that commit `5915019` matches the files sent.
+  - Fixed the duplicate U19: the FORUM's votes and reports keep U19 (added first, version 1.21); the PokéPaste story (version 1.27, D95) becomes U28. Older changelog and progress entries keep the number they used at the time. Vision v1.53.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b); Phase 4's effort estimate to revise when it is specified, now that real match mode is Phase 7 (D147).
+
+---
+
 ## 2026-12-07 · Practice, one rival and sample games (D147–D149)
 
 - **Done:**
