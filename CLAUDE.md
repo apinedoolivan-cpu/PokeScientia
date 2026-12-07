@@ -83,7 +83,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   smallest spread by exhaustive search, nature chosen unless fixed; shows what is met and what is missing, never drops
   one. Members keep their spread's reasons. "Copy result" gives the standard result line; no calculation links.
   Match board (D130): active team against an opponent's six (quick fields, pasted text or a saved team), assumed
-  values labelled, 6×6 board under one second, one field bar, optional match state; rivals saved as LEGIO teams.
+  values labelled, 6×6 board under one second, one field bar, optional match state. One rival (D148): at most one team,
+  loaded by default in the match board and the COLOSSEUM; a fixed copy, no versions or variants.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup
@@ -107,6 +108,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   never write battle rules ourselves. Analysis, not recreating the game. Joined to LEGIO (D137): "Test in the
   Colosseum", version or variant choice, restart with the current team, replay the same turns with another variant.
   "Play this match" from ABACUS's board (D138). Battle summary: result and key moments by fixed rules (D139).
+  Practice, not matches (D147): testing mode is the hall; you choose both sides' four; real match mode is Phase 7.
 - AI assistant (D76, D77, Phase 7): its main use is the turn advisor. Code calculates, the AI explains and never
   invents numbers; a predictable tutor, not a perfect opponent. The rival and the advisor share one action scoring.
   Its voice is each hall's presenter, peers that can hand questions to each other (D82; details Q82).

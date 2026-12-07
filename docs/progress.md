@@ -6,6 +6,20 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-07 · Practice, one rival and sample games (D147–D149)
+
+- **Done:**
+  - Checked that commit `5e43fb7` matches the files sent.
+  - Settled the pending items. The owner's frame for the COLOSSEUM: theory in practice, never a complex match system.
+  - Decided D147: testing mode is the COLOSSEUM; the trainer chooses both sides' four and leads; real match mode and the automatic rival move to Phase 7 with the assistant (U16); the action scoring stays in Phase 4 as a study aid. Opened Q99: standing luck rules for a whole battle.
+  - Decided D148: one rival, like the active team; loaded by default in the match board and the COLOSSEUM; a fixed copy with no versions, variants, formation or game plan. Revises STR-F32, D130 and D138.
+  - Decided D149: two or three fixed sample games per formation page, closing Q98. Finding the videos is left for later.
+  - Docs updated: vision v1.52, decision map, modules v1.41, architecture v1.31, design v1.37, roadmap v1.38, CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** the two U19 entries are still to renumber; Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b); Phase 4's effort estimate to revise when it is specified, now that real match mode has moved.
+
+---
+
 ## 2026-12-07 · Voltorb Flip (D146)
 
 - **Done:**

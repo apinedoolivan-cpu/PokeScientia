@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.37 — approved 2026-12-07** · Owner: @Alex
+**Version 1.38 — approved 2026-12-07** · Owner: @Alex
 
 ## Document status
 
-Version 1.37, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.38, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -47,7 +47,7 @@ A milestone is done when all of these hold:
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
 | 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan | 14 | 86–132 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 13 | 135–209 h | `v0.4.0` |
-| 4 | COLOSSEUM | Turn-by-turn battle testing, animated stage, real match | outline | 120–200 h (the largest phase) | `v0.5.0` |
+| 4 | COLOSSEUM | Turn-by-turn battle testing and the animated stage | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
 | 6 | FORUM | Reddit-style discussion with attachments from the halls; moderation in layers | outline | 90–150 h | `v0.7.0` |
 | 7 | AENIGMA | Quiz, then AI assistant | outline | open | `v0.8.0`+ |
@@ -403,9 +403,9 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 1. **Battle engine spike** (Q75): check `@pkmn/sim` for Champions support, forced outcomes, saving and restoring states, and simulation speed.
 2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), including "Test this opening" (D126), "Test in the Colosseum" from LEGIO, the version or variant choice, "Restart with the current team" and "Play this match" (STR-F33, LAB-F16, D137, D138), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12), replaying with another variant (LAB-F17) and the battle summary (LAB-F18, D139). Usable as text alone.
 3. **The animated stage:** PixiJS setup, doubles stage, effect library, animated turns and playback controls with a reduced-motion version (LAB-F01, F02, F04–F06); the optional Three.js exploration (Q63).
-4. **Real match mode:** the action scoring (LAB-F15, D77) and the simple rival that uses it (LAB-F13, D75).
+4. **The action scoring** (LAB-F15, D77) as a study aid in testing mode. Shape the standing luck rules (Q99) in the specification.
 
-The smarter rival (LAB-F14) waits for Phase 7.
+Real match mode and the rival that plays by itself (LAB-F13, LAB-F14) wait for Phase 7 (D147).
 
 **Phase 5 — Accounts (`v0.6.0`).** Specify accounts and sync first (ACC features, Q6, Q34). Then the OpenAPI contract, the Go service, sign-in, sync of local teams, account deletion, the Account section of Settings (ACC-F06, D112), and hosting for the backend (Q7). The specification settles the account security checklist (Q91, D98).
 
@@ -496,4 +496,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D140–D142 | Reply sorting, polls, event threads, replay attachments and team import join Phase 6's FORUM parts 3 and 4. |
 | D143–D145 | AENIGMA's games in Phase 7, one at a time in the order Wordle, Deduction, Who's That Pokémon?, the riddles, the Grand Quiz; they need only Phase 1 data. |
 | D146 | Voltorb Flip is AENIGMA's first game; it needs no Pokémon data beyond one image, so it can be built at any time. |
+| D147–D149 | Phase 4 loses real match mode and the rule-based rival (to Phase 7); the rival label changes in M3.3b; sample games join the formation pages in M3.5 when the videos are found. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.36 — approved 2026-12-07** · Owner: @Alex
+**Version 1.37 — approved 2026-12-07** · Owner: @Alex
 
 ## Document status
 
-Version 1.36, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.37, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -385,7 +385,7 @@ Beside the calculator's two sides, a panel «Objetivos» / "Benchmarks": the lis
 | Formations | Trends |
 | Glossary | Your team in the metagame |
 
-The path's start shows its lessons in order and «Saltar a los fundamentos» / "Skip to the fundamentals". Each lesson ends with «Lección anterior» / «Siguiente lección» and «Lección 4 de 15»; a read lesson shows a small mark in the list, nothing more. A past regulation is labelled «Regulación anterior» / "Past regulation" wherever it is shown.
+The path's start shows its lessons in order and «Saltar a los fundamentos» / "Skip to the fundamentals". Each lesson ends with «Lección anterior» / «Siguiente lección» and «Lección 4 de 15»; a read lesson shows a small mark in the list, nothing more. A formation page ends with «Verlo en juego» / "See it played": its two or three sample games, each with its line and season (D149). A past regulation is labelled «Regulación anterior» / "Past regulation" wherever it is shown.
 
 ### AENIGMA: the games room (D143–D145)
 
@@ -395,7 +395,7 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 ### ABACUS: the match board (D130)
 
-A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" with the «Rival» tag; «Limpiar» / "Clear" ends the match.
+A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" and «Hacer rival» / "Make rival" (D148); «Limpiar» / "Clear" ends the match.
 
 ### LEGIO: the family tree, the formation and the game plan (D124–D126)
 
@@ -582,6 +582,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D144 | The five games, each one calm screen; the Grand Quiz staged with Delphox as host (section 9). |
 | D145 | A spoiler-free share grid and streaks (section 9). |
 | D146 | Voltorb Flip on a Roman wooden board with Hisuian Voltorb; readability first (section 9). |
+| D147 | The COLOSSEUM is practice: you choose both sides' four and leads (section 14). |
+| D148 | One rival, loaded by default; "Make rival" (section 9). |
+| D149 | Sample games on formation pages, one line each (section 9). |
 
 ### Proposals awaiting approval
 
