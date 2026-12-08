@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.43 — approved 2026-12-08** · Owner: @Alex
+**Version 1.44 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.43, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.44, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -433,7 +433,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | --- | --- | --- |
 | CMP-F01 | **Usage overview.** Most used Pokémon in the current regulation, with usage rank and percentage. | 3 |
 | CMP-F02 | **Common sets.** For each Pokémon: most used moves, items, abilities, spreads and teammates. Shown in the entry (ARC-F12) and usable to fill a team slot (STR-F16). | 3 |
-| CMP-F03 | **Damage calculator** (D42). Attacker against one or two defenders, with the full doubles field: spread-move reduction, weather, terrain, screens, Helping Hand, Friend Guard, Tailwind, Ruin abilities and more; boosts, status, current HP, critical hits. Shows **all 16 rolls**, the % range, and the KO chance (OHKO, 2HKO…) including hazards and end-of-turn effects. | 3 |
+| CMP-F03 | **Damage calculator** (D42). Attacker against one or two defenders, with the full doubles field: spread-move reduction, weather, terrain, screens, Helping Hand, Friend Guard, Tailwind, Ruin abilities and more; boosts, status, current HP, critical hits. Shows **all 16 rolls**, the % range, and the KO chance (OHKO, 2HKO…) including hazards and end-of-turn effects. The field is laid out by CMP-F26. | 3 |
 | CMP-F04 | **Calculator from a team.** The active team's six members are one click away as attacker, defender or partner (for combined damage), with all their values; any other saved team can be loaded too. Changes made in the calculator never alter the saved team unless saved back on purpose. | 3 |
 | CMP-F05 | **Speed benchmarks** feeding STR-F15. | 3 |
 | CMP-F06 | **Usage trends** over time, if the data source allows it. | 3 (stretch) |
@@ -456,6 +456,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | CMP-F23 | **The learning path** (D131): "Start here" leads through the beginner pages, then the fundamentals, then the formation pages, in order; previous and next lesson and the reader's place on each page; "Skip to the fundamentals"; pages read marked in the browser. Every page stays reachable directly. | 3 |
 | CMP-F24 | **Formation pages** (D132): one per formation (DAT-F21), with the written part and a live part listing, for each premise, the most used Pokémon providing it in the current regulation; linked from LEGIO's checklist, with "Build with this formation". Two or three fixed **sample games** per formation, from the official channels, each with one line on what to watch for and its teams openable in LEGIO (D149). | 3 |
 | CMP-F25 | **Past regulations** (D133): the usage overview's regulation selector also lists past regulations, each with its final ranking, dates and most used Pokémon, from the usage history. | 3 |
+| CMP-F26 | **The field panel** (D153): the field sits between attacker and defender. Whole-field conditions (weather, terrain, Trick Room) on top; one-side effects (Tailwind, Reflect, Light Screen, Aurora Veil, Helping Hand, Friend Guard) as a pair of toggles, one for each side, placed on that side; these are always visible. «Más» / "More" opens every other effect the engine supports and shows how many of them are on. A Ruin ability or aura of the attacker or defender is turned on automatically, labelled with its source, and can be turned off. | 3 |
 
 ### Rules
 
@@ -466,6 +467,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 - Mechanics are always the current game's (Champions), whatever the team's stat system (D38).
 - Team-based calculations (CMP-F04, CMP-F14, CMP-F15, STR-F21) always use the team's exact values; when a value comes from usage data instead, it is labelled.
 - **The path guides, it never blocks** (D131): every page is reachable without it; read marks are private and never become points or ranks.
+- **One click for what matters** (D153): the field's short list is always in view; anything turned on under «Más» is counted on the button, so a hidden effect never changes a result unseen.
 - **Written once, kept current by data** (D107): fundamentals texts explain mechanics only and never name what is popular now; examples of who uses a concept come from the live part, with its source and period like all usage data.
 
 ### Open questions
@@ -475,6 +477,7 @@ None. Usage data (D41) and the calculator (D42) were decided in the data strateg
 ### Acceptance criteria (outline)
 
 - **CMP-F03** *Given* a well-known matchup with published results, *then* our result matches the reference calculator within its rounding.
+- **CMP-F26** *Given* a calculation, *when* I turn on Tailwind's left toggle, *then* only the left side has Tailwind; *when* I turn on Gravity under «Más» and close it, *then* the button reads «Más (1)»; *given* Chi-Yu as the attacker, *then* Beads of Ruin is on, labelled as Chi-Yu's, and turning it off changes the result.
 - **CMP-F02** *Given* usage data is loaded, *then* each common-set panel names its source and period.
 - **CMP-F10** *Given* two attackers that each have a 50% chance to deal at least half of a target's HP, *then* the combined KO chance equals the probability computed from all pairs of their rolls.
 - **CMP-F04** *Given* an active team, *when* I open ABACUS, *then* its six members can be placed on either side with one click each, and editing them in the calculator does not change the saved team.

@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-09 · ABACUS's field panel (D153)
+
+- **Done:**
+  - Checked that `main` is at `5ac7ef4`.
+  - Reviewed what ABACUS covers of the field: the engine supports the full doubles field (data strategy §9) and CMP-F03 asks for it, but only the match board's field bar was laid out.
+  - Decided D153: three columns, attacker left, defender right, the field in the middle; whole-field conditions on top, one-side effects as paired toggles placed on each side; a short list always visible (weather, terrain, Trick Room, Tailwind, screens, Helping Hand, Friend Guard), «Más» for the rest with a count of what is on; the sides' Ruin abilities and auras set automatically and labelled; the Tool layout's panels go below the calculator. CMP-F26; CMP-F03 extended.
+  - Docs updated: vision v1.56, modules v1.44, design v1.40, roadmap v1.41 (M3.1), CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** the short list's contents may be revisited when the calculator is built and used in real turns.
+
+---
+
 ## 2026-12-08 · The way back and the team library (D151, D152)
 
 - **Done:**

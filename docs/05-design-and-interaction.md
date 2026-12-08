@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.39 — approved 2026-12-08** · Owner: @Alex
+**Version 1.40 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.39, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.40, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -369,12 +369,16 @@ One page at a time: two tabs, "I · Identidad" and "II · Ciencia", with swipe b
 | **Shelf** | BIBLIOTHECA | Hall header, bookcase with books and appendices, selected-book panel |
 | **Book** | Every BIBLIOTHECA book: Pokédex entries, appendix pages, the ARMAMENTARIUM, HERBARIUM and PANTHEON (D110) | Two-page spread, thumb index, bookmarks, previous/next |
 | **List** | Pokédex list, moves, abilities, items | Filters, sortable grid or table |
-| **Tool** | LEGIO, ABACUS, ATHENAEUM, CIRCUS | Hall header, main work area (8 columns), analysis panels (4 columns); stacked on phones. In the CIRCUS the player is the main area, with the event panel and the two teams at the side and the row of replays and the top players below |
+| **Tool** | LEGIO, ABACUS, ATHENAEUM, CIRCUS | Hall header, main work area (8 columns), analysis panels (4 columns); stacked on phones. In ABACUS the work area is the calculator in three columns and the panels sit below it (D153). In the CIRCUS the player is the main area, with the event panel and the two teams at the side and the row of replays and the top players below |
 | **Stage** | COLOSSEUM | Full-width PixiJS stage with playback controls, the turn matrix and the turn history with its branches (Phase 4); laid out when Phase 4 is specified |
+
+### ABACUS: the calculator and its field (D153)
+
+Three columns: the attacker on the left, the defender on the right, the field in the middle, the result across the bottom of all three. The middle column, top to bottom: **whole field** (weather and terrain as short selects, Trick Room as a toggle), then **one side only**, each row an effect's name in the centre with a toggle on each side of it («◀ Viento Afín ▶» / "◀ Tailwind ▶"), each toggle belonging to the side it faces: Tailwind, Reflect, Light Screen, Aurora Veil, Helping Hand, Friend Guard. That is the short list, always visible and small enough to read at a glance. «Más» / "More" opens the rest in the same column, in the same two groups (whole field: Gravity, Magic Room, Wonder Room, Ruin abilities, auras; one side: Battery, Power Spot, Steely Spirit, Flower Gift, Protect, Stealth Rock, Spikes); closed, it reads «Más (2)» when two of them are on. A Ruin ability or aura that comes from the attacker or defender shows «de Chi-Yu» / "from Chi-Yu" beside it. Every state is shown by the toggle's position and a word, never by colour alone. On phones: attacker, field, defender stacked, the result fixed at the bottom.
 
 ### ABACUS: benchmarks and the optimizer (D127–D129)
 
-Beside the calculator's two sides, a panel «Objetivos» / "Benchmarks": the list in priority order, each a plain line with its opponent («Aguantar Fuerza Lunar de Flutter Mane · ≥ 94 %»), editable and reorderable; «Añadir como objetivo» / "Add as benchmark" under every result. «Optimizar» / "Optimize" shows, in Metagross's order, the assumptions first, then the spread and nature, then each benchmark with its rolls, and the leftover points. When not all can be met, the met ones are ticked and each missing one says what it needs, in words and numbers. «Aplicar al miembro» / "Apply to member" asks first. «Copiar resultado» / "Copy result" sits beside every result. The member's spread reasons (D128) appear in LEGIO under its spread, one line each.
+Below the calculator (D153), a panel «Objetivos» / "Benchmarks": the list in priority order, each a plain line with its opponent («Aguantar Fuerza Lunar de Flutter Mane · ≥ 94 %»), editable and reorderable; «Añadir como objetivo» / "Add as benchmark" under every result. «Optimizar» / "Optimize" shows, in Metagross's order, the assumptions first, then the spread and nature, then each benchmark with its rolls, and the leftover points. When not all can be met, the met ones are ticked and each missing one says what it needs, in words and numbers. «Aplicar al miembro» / "Apply to member" asks first. «Copiar resultado» / "Copy result" sits beside every result. The member's spread reasons (D128) appear in LEGIO under its spread, one line each.
 
 ### ATHENAEUM: the path, formations and past regulations (D131–D133)
 
@@ -598,6 +602,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D151 | «Volver a» the previous team in the strip (section 9). |
 | D152 | The library's toolbar, rows with tags and warnings, and «Gestionar etiquetas» (section 9). |
 | D150 | LEGIO's competitive filters in the picker, opened from the analyses with «Buscar» (section 9). |
+| D153 | ABACUS in three columns with the field in the middle; paired toggles, the short list and «Más (n)»; panels below (section 9). |
 
 ### Proposals awaiting approval
 

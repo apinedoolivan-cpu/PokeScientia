@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.40 — approved 2026-12-08** · Owner: @Alex
+**Version 1.41 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.40, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.41, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -396,7 +396,7 @@ Medium detail; specified fully when Phase 2 closes.
 
 The phase starts with the calculator and the owner's own team (R20, D69), which needs no usage data. The CIRCUS closes it (D102): its data is small and static, and it opens teams in LEGIO.
 
-- [ ] **M3.1 — ABACUS with your team** (CMP-F03, CMP-F04, CMP-F20, STR-F22, D42, D129): the calculator with all 16 rolls and KO chances; the active team's members one click away; "Calcular" from LEGIO; "Copy result".
+- [ ] **M3.1 — ABACUS with your team** (CMP-F03, CMP-F04, CMP-F20, CMP-F26, STR-F22, D42, D129, D153): the calculator with all 16 rolls and KO chances, in three columns with the field panel in the middle; the active team's members one click away; "Calcular" from LEGIO; "Copy result".
 - [ ] **M3.2 — ABACUS analysis** (CMP-F07 to CMP-F11, CMP-F14): matchup grid, scenarios, roll chart, combined damage, accuracy-adjusted chances, one against the team; "Compare in battle" from the BIBLIOTHECA's comparison into the matchup grid (ARC-F21, D123).
 - [ ] **M3.2b — Benchmarks and the spread optimizer** (CMP-F19, STR-F31, D127, D128) · ~12–18 h: benchmarks from any result, the exhaustive search in a Web Worker with nature choice, met and missing benchmarks, "Apply to member", and the member's spread reasons in LEGIO. Benchmarks from common sets wait for M3.7.
 - [ ] **M3.3 — Usage data pipeline** (DAT-F12, DAT-F15, D41, D83): confirm Smogon's file format and the archive's extent, add current usage and the VGC usage history to the pipeline.
@@ -512,5 +512,6 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D146 | Voltorb Flip is AENIGMA's first game; it needs no Pokémon data beyond one image, so it can be built at any time. |
 | D147–D149 | Phase 4 loses real match mode and the rule-based rival (to Phase 7); the rival label changes in M3.3b; sample games join the formation pages in M3.5 when the videos are found. |
 | D151, D152 | The way back is built with the active team (M2.9, about 1–2 h more); tags, filters, search and sort in their own milestone after versions and variants (M2.12b, about 6–9 h); the formation filter joins in Phase 3 with formations (M3.5). |
+| D153 | The field panel is built with the calculator in M3.1 (about 2–3 h more). |
 | D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |
