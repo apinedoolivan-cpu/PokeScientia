@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.42 — approved 2026-12-08** · Owner: @Alex
+**Version 1.43 — approved 2026-12-08** · Owner: @Alex
 
 ## Document status
 
-Version 1.42, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.43, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -309,7 +309,7 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 
 | ID | Feature | Phase |
 | --- | --- | --- |
-| STR-F01 | **Team library.** List of saved teams (name, author if any, the six Pokémon, last edited). Create, rename, duplicate and delete (delete can be undone). | 2 |
+| STR-F01 | **Team library.** List of saved teams (name, author if any, the six Pokémon, last edited), with tags, filters, search and sort (STR-F36, STR-F37). Create, rename, duplicate and delete (delete can be undone). | 2 |
 | STR-F02 | **Team editor.** Up to six slots. Each slot: Pokémon and form, ability, held item (including Mega Stones), four moves, nature, and stat spread in the team's stat system (STR-F18). Level is always 50. Final stats are calculated and shown. | 2 |
 | STR-F03 | **Smart pickers.** Searchable choices for Pokémon, abilities, items and moves. Move choices are every move the Pokémon has ever learned; in the regulation format, moves not available in the current game are marked. Item choices are battle items; in the regulation format, items not available in the current game are marked (D101).  The Pokémon picker also has the competitive filters (STR-F34). | 2 |
 | STR-F34 | **Competitive filters** (D150): a filter panel in the Pokémon picker, beside the name search, with four filters that combine: **base Speed** above or below a number, a member of the team or any Pokémon (base stat only; the same base Speed shown apart as a possible tie); **learns a move** (one or more, all required, in the team's format); **type and resistance** (has a type; resists, is immune to or is not weak to a type, abilities included); **provides** a doubles role (Tailwind, Trick Room, slows the opponent, Fake Out, Intimidate, redirection by move or ability, a spread move optionally of a type, priority; DAT-F11). Opened from the analyses with the filter set: a shared weakness (STR-F08) → resists or is immune to it; a missing essential (STR-F11) → provides it; a member in the speed tiers (STR-F10) → base Speed against that member. Results in National order, or by base Speed when that filter is on; the filters can be cleared or changed. | 2 |
@@ -337,6 +337,9 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 | STR-F32 | **The rival** (D148): at most one team is the rival; "Make rival" on a team or on the match board's opponent; it loads by default as the other side in the match board and the COLOSSEUM; marking a new rival takes the label off the old one, which stays an ordinary team; marking a team with versions or variants uses a fixed copy; while it is the rival it has no versions, variants, formation or game plan; assumed values stay marked until edited. | 3 |
 | STR-F33 | **Test in the Colosseum** (D137): from the editor, opens the COLOSSEUM's battle setup with this team, as "Calcular" opens ABACUS. | 4 |
 | STR-F20 | **Active team** (X-12, D68). Choose the active team from the library or the strip; switch or clear it at any time. The strip shows the six Pokémon, opens the team in LEGIO, and offers to create or import a team when none is active. | 2 |
+| STR-F35 | **Back to the previous team** (D151): the strip remembers the team active before the current one and offers «Volver a [nombre]» / "Back to [name]"; one click makes it active and the two swap places. Set whenever the active team changes (choosing, importing, creating, opening a CIRCUS team); remembered across visits; gone if that team is deleted; never the rival. | 2 |
+| STR-F36 | **Tags** (D152): personal labels on a team, free text up to 24 characters, several per team; tags in use are suggested as you type, with «En construcción» / "In progress" ready-made; a tag can be renamed or deleted on every team at once. Edited in the editor and the library; shown as text chips. A new variant copies its team's tags; versions don't keep them. In the backup; never in Showdown text or PokéPaste. | 2 |
+| STR-F37 | **Finding a team** (D152): filters that combine, by tag (all chosen), Pokémon (teams with all chosen, any form), format, teams with warnings and, from Phase 3, formation; search by name; sort by last edited (default), name or date created; all kept in the URL. Each team in the list shows its six Pokémon, name, tags, family grouping, format, active or rival mark, formation (Phase 3) and its number of rule warnings (STR-F04). | 2 |
 | STR-F15 | **Benchmarks.** Speed tiers compared against popular threats in the regulation. | 3 |
 | STR-F16 | **Fill from common set.** Fill a slot with a common set from usage data. | 3 |
 | STR-F18 | **Stat system per team** (D38). Stat Points (66 total, 32 per stat, IVs fixed at 31; default) or EVs and IVs (510 total, 252 per stat, IVs 0–31). Changing the system converts every spread (STR-F19). | 2 |
@@ -359,6 +362,8 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 - **A formation is the trainer's choice** (D125): the code checks its premises as facts and never recognizes a formation, changes the analyses or picks Pokémon.
 - **The game plan is private** (D126): never in Showdown text or a PokéPaste export; on the team sheet only when chosen.
 - Deleting the active team leaves no team active; nothing else changes.
+- **One team at a time in LEGIO** (D151): the active team. Switching is made quick (STR-F35); several teams are never shown side by side, except when comparing versions or variants (D124).
+- **Tags have no behaviour** (D152): only the active team and the rival, role labels held by one team each, load a team anywhere; tags only sort and filter the library.
 - **Team and member view** (D72): coverage (STR-F08, STR-F09) shows the whole team by default. Selecting a member shows that member's own coverage; deselecting returns to the team view.
 - The threat list uses a neutral field by default (no weather, terrain, boosts or screens) and assembles each threat's set from its most-used item, ability, nature, spread and moves; the set used is always shown.
 - Teams live only in this browser until accounts exist (D3). The backup (STR-F07) is how they move between devices.
@@ -395,6 +400,9 @@ Receives Pokémon from M2. Provides the active team to every hall (X-12), above 
 - **STR-F11** *Given* a team with Tailwind on one member and no Fake Out, *then* speed control shows as covered by that member and Fake Out shows as missing.
 - **STR-F14** *Given* I edit a team and reload the page, *then* my changes are still there.
 - **STR-F12** *Given* the Garchomp entry, *when* I choose "Add to team" and pick a team with a free slot, *then* Garchomp appears in that team.
+- **STR-F35** *Given* team A is active, *when* I import a PokéPaste link, *then* the new team B is active and the strip offers «Volver a A»; *when* I choose it, *then* A is active and the strip offers «Volver a B». *Given* I reload the page, *then* the link is still there. *When* I delete B, *then* the link disappears.
+- **STR-F36** *Given* a team tagged "Reg M-A", *when* I start typing "reg" on another team, *then* "Reg M-A" is suggested; *given* an untagged team, *then* «En construcción» is suggested. *When* I rename "Reg M-A" to "Regulación M-A", *then* every team with it shows the new name. *When* I create a variant, *then* it has the same tags. *When* I export to Showdown text, *then* no tag appears.
+- **STR-F37** *Given* three teams, two with Incineroar and one of them tagged «En construcción», *when* I filter by Incineroar and that tag, *then* only that team is listed; *when* I copy the URL and open it in a new tab, *then* I see the same filtered list. *Given* a regulation team holding an item not available in the current game, *then* its row shows one warning, and the "with warnings" filter lists it.
 - **STR-F20** *Given* no team is active, *when* I paste Showdown text from the strip, *then* a new team is created and becomes the active team. *Given* I delete the active team, *then* no team is active and the strip offers to create or import one.
 - **STR-F27** *Given* a team, *when* I save a version "v1", replace Talonflame with Thundurus and save "v2", *then* comparing v1 and v2 shows Talonflame out and Thundurus in, and the analysis differences (for example, Tailwind still covered, Electric coverage gained). *When* I restore v1, *then* the team is v1 again and the state before restoring is a new version. *When* I create a variant from v2 and change its sixth member, *then* the library groups both teams, shows the five shared Pokémon as the core and the sixth slot as flexible. *Given* I only edit moves without saving a version, *then* no version is created.
 - **STR-F28** *Given* a team with Incineroar, Rillaboom, Urshifu and Amoonguss, *when* I create an opening with Incineroar and Rillaboom as leads and the other two in the back, *then* it shows the four's shared weaknesses, their speed order in the normal, Tailwind and Trick Room views, and Fake Out covered by both leads.

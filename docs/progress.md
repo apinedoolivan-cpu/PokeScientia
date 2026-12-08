@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-08 · The way back and the team library (D151, D152)
+
+- **Done:**
+  - Checked that commit `9b44c8a` matches the files sent, and built from it.
+  - Reviewed an "In progress" label: set aside as a label, because it needs marking before the switch, overlaps the active team, and a label that loads a team needs its own rules (like the rival).
+  - Decided D151: one team at a time in LEGIO; the strip offers «Volver a» the previous active team, swapping both. A list of the last five teams was set aside: variants already hold a team's alternatives. STR-F35; extends STR-F20.
+  - Decided D152: personal tags with suggestions, «En construcción» ready-made, renamed or deleted across teams, no behaviour; library filters by tag, Pokémon, format, warnings and (Phase 3) formation, search by name, sort; each team shows its tags, format, marks and warning count. STR-F36, STR-F37, U30; revises STR-F01.
+  - Docs updated: vision v1.55, modules v1.43, architecture v1.33, design v1.39, roadmap v1.40 (M2.9 extended, M2.12b), CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** milestones to renumber when convenient: M2.7b, M2.12b, and in Phase 3 M3.2b, M3.3b; Phase 4's effort estimate to revise when it is specified.
+
+---
+
 ## 2026-12-08 · Competitive filters in LEGIO (D150)
 
 - **Done:**

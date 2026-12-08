@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.32 — approved 2026-12-08** · Owner: @Alex
+**Version 1.33 — approved 2026-12-08** · Owner: @Alex
 
 ## Document status
 
-Version 1.32, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.33, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -268,6 +268,7 @@ Parameterized routes list their IDs at build time with `getPrerenderParams`, rea
 - Database schema has a **version number**; each change adds a migration so saved teams survive updates.
 - **Versions, families and game plans** (D124, D126, Phase 2): a `versions` table (team ID, name, note, date, a full copy of the team) beside `teams`; each team gains a `familyId` (shared by its variants), an optional `formation` (Phase 3, D125) and its `gamePlan` (openings and matchups); each member gains its `benchmarks` (Phase 3, D128); the rival (D148) is marked by an `isRival` flag on at most one team, kept with the active team ID among the preferences' references, and its members mark which values are assumed (D130); a rival never has rows in `versions` nor a `familyId`. Added by a schema migration; `TeamRepository` is still the only way in. The family's core and every comparison are computed by the pure analysis functions, never stored.
 - Every team stores its format (STR-F17) and stat system (STR-F18), plus an optional author and notes (STR-F25).
+- **Tags** (D152): each team stores its `tags` as a list of strings, indexed as multi-entry so the library can filter by tag; renaming or deleting a tag runs as one transaction over every team that has it. Tags are not part of a version's copy. The library's filters by Pokémon, format and warnings are computed from the loaded teams, not indexed.
 - Persistent storage is requested on first save (D43).
 - **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams with their versions, families and game plans (D124, D126) and, from the full backup in Settings, the marks (D121) and the preferences. Importing a file without preferences restores the teams only.
 - Preferences (language, theme, dismissed presenters, **active team ID**) use localStorage through a `PreferencesService`, with safe defaults if storage is unavailable. If the stored active team no longer exists, no team is active.
@@ -518,6 +519,7 @@ Approved in review on 2026-11-04.
 | — | D140–D142 | Replies sorted by votes per nesting level in the API; polls as their own table with per-option totals and a per-account vote record kept only to prevent double voting, never exposed; event threads opened by a scheduled job from the tournaments file's dates; replay attachments by replay ID; team import through the existing Showdown text parser |
 | — | D143–D145 | AENIGMA's games as separate lazy-loaded routes under `halls/quiz/`; the daily answer from a seeded pure function of the date and the game (same for everyone, no server); a shared guessing input and scores service; scores, streaks and progress in localStorage |
 | — | D146 | Voltorb Flip under `halls/quiz/`: board generation from the original level table and the rules as pure, tested functions; the level kept in memory only (leaving resets it); coins in the scores service |
+| — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D150 | Competitive filters as pure functions in `domain/`, used by LEGIO's picker; an analysis opens the picker with a filter value, never a computed suggestion |
 | — | D147–D149 | Real match mode and the rule-based rival leave Phase 4's code; the action scoring stays in `domain/` for testing mode; one rival like the active team (`isRival`, a fixed copy when the team had versions); formation pages read a hand-written list of sample games per formation |
 

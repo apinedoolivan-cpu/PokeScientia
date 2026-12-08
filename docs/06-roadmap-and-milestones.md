@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.39 — approved 2026-12-08** · Owner: @Alex
+**Version 1.40 — approved 2026-12-08** · Owner: @Alex
 
 ## Document status
 
-Version 1.39, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.40, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -45,7 +45,7 @@ A milestone is done when all of these hold:
 | --- | --- | --- | --- | --- | --- |
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 60–90 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
-| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters | 15 | 91–140 h | `v0.3.0` |
+| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library | 16 | 98–151 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 13 | 135–209 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing and the animated stage | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
@@ -291,6 +291,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M2.10 — PokéPaste and the team sheet
 - [ ] M2.11 — Two books open
 - [ ] M2.12 — Versions and variants
+- [ ] M2.12b — Organising the library
 - [ ] M2.13 — The game plan
 - [ ] M2.14 — Close Phase 2
 
@@ -348,11 +349,11 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 **Done when:** STR-F12 acceptance criterion passes.
 
-### M2.9 — The active team · ~6–8 h
+### M2.9 — The active team · ~7–10 h
 
-- `ActiveTeamService` in `core/`, remembered across visits (X-12, D68, architecture §3); `ps-team-strip` in the shell with switch and import (STR-F20); importing Showdown text makes the new team active (STR-F05); "Añadir a una legión" offers the active team first.
+- `ActiveTeamService` in `core/`, remembered across visits (X-12, D68, architecture §3); `ps-team-strip` in the shell with switch and import (STR-F20); importing Showdown text makes the new team active (STR-F05); "Añadir a una legión" offers the active team first; «Volver a» the previous team (STR-F35, D151).
 
-**Done when:** X-12 and STR-F20 acceptance criteria pass.
+**Done when:** X-12, STR-F20 and STR-F35 acceptance criteria pass.
 
 ### M2.10 — PokéPaste and the team sheet · ~8–10 h
 
@@ -372,6 +373,12 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - The `versions` table and `familyId` (schema migration); saving a version by hand; variants and the library's family groups with the core; comparing any two with the analysis differences; restoring (STR-F27, D124).
 
 **Done when:** STR-F27 acceptance criteria pass; a backup with versions and variants round-trips unchanged.
+
+### M2.12b — Organising the library · ~6–9 h
+
+- Tags with suggestions, «En construcción» ready-made, renaming and deleting across teams (STR-F36, D152); the library's filters by tag, Pokémon, format and warnings, search and sort, kept in the URL; each row with its tags, format, marks and warning count (STR-F37). After versions and variants, so families are grouped and variants copy tags; the warning count reuses M2.5.
+
+**Done when:** STR-F36 and STR-F37 acceptance criteria pass in both languages, with keyboard and on a phone.
 
 ### M2.13 — The game plan · ~8–12 h
 
@@ -504,5 +511,6 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D143–D145 | AENIGMA's games in Phase 7, one at a time in the order Wordle, Deduction, Who's That Pokémon?, the riddles, the Grand Quiz; they need only Phase 1 data. |
 | D146 | Voltorb Flip is AENIGMA's first game; it needs no Pokémon data beyond one image, so it can be built at any time. |
 | D147–D149 | Phase 4 loses real match mode and the rule-based rival (to Phase 7); the rival label changes in M3.3b; sample games join the formation pages in M3.5 when the videos are found. |
+| D151, D152 | The way back is built with the active team (M2.9, about 1–2 h more); tags, filters, search and sort in their own milestone after versions and variants (M2.12b, about 6–9 h); the formation filter joins in Phase 3 with formations (M3.5). |
 | D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |
