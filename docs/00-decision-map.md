@@ -1,6 +1,6 @@
 # Pokescientia — Decision Map
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 Every product and technical decision, grouped by when it must be made. This file is the only place open questions are tracked. When a question is decided, its approved text goes into [`01-vision-and-requirements.md`](01-vision-and-requirements.md) (or the relevant doc) as a `D` entry, and its row here changes to **Decided**.
 
@@ -14,7 +14,7 @@ Every product and technical decision, grouped by when it must be made. This file
 | B. Architecture (before `ng new`) | 19 | 0 |
 | C. Data strategy | 8 | 0 |
 | D. Design spec | 8 | 3 |
-| E. Later phases | 5 | 20 |
+| E. Later phases | 5 | 21 |
 | F. Working process | 5 | 0 |
 
 Parked ideas (section G) are not counted: they are out of scope until the owner reopens them.
@@ -135,6 +135,7 @@ Parked ideas (section G) are not counted: they are out of scope until the owner 
 | Q97 | **Weighing benchmarks with the assistant** (D127). The optimizer meets the benchmarks it is given; whether a benchmark is worth its cost (bulk or Speed bought at the price of damage) is a judgment. Proposed, not decided: in Phase 7, the assistant compares a few benchmark sets for a member, using the optimizer's exact results, and explains the trade-off in Metagross's voice. | Phase 7 |
 | Q98 | **Tournament teams on formation pages** (D132). Decided → **D149**: two or three fixed sample games per formation instead of labelling every tournament team. | Decided |
 | Q99 | **Standing luck rules in the COLOSSEUM** (D147). Battle-wide rules set once in the setup (never critical hits, secondary effects always or never, every move hits, a fixed damage roll), each overridable per turn by LAB-F10. Proposed, to be shaped in the COLOSSEUM's specification. | Phase 4 specification |
+| Q100 | **A filter for offensive gaps** (D150). The offensive coverage analysis (STR-F09) shows types nothing in the team hits super-effectively; a filter "learns a damaging move of type X" (a move type instead of a named move, an extension of STR-F34's move filter) would let that analysis open the picker too, as the other analyses do. The owner wants to see the analyses working first. | After LEGIO's analyses are built (Phase 2) |
 | Q8 | AI model source. Options noted, not decided: the owner's own API key entered in settings (never stored or paid by the site), a provider's free tier, or a small model running in the browser. Must respect R7 (free resources); the turn advisor's steps 1–3 work without any model (D76). | Phase 7 |
 | Q74 | AI assistant presenter. Magearna (the leaning) and Rotom were considered on 2026-11-09; neither fitted both the academy and an AI. | Decided → D82 (each hall's presenter is the assistant's voice) |
 | Q82 | **AI assistant voices** (D82). Open, options noted: **hand-offs** between presenters (what passes along: a short structured summary of team, turn and question, not the whole conversation); **different models per presenter**, possible because only the voice depends on the model (tied to Q8); a **plain label** on every assistant panel saying it is an AI speaking through the character; a **switch that turns personas off** for a neutral academy voice, like D79's image fallback; **one shared core prompt** plus a short style card per presenter, in both languages; **how much character** the voice may show against D76's predictable tutor (numbers, evidence and assumptions drawn by code in neutral UI, never in character); each voice is an **original academy role**, not an imitation of the Pokémon's official personality; the companion mode (design §7) as the way to reach the assistant. If a switch to turn the personas off is adopted, it lives in Settings (D112). | Phase 7 |

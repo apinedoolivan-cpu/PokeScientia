@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.38 — approved 2026-12-07** · Owner: @Alex
+**Version 1.39 — approved 2026-12-08** · Owner: @Alex
 
 ## Document status
 
-Version 1.38, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.39, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -45,7 +45,7 @@ A milestone is done when all of these hold:
 | --- | --- | --- | --- | --- | --- |
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 60–90 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
-| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan | 14 | 86–132 h | `v0.3.0` |
+| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters | 15 | 91–140 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 13 | 135–209 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing and the animated stage | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
@@ -285,6 +285,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M2.5 — Rule warnings
 - [ ] M2.6 — Type analysis
 - [ ] M2.7 — Speed and doubles essentials
+- [ ] M2.7b — Competitive filters
 - [ ] M2.8 — From the Pokédex to the legion
 - [ ] M2.9 — The active team
 - [ ] M2.10 — PokéPaste and the team sheet
@@ -334,6 +335,12 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - Speed tiers with Tailwind, +1, −1, Choice Scarf and Trick Room (STR-F10); doubles essentials from the move categories (STR-F11, DAT-F11).
 
 **Done when:** STR-F10 and STR-F11 acceptance criteria pass.
+
+### M2.7b — Competitive filters · ~5–8 h
+
+- The filter panel in the Pokémon picker (STR-F34, D150): base Speed, learns a move, type and resistance, provides a doubles role, as pure functions in `domain/`; the finer groups of the doubles categories (DAT-F11); opening the picker from the defensive analysis, the doubles essentials and the speed tiers with the filter set. Comes after M2.6 and M2.7, whose analyses open it. Q100 is reviewed here, once the analyses are working.
+
+**Done when:** STR-F34 acceptance criteria pass in both languages, with keyboard and on a phone.
 
 ### M2.8 — From the Pokédex to the legion · ~3–5 h
 
@@ -497,4 +504,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D143–D145 | AENIGMA's games in Phase 7, one at a time in the order Wordle, Deduction, Who's That Pokémon?, the riddles, the Grand Quiz; they need only Phase 1 data. |
 | D146 | Voltorb Flip is AENIGMA's first game; it needs no Pokémon data beyond one image, so it can be built at any time. |
 | D147–D149 | Phase 4 loses real match mode and the rule-based rival (to Phase 7); the rival label changes in M3.3b; sample games join the formation pages in M3.5 when the videos are found. |
+| D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

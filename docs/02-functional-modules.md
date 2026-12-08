@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.41 — approved 2026-12-07** · Owner: @Alex
+**Version 1.42 — approved 2026-12-08** · Owner: @Alex
 
 ## Document status
 
-Version 1.41, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.42, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -168,7 +168,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F08 | **Regulation data**: which Pokémon and forms are legal in the current VGC regulation, plus the format rules (level, team size, clauses, Mega Evolution). Item availability comes from DAT-F04 (D101). The current regulation is named in one file that is easy to update (R17, D35). | 2 |
 | DAT-F09 | **Data version**: the date the data was built and the game it reflects, shown in About. | 0 |
 | DAT-F10 | **Search index**: names in both languages for every Pokémon, form, move, ability and item. | 1 |
-| DAT-F11 | **Doubles move categories**: hand-maintained lists of moves for speed control, redirection, Fake Out, Protect-like moves, etc., used by STR-F11. | 2 |
+| DAT-F11 | **Doubles move categories**: hand-maintained lists of moves for speed control, redirection, Fake Out, Protect-like moves, etc., used by STR-F11. Finer groups for the picker's "provides" filter (STR-F34, D150): speed control split into Tailwind, Trick Room and slowing the opponent; redirection by move and by ability; the abilities that count (Intimidate, Lightning Rod, Storm Drain, Prankster, Gale Wings, Triage…). Priority is read from each move's priority value; spread moves from their target. | 2 |
 | DAT-F12 | **Usage statistics** for the current regulation (see M4). | 3 |
 | DAT-F13 | **Type combination tiers** (D71): the owner's hand-made ranking of all 171 type combinations (18 single types, 153 pairs) in six tiers, S, A, B, C, D and F, kept in `pipeline/manual/type-tiers.csv`. | 0 |
 | DAT-F14 | **Smogon tiers** (D81, D83): for every Pokémon and form, read from Showdown's data: the Champions singles tier, the National Dex tier, and the Doubles tier from the most recent generation in which it was legal, with that generation. Nothing is maintained by hand; values change only when the `@pkmn` packages are updated. | 0 |
@@ -311,7 +311,8 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 | --- | --- | --- |
 | STR-F01 | **Team library.** List of saved teams (name, author if any, the six Pokémon, last edited). Create, rename, duplicate and delete (delete can be undone). | 2 |
 | STR-F02 | **Team editor.** Up to six slots. Each slot: Pokémon and form, ability, held item (including Mega Stones), four moves, nature, and stat spread in the team's stat system (STR-F18). Level is always 50. Final stats are calculated and shown. | 2 |
-| STR-F03 | **Smart pickers.** Searchable choices for Pokémon, abilities, items and moves. Move choices are every move the Pokémon has ever learned; in the regulation format, moves not available in the current game are marked. Item choices are battle items; in the regulation format, items not available in the current game are marked (D101). | 2 |
+| STR-F03 | **Smart pickers.** Searchable choices for Pokémon, abilities, items and moves. Move choices are every move the Pokémon has ever learned; in the regulation format, moves not available in the current game are marked. Item choices are battle items; in the regulation format, items not available in the current game are marked (D101).  The Pokémon picker also has the competitive filters (STR-F34). | 2 |
+| STR-F34 | **Competitive filters** (D150): a filter panel in the Pokémon picker, beside the name search, with four filters that combine: **base Speed** above or below a number, a member of the team or any Pokémon (base stat only; the same base Speed shown apart as a possible tie); **learns a move** (one or more, all required, in the team's format); **type and resistance** (has a type; resists, is immune to or is not weak to a type, abilities included); **provides** a doubles role (Tailwind, Trick Room, slows the opponent, Fake Out, Intimidate, redirection by move or ability, a spread move optionally of a type, priority; DAT-F11). Opened from the analyses with the filter set: a shared weakness (STR-F08) → resists or is immune to it; a missing essential (STR-F11) → provides it; a member in the speed tiers (STR-F10) → base Speed against that member. Results in National order, or by base Speed when that filter is on; the filters can be cleared or changed. | 2 |
 | STR-F04 | **Rule warnings** (D27). In every format: moves the Pokémon can never learn, impossible abilities and invalid spreads. In the regulation format only: duplicate species, duplicate items, and Pokémon, moves or items not legal in the current regulation (D101). Warnings never block editing or saving. | 2 |
 | STR-F05 | **Import from Showdown text.** Paste the text and the team is created. Lines that can't be read are reported; the rest is imported. Lines left out get the defaults stated in the rules below, and the import says what it assumed. EV spreads imported into a Stat Point team are converted (STR-F19), with a warning when the conversion isn't exact. Available from the team library and from the active-team strip; an imported team becomes the active team. | 2 |
 | STR-F06 | **Export to Showdown text**, with one-click copy. Every member includes `Level: 50`, so the text imports correctly anywhere. Author and notes are not part of Showdown text and are left out. | 2 |
@@ -354,6 +355,7 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 - PokéPaste is only contacted when the user pastes a link (STR-F23) or confirms an export (STR-F26). Teams stay in the browser (D3); PokéPaste is a way in and out, never storage.
 - Analysis covers all six members. In VGC you bring six and choose four per game: **the trainer chooses the four** in an opening (STR-F28) and the code describes them; it never picks four, ranks openings or predicts the opponent (D126).
 - **Versions are saved by hand** (D124); the rival has none (D148); restoring one first keeps the current state as a version, the only automatic save. Comparisons state facts, never a verdict.
+- **The trainer filters; the code never picks** (D150): the competitive filters (STR-F34) narrow the picker's list and nothing else. Results are never ranked, scored or recommended; a filter opened from an analysis is shown and can be changed. Speed filters use base Speed only, never a final stat. The picker follows the competitive view (D12) and, in the regulation format, shows only Pokémon legal in the current regulation, each with "Show all".
 - **A formation is the trainer's choice** (D125): the code checks its premises as facts and never recognizes a formation, changes the analyses or picks Pokémon.
 - **The game plan is private** (D126): never in Showdown text or a PokéPaste export; on the team sheet only when chosen.
 - Deleting the active team leaves no team active; nothing else changes.
@@ -376,6 +378,8 @@ Receives Pokémon from M2. Provides the active team to every hall (X-12), above 
 - **STR-F04** *Given* a team in the regulation format where two members hold Sitrus Berry, *then* a duplicate-item warning appears on both, and I can still keep editing and the team is still saved.
 - **STR-F04** *Given* a team in the regulation format where a member holds Choice Band, *then* that member shows a warning that the item is not available in the current game, and the team is still saved.
 - **STR-F17** *Given* the same team, *when* I switch it to the Free format, *then* the duplicate-item and legality warnings disappear, while a move the Pokémon can never learn is still flagged.
+- **STR-F34** *Given* an empty slot, *when* I filter the picker by base Speed above 100 and "provides Fake Out", *then* every result has base Speed over 100 and can learn Fake Out, in National order, and Pokémon with base Speed exactly 100 are shown apart. *Given* a team in the regulation format, *when* I filter by the move Trick Room, *then* only Pokémon that can learn it in the current game appear; *when* I switch the team to Free, *then* Pokémon that learned it in any game appear too.
+- **STR-F34** *Given* a team where Ground is a shared weakness, *when* I choose Ground in the defensive analysis, *then* the picker opens with "resists or is immune to Ground" set, and Levitate Pokémon are among the results. *Given* Fake Out shows as missing in the doubles essentials, *when* I choose it, *then* the picker opens with "provides Fake Out" set. *When* I remove a filter, *then* the list widens and nothing else changes.
 - **STR-F05** *Given* valid Showdown text for six Pokémon, *when* I import it, *then* the team has the same Pokémon, items, abilities, moves, natures and spreads. *Given* one line has an unknown move, *then* that line is reported and the rest is imported.
 - **STR-F05/F06** *Given* a team, *when* I export it and import the text again, *then* the result is identical to the original.
 - **STR-F05** *Given* a set with no `EVs` line, *when* I import it, *then* the member has an empty spread and a note saying the text had none. *Given* a set with `Level: 100`, *then* the member is level 50 and the level is noted.
@@ -403,7 +407,7 @@ Receives Pokémon from M2. Provides the active team to every hall (X-12), above 
 - **STR-F21** (Phase 3) *Given* usage data and an active team, *then* each listed threat shows its set, the best KO chance any member has against it, and its best KO chance against each member. *Given* a threat that no member can KO in two hits and that outspeeds the whole team, *then* it is highlighted.
 - **STR-F22** (Phase 3) *Given* a member with its item, ability, nature, spread and moves, *when* I choose "Calcular", *then* ABACUS opens with that member as the attacker, identical in every value.
 
-**Testing approach:** unit tests for stat calculation in both systems (checked against `@smogon/calc`), the converter, every analysis and the Showdown parser (including round-trip tests with real exported teams and real PokéPaste texts); end-to-end tests for building, importing, exporting and reloading a team; the PokéPaste requests are replaced by recorded responses in tests, so tests never depend on the live site.
+**Testing approach:** unit tests for stat calculation in both systems (checked against `@smogon/calc`), the converter, every analysis, the competitive filters and the Showdown parser (including round-trip tests with real exported teams and real PokéPaste texts); end-to-end tests for building, importing, exporting and reloading a team; the PokéPaste requests are replaced by recorded responses in tests, so tests never depend on the live site.
 
 ### Out of scope
 

@@ -79,6 +79,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - LEGIO (D124–D126): a team's family tree (versions saved by hand, variants sharing a core, any two compared with the
   analysis differences); a formation chosen by the trainer with a checklist of plain premises, never recognized by code
   (Phase 3); the game plan: openings (four chosen by the trainer, described by code) and matchup notes; private.
+  Competitive filters (D150): in the slot's Pokémon picker, also opened from the analyses: base Speed (base stat only),
+  learns a move, type and resistance, provides a doubles role; the trainer filters, the code never ranks or picks.
 - ABACUS (D127–D129): the spread optimizer works on one Pokémon against benchmarks, each with its own opponent;
   smallest spread by exhaustive search, nature chosen unless fixed; shows what is met and what is missing, never drops
   one. Members keep their spread's reasons. "Copy result" gives the standard result line; no calculation links.

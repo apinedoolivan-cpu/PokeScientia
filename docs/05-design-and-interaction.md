@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.37 — approved 2026-12-07** · Owner: @Alex
+**Version 1.38 — approved 2026-12-08** · Owner: @Alex
 
 ## Document status
 
-Version 1.37, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.38, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -405,6 +405,10 @@ The editor keeps its Tool layout; three panels join the analysis:
 - **Formation** (D125, Phase 3): the label under the team name and its checklist, each premise ticked or not with the member that covers it, and a link to the fundamentals page. Plain names only (D59); *testudo* and *cuneus* are Falinks's words.
 - **Game plan** (D126): «Aperturas» / "Openings", each a card with two leads, two in the back, when to use it and turn 1, and the four's facts below; «Enfrentamientos» / "Matchups", each a Pokémon or formation with its note and recommended opening.
 
+### LEGIO: the competitive filters (D150)
+
+The Pokémon picker of a slot opens as a panel: the name search on top, «Filtros» / "Filters" below it, folded on phones. Four groups: «Velocidad base» / "Base Speed" (more or less than, and a number, a member or a Pokémon), «Aprende» / "Learns" (moves), «Tipo y resistencia» / "Type and resistance", «Aporta» / "Provides" (Viento Afín / Tailwind, Espacio Raro / Trick Room, Frena al rival / Slows the opponent, Sorpresa / Fake Out, Intimidación / Intimidate, Redirección / Redirection, Ataque múltiple / Spread move, Prioridad / Priority; Spanish names checked against the official ones when built). Active filters show as removable chips above the results, with the count. Pokémon with the same base Speed sit under a line «Misma velocidad base» / "Same base Speed". Each row of the defensive analysis, each missing essential and each member of the speed tiers carries a small «Buscar» / "Find" that opens the picker with its filter set, on the first empty slot, or asking which member to replace when the team is full. No scores, stars or "recommended" marks.
+
 ## 10. Components (`ui/`, D49)
 
 Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
@@ -585,6 +589,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D147 | The COLOSSEUM is practice: you choose both sides' four and leads (section 14). |
 | D148 | One rival, loaded by default; "Make rival" (section 9). |
 | D149 | Sample games on formation pages, one line each (section 9). |
+| D150 | LEGIO's competitive filters in the picker, opened from the analyses with «Buscar» (section 9). |
 
 ### Proposals awaiting approval
 

@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-08 · Competitive filters in LEGIO (D150)
+
+- **Done:**
+  - Checked that `main` is at `e49fcb4` before preparing the files.
+  - Reviewed how a team is built: LEGIO's pickers search by name only, the BIBLIOTHECA sends Pokémon one way ("Add to team"), and the analyses show gaps without leading to a fix.
+  - Decided D150: competitive filters live in LEGIO, in the slot's Pokémon picker and opened from the analyses with the filter set; base Speed (base stat, against a number, a member or any Pokémon), learns a move, type and resistance, provides a doubles role (Tailwind, Trick Room, slows the opponent, Fake Out, Intimidate, redirection, spread move, priority; Protect left out). STR-F34, U29; STR-F03 and DAT-F11 extended. Opened Q100: a filter for offensive gaps, after the analyses work.
+  - Docs updated: vision v1.54, decision map, modules v1.42, architecture v1.32, design v1.38, roadmap v1.39 (M2.7b), CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** Phase 3 milestones to renumber when it is specified (M3.2b, M3.3b), and now M2.7b; Phase 4's effort estimate to revise when it is specified.
+
+---
+
 ## 2026-12-07 · Housekeeping: user story U28
 
 - **Done:**
