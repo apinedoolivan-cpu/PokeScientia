@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.44 — approved 2026-12-09** · Owner: @Alex
+**Version 1.45 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.44, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.45, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -324,7 +324,7 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 | STR-F12 | **Add from the Pokédex.** Receives a Pokémon from ARC-F11 into a new or existing team (D28). | 2 |
 | STR-F13 | **Live analysis.** All analyses update immediately as the team changes. | 2 |
 | STR-F14 | **Autosave.** Changes are saved in the browser automatically; no "Save" button (D34). | 2 |
-| STR-F17 | **Team format** (D32). Each team is either **Free** (all Pokémon, every move ever learned, no legality warnings) or **Current regulation** (the same choices, plus the regulation warnings in STR-F04). New teams use the current regulation; the format can be changed at any time. | 2 |
+| STR-F17 | **Team format** (D32). Each team is either **Free** (all Pokémon, every move ever learned, no legality warnings) or **Current regulation** (the same choices, plus the regulation warnings in STR-F04). New teams use the current regulation; the format can be changed at any time. Both formats play by the same rules (D154): switching changes only the warnings, never stats or damage. There are no other formats: past regulations can no longer be played. | 2 |
 | STR-F23 | **Import from a PokéPaste link** (D95). The import box accepts Showdown text or a `pokepast.es` link. With a link, the paste is read and its text goes through the same importer as STR-F05; the paste's title becomes the team name (or "Equipo importado" if it has none) and its author and notes fill STR-F25. If the paste can't be read (no connection, wrong link, site down), the message says so and suggests pasting the text instead. Works from the library and the active-team strip; the team becomes active, as in STR-F05. | 2 |
 | STR-F24 | **Team sheet** (D95). A read-only view of a team, as clear as a PokéPaste page in the academy's design: team name, author and notes; for each member its image, name, types, item, ability, nature, spread in the team's stat system, final stats and four moves. Two or three columns on wide screens, one on phones; prints cleanly. Opened from the library and the editor. The game plan (STR-F28, STR-F29) can be shown as a section, off by default (D126). | 2 |
 | STR-F25 | **Author and notes** (D95). Each team can have an author and free-text notes, both optional, editable in the editor, kept in the backup (STR-F07) and filled by a PokéPaste import. | 2 |
@@ -352,6 +352,7 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 - A team has at most six Pokémon; analysis works with any number from one to six.
 - Format rules (level 50, species clause, item clause, legality) come from the regulation data (DAT-F08), not from code, so a new regulation needs only a data update (R17).
 - Game availability never limits what can be built; it only adds warnings, and only in the regulation format (D27, D32).
+- **One rulebook, two formats** (D154): Free and Current regulation use the same Champions rules; Free only widens what is allowed. A team is not tied to the regulation it was built under: when a regulation changes, a Current team is checked against the new rules.
 - Spreads are always valid for the team's stat system: at most 66 Stat Points (32 per stat), or at most 510 EVs (252 per stat).
 - **Missing lines in Showdown text** (STR-F05, STR-F23) follow Showdown's defaults: a stat missing from `EVs` is 0, a stat missing from `IVs` is 31, no `EVs` line means an empty spread. A member imported with an empty spread shows a note ("El texto no incluía reparto"). The `Level` line is ignored, because every team is level 50 (STR-F02); a level other than 50 is noted. Notes are information, not warnings (D27).
 - Showdown text has no place for a team's name, author or notes; a PokéPaste link is how they travel with the team (STR-F23, STR-F26).
@@ -433,7 +434,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | --- | --- | --- |
 | CMP-F01 | **Usage overview.** Most used Pokémon in the current regulation, with usage rank and percentage. | 3 |
 | CMP-F02 | **Common sets.** For each Pokémon: most used moves, items, abilities, spreads and teammates. Shown in the entry (ARC-F12) and usable to fill a team slot (STR-F16). | 3 |
-| CMP-F03 | **Damage calculator** (D42). Attacker against one or two defenders, with the full doubles field: spread-move reduction, weather, terrain, screens, Helping Hand, Friend Guard, Tailwind, Ruin abilities and more; boosts, status, current HP, critical hits. Shows **all 16 rolls**, the % range, and the KO chance (OHKO, 2HKO…) including hazards and end-of-turn effects. The field is laid out by CMP-F26. | 3 |
+| CMP-F03 | **Damage calculator** (D42). Attacker against one or two defenders, with the full doubles field: spread-move reduction, weather, terrain, screens, Helping Hand, Friend Guard, Tailwind, Ruin abilities and more; boosts, status, current HP, critical hits. Shows **all 16 rolls**, the % range, and the KO chance (OHKO, 2HKO…) including hazards and end-of-turn effects. The field is laid out by CMP-F26. Any team member can be calculated, Free teams included: what Champions lacks comes from earlier games' data and the result says so (D154). | 3 |
 | CMP-F04 | **Calculator from a team.** The active team's six members are one click away as attacker, defender or partner (for combined damage), with all their values; any other saved team can be loaded too. Changes made in the calculator never alter the saved team unless saved back on purpose. | 3 |
 | CMP-F05 | **Speed benchmarks** feeding STR-F15. | 3 |
 | CMP-F06 | **Usage trends** over time, if the data source allows it. | 3 (stretch) |
@@ -464,7 +465,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 - Damage comes from `@smogon/calc` (D42). Combined damage, accuracy adjustments and charts are our own calculations on top of its rolls.
 - **Assumed is always labelled** (D130): on the match board, any value the trainer didn't give (spread, item, ability, moves) is shown as assumed, with where it came from (common set or default).
 - **The optimizer finds, it never judges** (D127): it meets the benchmarks it is given with the smallest spread, by exhaustive search; it never drops a benchmark or decides which are worth having (Q97). Item, ability and moves are never changed. Its result reaches a team only after confirmation.
-- Mechanics are always the current game's (Champions), whatever the team's stat system (D38).
+- Mechanics are always the current game's (Champions), whatever the team's stat system (D38) or format (D154). A Pokémon, form, move, ability or item missing from Champions is taken from earlier games' data, Champions' version winning where both exist; mechanics Champions lacks (Terastallization, Dynamax, Z-Moves) are left out. **A result that uses earlier games' data says so** («Datos de juegos anteriores»).
 - Team-based calculations (CMP-F04, CMP-F14, CMP-F15, STR-F21) always use the team's exact values; when a value comes from usage data instead, it is labelled.
 - **The path guides, it never blocks** (D131): every page is reachable without it; read marks are private and never become points or ranks.
 - **One click for what matters** (D153): the field's short list is always in view; anything turned on under «Más» is counted on the button, so a hidden effect never changes a result unseen.
@@ -477,6 +478,7 @@ None. Usage data (D41) and the calculator (D42) were decided in the data strateg
 ### Acceptance criteria (outline)
 
 - **CMP-F03** *Given* a well-known matchup with published results, *then* our result matches the reference calculator within its rounding.
+- **CMP-F03** *Given* a Free team with Kyogre (not in Champions), *when* I calculate its Water Spout against Garchomp, *then* Kyogre's stats follow the Stat Point formula, the result shows all 16 rolls and carries the «Datos de juegos anteriores» note; a calculation between two Champions Pokémon with Champions moves carries no note.
 - **CMP-F26** *Given* a calculation, *when* I turn on Tailwind's left toggle, *then* only the left side has Tailwind; *when* I turn on Gravity under «Más» and close it, *then* the button reads «Más (1)»; *given* Chi-Yu as the attacker, *then* Beads of Ruin is on, labelled as Chi-Yu's, and turning it off changes the result.
 - **CMP-F02** *Given* usage data is loaded, *then* each common-set panel names its source and period.
 - **CMP-F10** *Given* two attackers that each have a 50% chance to deal at least half of a target's HP, *then* the combined KO chance equals the probability computed from all pairs of their rolls.

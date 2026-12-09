@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.41 — approved 2026-12-09** · Owner: @Alex
+**Version 1.42 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.41, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.42, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -396,7 +396,7 @@ Medium detail; specified fully when Phase 2 closes.
 
 The phase starts with the calculator and the owner's own team (R20, D69), which needs no usage data. The CIRCUS closes it (D102): its data is small and static, and it opens teams in LEGIO.
 
-- [ ] **M3.1 — ABACUS with your team** (CMP-F03, CMP-F04, CMP-F20, CMP-F26, STR-F22, D42, D129, D153): the calculator with all 16 rolls and KO chances, in three columns with the field panel in the middle; the active team's members one click away; "Calcular" from LEGIO; "Copy result".
+- [ ] **M3.1 — ABACUS with your team** (CMP-F03, CMP-F04, CMP-F20, CMP-F26, STR-F22, D42, D129, D153, D154): the calculator with all 16 rolls and KO chances, in three columns with the field panel in the middle; every team member calculable, Free teams included, with what Champions lacks filled from generation 9 and labelled (confirm abilities and items here); the active team's members one click away; "Calcular" from LEGIO; "Copy result".
 - [ ] **M3.2 — ABACUS analysis** (CMP-F07 to CMP-F11, CMP-F14): matchup grid, scenarios, roll chart, combined damage, accuracy-adjusted chances, one against the team; "Compare in battle" from the BIBLIOTHECA's comparison into the matchup grid (ARC-F21, D123).
 - [ ] **M3.2b — Benchmarks and the spread optimizer** (CMP-F19, STR-F31, D127, D128) · ~12–18 h: benchmarks from any result, the exhaustive search in a Web Worker with nature choice, met and missing benchmarks, "Apply to member", and the member's spread reasons in LEGIO. Benchmarks from common sets wait for M3.7.
 - [ ] **M3.3 — Usage data pipeline** (DAT-F12, DAT-F15, D41, D83): confirm Smogon's file format and the archive's extent, add current usage and the VGC usage history to the pipeline.
@@ -414,7 +414,7 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 
 **Phase 4 — COLOSSEUM (`v0.5.0`).** The largest phase, on purpose (D73). Specify it fully first (LAB features, Q63), then three parts:
 
-1. **Battle engine spike** (Q75): check `@pkmn/sim` for Champions support, forced outcomes, saving and restoring states, and simulation speed.
+1. **Battle engine spike** (Q75): check `@pkmn/sim` for Champions support, Free teams with Pokémon outside Champions (D154), forced outcomes, saving and restoring states, and simulation speed.
 2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), including "Test this opening" (D126), "Test in the Colosseum" from LEGIO, the version or variant choice, "Restart with the current team" and "Play this match" (STR-F33, LAB-F16, D137, D138), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12), replaying with another variant (LAB-F17) and the battle summary (LAB-F18, D139). Usable as text alone.
 3. **The animated stage:** PixiJS setup, doubles stage, effect library, animated turns and playback controls with a reduced-motion version (LAB-F01, F02, F04–F06); the optional Three.js exploration (Q63).
 4. **The action scoring** (LAB-F15, D77) as a study aid in testing mode. Shape the standing luck rules (Q99) in the specification.

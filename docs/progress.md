@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-09 · One rulebook for every team (D154)
+
+- **Done:**
+  - Checked that `main` is at `62772fb`, and built from it.
+  - Reviewed an outside report on the project against the docs: most of it was already decided, several points went against decisions (hard legality errors against D27, BIBLIOTHECA filters against D150, recent activity against D120, Phase 5 called undefined); real gaps listed below.
+  - Tested `@smogon/calc` 0.12.0: its Champions mode knows only Champions' 359 species and forms, so Free teams could not be calculated as D38 and D42 stood; filling missing entries from its generation 9 data works (Kyogre, Glacial Lance).
+  - Decided D154: two formats only, Free and Current (no past regulations, so teams aren't tied to the regulation they were built under); Champions rules for every team, Free only widening what is allowed; what Champions lacks from generation 9, Champions winning; no Tera, Dynamax or Z-Moves; results using earlier games' data labelled. Parked P10, other Showdown formats. STR-F17 and CMP-F03 extended; Q75 extended.
+  - Docs updated: vision v1.57, decision map, modules v1.45, data strategy v1.19, architecture v1.34, roadmap v1.42 (M3.1, Phase 4 spike), CLAUDE.md.
+- **Next:** the report's remaining gaps: restoring a backup (merge or replace, ID clashes, older and newer backup versions, a test file per version); when to run the engine spike (Q75); importing Showdown replays into the COLOSSEUM; blocking or muting users in the FORUM; the data strategy still naming M-C as current. Then the names review. M0.1 when the owner is ready.
+- **Notes:** abilities and items outside Champions are confirmed in M3.1. The report's gap about recording each team's regulation was dropped by D154.
+
+---
+
 ## 2026-12-09 · ABACUS's field panel (D153)
 
 - **Done:**

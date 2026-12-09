@@ -54,7 +54,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   Showdown's sprite server.
 - Current game (D35): Pokémon Champions; the current regulation is set in one regulation file. Teams choose
   Stat Points (default) or EVs/IVs (D38); damage always uses Champions mechanics via `@smogon/calc` (D42).
-  Stat formulas are our own code, tested against `@smogon/calc`.
+  Stat formulas are our own code, tested against `@smogon/calc`. One rulebook (D154): only two formats, Free and
+  Current (no past regulations); both play by Champions rules, Free only widens what is allowed; what Champions
+  lacks comes from generation 9 data, Champions winning, results labelled; no Tera, Dynamax or Z-Moves.
 - Pokédex (D6, D10–D12): every Pokémon; a National Pokédex number defines a Pokémon and forms are grouped
   under it. Default view: fully evolved plus relevant middle evolutions. Entry sections are independent and
   extensible. Learnsets cover every game, marking current-game moves; teams choose a Free or Current

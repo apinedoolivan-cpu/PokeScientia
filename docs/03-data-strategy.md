@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.18 — approved 2026-12-04** · Owner: @Alex
+**Version 1.19 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.18, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.19, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.18, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.19 adds, in section 9, how the calculator handles Pokémon, moves, abilities and items outside Champions (D154).
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
 ## Summary
@@ -221,6 +222,16 @@ What Pokescientia builds on top (CMP features in the module spec):
 Not in the engine: a few niche field effects some calculators offer (Sea of Fire, Swamp, G-Max fields, custom multipliers). A custom modifier can be added on our side if needed.
 
 Stat formulas (both systems and the converter, DS-3) are written by us, because the team editor needs them anyway; they are tested against the engine's results.
+
+**Outside Champions (D154).** The engine's Champions mode (generation `0` in `@smogon/calc`) only knows what is in the game. Checked on 2026-12-09 with v0.12.0:
+
+| Data | Champions mode | Generation 9 |
+| --- | --- | --- |
+| Species and forms | 359 | 1,406 |
+| Abilities | 215 | 320 |
+| Items | 166 | 583 |
+
+Kyogre, Mewtwo, Clefairy, Glacial Lance, Choice Specs and Assault Vest are missing from Champions mode; asking it for Kyogre throws an error. Generation 9 has them, older Megas included (Mega Mewtwo X). So the damage wrapper looks each entry up in Champions mode first and, only when it is missing, in the same library's generation 9 data, then calculates with Champions mechanics. In the check, Kyogre's Water Spout and Arctozolt's Glacial Lance calculated against Garchomp, with Kyogre's stats from the Stat Point formula (175 HP at level 50 with 0 Stat Points). Abilities and items were not tried yet; they are confirmed in M3.1. Every result that used a generation 9 entry is labelled (CMP rules). The COLOSSEUM's engine (`@pkmn/sim`) needs the same fallback; it is part of the engine spike (Q75).
 
 ## 10. Browser storage (Q26, Phase 2)
 

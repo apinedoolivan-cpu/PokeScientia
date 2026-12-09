@@ -1,6 +1,6 @@
 # Pokescientia — Decision Map
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
 Every product and technical decision, grouped by when it must be made. This file is the only place open questions are tracked. When a question is decided, its approved text goes into [`01-vision-and-requirements.md`](01-vision-and-requirements.md) (or the relevant doc) as a `D` entry, and its row here changes to **Decided**.
 
@@ -114,7 +114,7 @@ Parked ideas (section G) are not counted: they are out of scope until the owner 
 | ID | Decision | When |
 | --- | --- | --- |
 | Q63 | Three.js 3D experiments (3D academy entrance, 2.5D COLOSSEUM effects), original content only | Phase 4 |
-| Q75 | **Battle engine check** (D74): confirm that `@pkmn/sim` supports Champions and its doubles rules, that outcomes can be forced (rolls, critical hits, accuracy, secondary effects, speed ties), that battle states can be saved and restored for branching, and **how fast it simulates**: turns per second in the browser and the time to copy a battle state, which decide how many playouts the win estimates can afford (AIA-F03, Phase 7). Done as a spike, like M0.3; the fallback for anything unsupported is decided then. | Phase 4 start |
+| Q75 | **Battle engine check** (D74): confirm that `@pkmn/sim` supports Champions and its doubles rules, and that a Free team with Pokémon, moves or items outside Champions can battle under Champions rules, filled from generation 9 as in the calculator (D154), that outcomes can be forced (rolls, critical hits, accuracy, secondary effects, speed ties), that battle states can be saved and restored for branching, and **how fast it simulates**: turns per second in the browser and the time to copy a battle state, which decide how many playouts the win estimates can afford (AIA-F03, Phase 7). Done as a spike, like M0.3; the fallback for anything unsupported is decided then. | Phase 4 start |
 | Q6 | Login method | Phase 5 |
 | Q34 | Go web framework and database | Phase 5 |
 | Q7 | Hosting for frontend and backend, on free tiers | First deployment |
@@ -165,3 +165,4 @@ Ideas discussed and deliberately set aside. Nothing is built for them now. A par
 | P7 | **Match record**: each real match saved with the team version or variant, the opening, the rival and the result, to compare how openings and variants do against a rival. | 2026-12-03 | Analysis is the COLOSSEUM's point, not results: every turn can be controlled and there is no real competition, so wins and losses are secondary. | Real match mode only; stored in the browser; shown beside the game plan's matchups (D126). |
 | P8 | **Saving battles** in the browser, with their branches, to come back to a position. | 2026-12-03 | Not needed yet; the rule "a battle lives in the page while it is open" stays. | Local saving only; sharing would need the server. |
 | P9 | **Cries** in Who's That Pokémon? (recognise a Pokémon by its sound). | 2026-12-04 | Cries are out of the BIBLIOTHECA's scope and no source for them has been chosen. | Choose a free, reliable source first; then an extra way to play Who's That Pokémon? (D144). |
+| P10 | **Other Showdown formats** for teams (for example Doubles OU or National Dex), beyond Free and Current regulation (D154). Past official regulations are not formats: they can't be played any more. | 2026-12-09 | Out of scope until long after the construction; Free already allows any team. | Check which formats are worth it and what each needs: its own legality data, and whether its mechanics differ from Champions (D154 keeps one rulebook). |

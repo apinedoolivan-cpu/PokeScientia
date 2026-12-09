@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.33 — approved 2026-12-08** · Owner: @Alex
+**Version 1.34 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.33, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.34, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -135,7 +135,7 @@ In practice, the rule for us is simple: **anything that changes on screen is hel
 | Team analysis | Defensive, offensive, speed tiers, doubles essentials, rule warnings | STR-F04, STR-F08–F11 |
 | Competitive filters | Pure predicates over Pokémon data and the team's format: base Speed, learns a move, type and resistance (on the type-effectiveness functions), provides a doubles role (on DAT-F11); combined with AND; never rank | STR-F34 |
 | Showdown text | Parse and write team texts; recognize a PokéPaste link; report what was assumed for missing lines | STR-F05, STR-F06, STR-F23 |
-| Damage (Phase 3) | Wrappers around `@smogon/calc`; combined and accuracy-adjusted probabilities; benchmarks and the spread optimizer (exhaustive search, run in a Web Worker by ABACUS), and the result line from `@smogon/calc`'s description (D127, D129) | CMP-F03, CMP-F07–F13, CMP-F19, CMP-F20 |
+| Damage (Phase 3) | Wrappers around `@smogon/calc`, always in its Champions mode, filling missing Pokémon, moves, abilities and items from its generation 9 data and reporting which were filled (D154); combined and accuracy-adjusted probabilities; benchmarks and the spread optimizer (exhaustive search, run in a Web Worker by ABACUS), and the result line from `@smogon/calc`'s description (D127, D129) | CMP-F03, CMP-F07–F13, CMP-F19, CMP-F20 |
 | Team against the metagame (Phase 3) | Threat list and one-against-the-team: every member against a list of sets, built on the damage wrappers and speed formulas | STR-F21, CMP-F14, CMP-F15 |
 
 **Battle logic (Phase 4)** lives in `halls/colosseum/`, next to the `@pkmn/sim` wrapper, because it depends on the engine's battle state: the action scoring (LAB-F15, D77) and, in Phase 6, the playouts for win estimates (AIA-F03). Both work without the user interface so the assistant can call them. Playouts run in a **Web Worker** so the page stays responsive; their affordable number depends on the speed measured in Q75.
@@ -520,6 +520,7 @@ Approved in review on 2026-11-04.
 | — | D143–D145 | AENIGMA's games as separate lazy-loaded routes under `halls/quiz/`; the daily answer from a seeded pure function of the date and the game (same for everyone, no server); a shared guessing input and scores service; scores, streaks and progress in localStorage |
 | — | D146 | Voltorb Flip under `halls/quiz/`: board generation from the original level table and the rules as pure, tested functions; the level kept in memory only (leaving resets it); coins in the scores service |
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
+| — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
 | — | D150 | Competitive filters as pure functions in `domain/`, used by LEGIO's picker; an analysis opens the picker with a filter value, never a computed suggestion |
 | — | D147–D149 | Real match mode and the rule-based rival leave Phase 4's code; the action scoring stays in `domain/` for testing mode; one rival like the active team (`isRival`, a fixed copy when the team had versions); formation pages read a hand-written list of sample games per formation |
 
