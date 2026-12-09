@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.45 — approved 2026-12-09** · Owner: @Alex
+**Version 1.46 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.45, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.46, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -103,7 +103,7 @@ These rules apply to every module and are not repeated in module sections.
 | SHL-F08 | **Presenter area** in each hall (X-10). | 0 |
 | SHL-F09 | **Music** (D80). A small control in the header: play or pause, volume, track name. Off by default and remembered (X-14); files load only when played. Only free-licensed tracks in a style that fits the academy or Pokémon, credited on About; optionally a different track per hall. | 1 |
 | SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), and restoring dismissed presenter introductions. **Clear local data**, after a confirmation that says what will be removed. | 1 |
-| SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks, watched replays and preferences, D121, D135) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. | 2 |
+| SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks, watched replays and preferences, D121, D135) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. **Importing replaces, never merges** (D155): what the file holds replaces the current data after a confirmation that counts what is replaced and offers to download the current data first; older backup versions are upgraded, newer ones refused. | 2 |
 | SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
 | SHL-F14 | **The wax tablet** (D120): at the ATRIUM, a small wax tablet with one line while a CIRCUS team opened in LEGIO is left unsaved (CIR-F05): the player, the event and the round, with "Open in LEGIO" and "Wipe", framed by Arcanine in a fixed text. Only the latest unsaved team; it expires one week after it was opened. Not shown when there is no draft. | 3 |
@@ -139,6 +139,7 @@ Hosts every hall. Global search links into M2.
 - **SHL-F07** *Given* I open a URL that doesn't exist, *then* I see the not-found page in my language, with a link to the entrance.
 - **SHL-F10** *Given* I change the theme in Settings, *then* the header's theme switch shows the same choice and it is remembered. *Given* I choose "clear local data" and confirm, *then* every preference returns to its default, every mark is removed (D121) and, from Phase 2, every team is removed; *if* I cancel, nothing changes.
 - **SHL-F11** *Given* two teams and a chosen language, *when* I export from Settings and import the file in another browser, *then* both teams and the language are restored.
+- **SHL-F11** *Given* a browser with three teams, *when* I import a backup holding two other teams, *then* the confirmation says three teams will be replaced and offers to download them first; after confirming, only the two teams from the file remain. *Given* a damaged file or one from a newer backup version, *then* nothing changes and the message says why.
 - **SHL-F09** *Given* a first visit, *then* no music plays. *When* I press play and reload the page, *then* the music control remembers my choice and volume, and plays only after I interact with the page (browsers block sound before that).
 - **X-15** *Given* the official-images setting is off, *when* I open any page, *then* every Pokémon image shows the original fallback and nothing breaks.
 
@@ -165,7 +166,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F05 | **Learnsets**: every move each Pokémon or form has learned in any game, with the generations and methods, and a flag for moves available in the current game (D32, D39). | 0 |
 | DAT-F06 | **Type chart** of the current generation. | 0 |
 | DAT-F07 | **Competitive middle evolutions**: a short, hand-maintained list (e.g. Porygon2, Dusclops) included in the competitive view (D12, D33). | 0 |
-| DAT-F08 | **Regulation data**: which Pokémon and forms are legal in the current VGC regulation, plus the format rules (level, team size, clauses, Mega Evolution). Item availability comes from DAT-F04 (D101). The current regulation is named in one file that is easy to update (R17, D35). | 2 |
+| DAT-F08 | **Regulation data**: which Pokémon and forms are legal in the current VGC regulation, plus the format rules (level, team size, clauses, Mega Evolution). Item availability comes from DAT-F04 (D101). The current regulation is named in one file that is easy to update (R17, D35), with its **end date** (D156). | 2 |
 | DAT-F09 | **Data version**: the date the data was built and the game it reflects, shown in About. | 0 |
 | DAT-F10 | **Search index**: names in both languages for every Pokémon, form, move, ability and item. | 1 |
 | DAT-F11 | **Doubles move categories**: hand-maintained lists of moves for speed control, redirection, Fake Out, Protect-like moves, etc., used by STR-F11. Finer groups for the picker's "provides" filter (STR-F34, D150): speed control split into Tailwind, Trick Room and slowing the opponent; redirection by move and by ability; the abilities that count (Intimidate, Lightning Rod, Storm Drain, Prankster, Gale Wings, Triage…). Priority is read from each move's priority value; spread moves from their target. | 2 |
@@ -189,6 +190,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 - Each field comes from exactly one source (D36). Spanish gaps are filled from the overrides file or fall back to English, and the build reports them (D44).
 - Refreshing the data is a single, documented command run by hand (D18). Running it twice with the same sources gives the same files.
 - Hand-maintained lists (DAT-F07, DAT-F08, DAT-F11, DAT-F13) live in the repository as small, readable files.
+- **An old regulation never passes for the current one** (D156): once the regulation file's end date has passed without an update, every place that names the current regulation says the data is pending; a weekly CI check warns the owner when Showdown's data has a newer Champions regulation.
 - Our own texts (DAT-F17, DAT-F18, and the PANTHEON's texts in DAT-F19) are written by the owner in both languages; they are not game data, so X-02's fallback to English never applies to them: both languages are required.
 - The type tier file must contain every combination exactly once, with valid types and tiers; otherwise the build stops. Order doesn't matter: Fire/Flying and Flying/Fire are the same combination.
 
@@ -197,6 +199,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 - **DAT-F01** *Given* the pipeline has run, *then* every Pokémon from #1 to the latest has an entry with Spanish and English names, and Ninetales has two forms (standard and Alolan) under number 38.
 - **DAT-F04** *Given* the pipeline has run, *then* every item in PokéAPI's data has an entry with its category; Sitrus Berry and Choice Scarf are battle items available in the current game, Choice Band is a battle item not available in it, Charizardite Y links to Mega Charizard Y, and the Bicycle is an item with names, description and category only.
 - **DAT-F05** *Given* the pipeline has run, *then* every form has a learnset, and each move in it says whether it is available in the current VGC game.
+- **DAT-F08** *Given* the regulation file's end date has passed, *when* I open a Current team's warnings, *then* a notice says the regulation may have changed and its data is pending (D156); a Free team shows no notice.
 - **DAT-F09** *Given* the pipeline has run, *then* the data version file contains the build date and the source game.
 - **DAT-F13** *Given* the tier file is missing one combination or lists one twice, *when* the pipeline runs, *then* it stops and names the combination.
 - **DAT-F14** *Given* the pipeline has run, *then* every Pokémon and form has its Champions singles, National Dex and Doubles tiers exactly as in the pinned Showdown data, or an explicit empty value; Pokémon not legal in Champions have no Champions tier; Mega Kangaskhan's Doubles tier is DUber from Generation 7.
@@ -316,7 +319,7 @@ Pokédex flavor text, locations and encounter data (for Pokémon and for items),
 | STR-F04 | **Rule warnings** (D27). In every format: moves the Pokémon can never learn, impossible abilities and invalid spreads. In the regulation format only: duplicate species, duplicate items, and Pokémon, moves or items not legal in the current regulation (D101). Warnings never block editing or saving. | 2 |
 | STR-F05 | **Import from Showdown text.** Paste the text and the team is created. Lines that can't be read are reported; the rest is imported. Lines left out get the defaults stated in the rules below, and the import says what it assumed. EV spreads imported into a Stat Point team are converted (STR-F19), with a warning when the conversion isn't exact. Available from the team library and from the active-team strip; an imported team becomes the active team. | 2 |
 | STR-F06 | **Export to Showdown text**, with one-click copy. Every member includes `Level: 50`, so the text imports correctly anywhere. Author and notes are not part of Showdown text and are left out. | 2 |
-| STR-F07 | **Backup:** export all teams to a file and import them back. The same file as the full backup in Settings (SHL-F11, D112). | 2 |
+| STR-F07 | **Backup:** export all teams to a file and import them back, replacing the library (D155). The same file as the full backup in Settings (SHL-F11, D112). | 2 |
 | STR-F08 | **Defensive analysis.** For each of the 18 attacking types: how many members are weak, resistant or immune; shared weaknesses are highlighted. Abilities that grant immunity (e.g. Levitate, Flash Fire) are counted. Shown for the whole team, with each member's values side by side (D72). | 2 |
 | STR-F09 | **Offensive coverage.** Which types the team's damaging moves hit super-effectively, and which types nothing hits super-effectively. Shown for the whole team, with each member's contribution (D72). | 2 |
 | STR-F10 | **Speed tiers.** Each member's final Speed, ordered, with views for +1, −1, Tailwind and Choice Scarf, and a Trick Room view (reversed order). | 2 |

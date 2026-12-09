@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.42 — approved 2026-12-09** · Owner: @Alex
+**Version 1.43 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.42, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.43, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -309,7 +309,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 ### M2.3 — Saving and the team library · ~8–10 h
 
-- `TeamRepository` on Dexie with schema version 1, autosave, persistent storage (D43, STR-F14); team library with undo on delete (STR-F01); backup export and import (STR-F07), and the full backup in Settings with the storage used (SHL-F11, D112).
+- `TeamRepository` on Dexie with schema version 1, autosave, persistent storage (D43, STR-F14); team library with undo on delete (STR-F01); backup export and import (STR-F07), and the full backup in Settings with the storage used (SHL-F11, D112); import replaces after a confirmation, older backup versions upgraded, newer refused, sample files per version (D155).
 
 **Done when:** STR-F01, STR-F14 and SHL-F11 acceptance criteria pass.
 
@@ -322,8 +322,9 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 ### M2.5 — Rule warnings · ~5–8 h
 
 - Regulation data (DAT-F08) and non-blocking warnings (STR-F04, D27), including items not available in the current game (D101). Research Q93 first.
+- The regulation's end date and its notice, and the weekly CI check against Showdown's newest Champions format (D156).
 
-**Done when:** STR-F04 acceptance criterion passes (duplicate Sitrus Berry).
+**Done when:** STR-F04 acceptance criterion passes (duplicate Sitrus Berry), and DAT-F08's notice criterion (D156).
 
 ### M2.6 — Type analysis · ~6–8 h
 
@@ -442,7 +443,7 @@ Real match mode and the rival that plays by itself (LAB-F13, LAB-F14) wait for P
 
 | Task | When | How |
 | --- | --- | --- |
-| **Regulation update** | When a new regulation starts (the next one after M-C begins on 2026-12-02) | Data strategy §6: update `@pkmn` packages, edit the regulation file, run the pipeline, review the report, commit as `data:` (R17) |
+| **Regulation update** | When a new regulation starts (M-D runs until 2027-03-03); from M2.5, the weekly CI check says when (D156) | Data strategy §6: update `@pkmn` packages, edit the regulation file, run the pipeline, review the report, commit as `data:` (R17) |
 | **Dependency updates** | About once a month | `ng update` for Angular, `npm outdated` for the rest, and any Dependabot proposals; one commit per update, CI must stay green (D98) |
 | **Progress log** | End of every session | One entry in `docs/progress.md` |
 | **Accessibility check** | At each phase close | Use the main flows with the Orca screen reader (included in Ubuntu); when possible, ask a color-blind user to try the new screens (D78) |

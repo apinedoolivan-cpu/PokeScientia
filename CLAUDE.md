@@ -56,7 +56,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   Stat Points (default) or EVs/IVs (D38); damage always uses Champions mechanics via `@smogon/calc` (D42).
   Stat formulas are our own code, tested against `@smogon/calc`. One rulebook (D154): only two formats, Free and
   Current (no past regulations); both play by Champions rules, Free only widens what is allowed; what Champions
-  lacks comes from generation 9 data, Champions winning, results labelled; no Tera, Dynamax or Z-Moves.
+  lacks comes from generation 9 data, Champions winning, results labelled; no Tera, Dynamax or Z-Moves. Current
+  regulation: M-D (to 2027-03-03). Noticing a new one (D156): a weekly CI check against `@pkmn/mods`, and the
+  regulation's end date with a «data pending» notice once it has passed.
 - Pokédex (D6, D10–D12): every Pokémon; a National Pokédex number defines a Pokémon and forms are grouped
   under it. Default view: fully evolved plus relevant middle evolutions. Entry sections are independent and
   extensible. Learnsets cover every game, marking current-game moves; teams choose a Free or Current
@@ -97,7 +99,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup
-  (Phase 2), Account (Phase 5). Utility pages (Settings, About, not-found) stay plain: no inscription, presenter or lore.
+  (Phase 2), Account (Phase 5). Importing a backup replaces what the file holds, never merges, after a confirmation
+  that counts it and offers to download the current data first (D155). Utility pages (Settings, About, not-found)
+  stay plain: no inscription, presenter or lore.
 - HERBARIUM (D111, Phase 1): the book of berries (route `/berries`, pages at `/items/:id`), chapters by battle use
   (draft), bookmarks for functions; opens on all berries. Berries are not in the ARMAMENTARIUM.
 - PANTHEON (D108, D109, Phase 1): a book of the BIBLIOTHECA (route `/legendaries`, Mew presents it). Labels from
@@ -142,8 +146,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   hosting, standings, brackets, player pages or live game data.
   No winner shown: "Champion" only on a watched final's team (D134); replays by round and players; watched marks,
   undoable (D135); season calendar from the official calendar only, each date with when it was checked (D136).
-- FORUM (D85–D87, Phase 6, after accounts in Phase 5): Reddit-style topics, nested replies and votes; a post can
-  attach a team, Pokémon, calculation or battle from another hall. Moderation in layers: limits by design (no
+- FORUM (D85–D87, Phase 6, after accounts in Phase 5; its future under review, Q101): Reddit-style topics,
+  nested replies and votes; a post can attach a team, Pokémon, calculation or battle from another hall.
+  Moderation in layers: limits by design (no
   private messages or image uploads at launch), entrance limits, trust levels, filters that only hold posts for
   review, reports, public rules with logged actions. Every user looks the same: trust levels are internal, never
   shown (D97). Roman civic framing (D96): rules as the LEX FORI in twelve tablets (real-world politics off-topic),

@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.34 — approved 2026-12-09** · Owner: @Alex
+**Version 1.35 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.34, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.35, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -270,7 +270,7 @@ Parameterized routes list their IDs at build time with `getPrerenderParams`, rea
 - Every team stores its format (STR-F17) and stat system (STR-F18), plus an optional author and notes (STR-F25).
 - **Tags** (D152): each team stores its `tags` as a list of strings, indexed as multi-entry so the library can filter by tag; renaming or deleting a tag runs as one transaction over every team that has it. Tags are not part of a version's copy. The library's filters by Pokémon, format and warnings are computed from the loaded teams, not indexed.
 - Persistent storage is requested on first save (D43).
-- **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams with their versions, families and game plans (D124, D126) and, from the full backup in Settings, the marks (D121) and the preferences. Importing a file without preferences restores the teams only.
+- **Backup format** (STR-F07, SHL-F11): a JSON file with a format version, the export date, the teams with their versions, families and game plans (D124, D126) and, from the full backup in Settings, the marks (D121) and the preferences. **Importing replaces, never merges** (D155): the file is parsed and validated in full first; then, in one Dexie transaction, the teams and their tables are cleared and written from the file; marks, watched replays and preferences are replaced only if the file holds them. An older format version is upgraded by the same migration steps as the database schema; a newer one is refused. Tests keep one sample file per format version.
 - Preferences (language, theme, dismissed presenters, **active team ID**) use localStorage through a `PreferencesService`, with safe defaults if storage is unavailable. If the stored active team no longer exists, no team is active.
 - **The CIRCUS draft** (D120, Phase 3): the latest CIRCUS team left unsaved, with its event, player, round and the date it was opened, as one localStorage entry through a `DraftService` in `core/`, outside the team library and its schema. Opening another CIRCUS team replaces it; it is removed when the team is saved, wiped, a week old (checked on read) or local data is cleared. It is not part of the backup.
 - **Marks** (D121, Phase 1): the user's marked pages and notes, as one localStorage entry through a `MarksService` in `core/`, keyed by the page's kind and stable ID (`pokemon:ninetales-alola`, `item:choice-scarf`). Notes are plain text, at most 200 characters, never rendered as HTML (guideline 10).
@@ -412,7 +412,9 @@ On every push to `main`:
 5. End-to-end and accessibility tests against the built site.
 6. `npm audit --audit-level=high` (D98). Dependabot, enabled in the repository settings, proposes dependency updates; each is reviewed like any other change.
 
-A failure shows on the commit in GitHub. Deployment is added when hosting is chosen (Q7), with a Content Security Policy that allows only our own scripts and the sites we read from (image sources, `pokepast.es`) (D98), plus, from Phase 3, YouTube's privacy-enhanced player (`youtube-nocookie.com`) and its video thumbnails for the CIRCUS (D104). The referrer policy must still send the site's address: YouTube's embedded player refuses to play without it.
+**Weekly (D156, from M2.5):** a scheduled workflow installs the latest `@pkmn/mods`, finds its newest Champions VGC format and compares it with the regulation file's format ID; a newer one fails the run. It changes nothing in the repository.
+
+A failure shows on the commit in GitHub; a failed scheduled run is emailed to the owner. Deployment is added when hosting is chosen (Q7), with a Content Security Policy that allows only our own scripts and the sites we read from (image sources, `pokepast.es`) (D98), plus, from Phase 3, YouTube's privacy-enhanced player (`youtube-nocookie.com`) and its video thumbnails for the CIRCUS (D104). The referrer policy must still send the site's address: YouTube's embedded player refuses to play without it.
 
 ## 13. Coding guidelines
 
@@ -521,6 +523,7 @@ Approved in review on 2026-11-04.
 | — | D146 | Voltorb Flip under `halls/quiz/`: board generation from the original level table and the rules as pure, tested functions; the level kept in memory only (leaving resets it); coins in the scores service |
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
+| — | D155, D156 | Backup import as a parse-validate-then-replace step in `core/`, one transaction, older formats migrated, sample files per version in the tests; the regulation file gains its end date, compared with today's date in the browser (never at build time); a scheduled GitHub Actions workflow for the weekly regulation check |
 | — | D150 | Competitive filters as pure functions in `domain/`, used by LEGIO's picker; an analysis opens the picker with a filter value, never a computed suggestion |
 | — | D147–D149 | Real match mode and the rule-based rival leave Phase 4's code; the action scoring stays in `domain/` for testing mode; one rival like the active team (`isRival`, a fixed copy when the team had versions); formation pages read a hand-written list of sample games per formation |
 

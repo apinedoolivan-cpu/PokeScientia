@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-09 · Backups replace; noticing a new regulation (D155, D156)
+
+- **Done:**
+  - Checked that commit `d86da08` matches the files sent, and built from it.
+  - Settled the outside report's remaining gaps. D155: restoring a backup replaces what the file holds, never merges, with a confirmation that counts what is replaced and offers to download the current data first; the file fully checked before anything changes; older backup versions upgraded, newer refused; one sample file per version in the tests (SHL-F11, STR-F07). The engine spike (Q75) stays at Phase 4's start.
+  - Found that Showdown's packages (`@pkmn/mods` 0.11.2, 2026-12-06) already carry Regulation M-D, which began on 2026-12-02 and runs to 2027-03-03. D156: a weekly CI check against the newest Champions format, and the regulation's end date with a «data pending» notice once it has passed (DAT-F08). M-C text updated to M-D across the docs (D35).
+  - Parked P11, importing Showdown replays. Opened Q101: the social part's future (keep, shrink or drop the FORUM), leaning to a personal mute only if it stays, no blocking or softban.
+  - Docs updated: vision v1.58, decision map, modules v1.46, data strategy v1.20, architecture v1.35, roadmap v1.43 (M2.3, M2.5), CLAUDE.md.
+- **Next:** Q101 when the owner wants to think about the FORUM; the names review. M0.1 when the owner is ready.
+- **Notes:** the data strategy's M-B dates (June 17 – September 9) disagree with some sources that end M-B on September 2; check when the regulation file is written.
+
+---
+
 ## 2026-12-09 · One rulebook for every team (D154)
 
 - **Done:**

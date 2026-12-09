@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.19 — approved 2026-12-09** · Owner: @Alex
+**Version 1.20 — approved 2026-12-09** · Owner: @Alex
 
 ## Document status
 
-Version 1.19, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.20, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.19, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.20 records Regulation Set M-D as current (section 1) and adds, in section 6, how a new regulation is noticed (D156).
 - Version 1.19 adds, in section 9, how the calculator handles Pokémon, moves, abilities and items outside Champions (D154).
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
 
@@ -28,7 +29,7 @@ Version 1.19, approved. Defines where every piece of data comes from, under whic
 | --- | --- | --- | --- |
 | Game mechanics: Pokémon, forms, stats, abilities, moves, battle items, learnsets, formats | Pokémon Showdown data, through the `@pkmn/dex` and `@pkmn/mods` packages | MIT | D36 |
 | Spanish and English names, descriptions, evolution conditions, Pokédex numbers, the full item list with categories | PokéAPI raw data (CSV files in its GitHub repository) | BSD-style | D36 |
-| Current game and regulation | Pokémon Champions, Regulation Set M-C, from Showdown's Champions data | MIT | D35, D38, D39 |
+| Current game and regulation | Pokémon Champions, Regulation Set M-D, from Showdown's Champions data | MIT | D35, D38, D39 |
 | Images | PokéAPI sprites repository, linked through `raw.githubusercontent.com` | Images © The Pokémon Company; repository CC0 | D40 |
 | Usage statistics (Phase 3) | Smogon's monthly statistics for Showdown's Champions VGC ladder | Aggregated stats: public domain | D41 |
 | Damage calculator (Phase 3) | `@smogon/calc` as the engine; our own calculator experience on top | MIT | D42 |
@@ -39,12 +40,12 @@ Version 1.19, approved. Defines where every piece of data comes from, under whic
 
 Official VGC moved from Scarlet and Violet to **Pokémon Champions** in 2026. Champions launched on April 8, 2026 (Switch; mobile on June 17), and Play! Pokémon uses it for official events from May 2026 ([Wikipedia](https://en.wikipedia.org/wiki/Pok%C3%A9mon_Champions)).
 
-| Regulation | Dates (2026) | Notes |
+| Regulation | Dates | Notes |
 | --- | --- | --- |
 | M-A | April 8 – June 17 | First Champions set |
 | M-B | June 17 – September 9 | |
-| **M-C** | **September 9 – December 2** | Current. Adds Pokémon and six Mega Evolutions, including new "Z" Megas ([The Pokémon Company press release](https://asia-press.portal-pokemon.com/press-release/pokemon-champions_20260830/), [Victory Road](https://victoryroad.pro/champions-regulations/)) |
-| Next | From December 2 | Not announced on 2026-11-04 |
+| M-C | September 9 – December 2 | Adds Pokémon and six Mega Evolutions, including new "Z" Megas ([The Pokémon Company press release](https://asia-press.portal-pokemon.com/press-release/pokemon-champions_20260830/), [Victory Road](https://victoryroad.pro/champions-regulations/)) |
+| **M-D** | **December 2, 2026 – March 3, 2027** | Current. Adds 24 Pokémon and four Mega Evolutions (Latias, Latios, Heatran, Tatsugiri); every Pokémon legal before stays legal ([Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Regulation_Set_M-D); checked 2026-12-09). In Showdown's data from `@pkmn/mods` 0.11.2 (2026-12-06) |
 
 **Format rules** (Showdown's in-game "Flat Rules" for Champions): doubles, bring 6 and pick 4, level 50, species clause, item clause, no Mythical or Restricted Legendary Pokémon, open team sheets.
 
@@ -148,14 +149,16 @@ D32 needs two things: every move a Pokémon has ever learned, and whether each m
 
 ## 6. Keeping up with regulations (R17)
 
-The current set, M-C, ends on December 2, 2026, so the first update will come soon. Updating is a data task, not a code change:
+The current set, M-D, runs from December 2, 2026 to March 3, 2027. No update has been needed yet: the pipeline doesn't exist (M0.9). Updating is a data task, not a code change:
 
-1. Update `@pkmn/dex` and `@pkmn/mods` to a version that includes the new regulation. So far Showdown has added each Champions regulation: M-B and M-C are both in its data.
+1. Update `@pkmn/dex` and `@pkmn/mods` to a version that includes the new regulation. So far Showdown has added each Champions regulation within days: M-B, M-C and M-D are all in its data (M-D in `@pkmn/mods` 0.11.2, published four days after it began).
 2. Edit the regulation file: name, dates, Showdown format ID.
 3. Run the pipeline by hand (D18) and check its report.
 4. In Phase 3, usage statistics for the new format appear after its first full month.
 
 Package versions and the PokéAPI commit are pinned, so the same inputs always give the same output (DAT acceptance criteria).
+
+**Noticing the change (D156).** The source keeps up; the risk is not noticing. Two safeguards, both free: a **weekly scheduled CI job** compares the newest Champions VGC format in the latest `@pkmn/mods` with the regulation file's format ID and fails when a newer one exists, so GitHub's email is the reminder; and the regulation file keeps the **end date**, after which the site says the regulation may have changed and the data is pending. Free teams don't depend on either (D154).
 
 ## 7. Images (Q23)
 
@@ -184,7 +187,7 @@ Not used:
 
 ## 8. Usage statistics (Q32, Phase 3)
 
-Smogon publishes monthly statistics for Showdown's ladder formats. They include usage %, moves, items, abilities, spreads and teammates, which covers common sets (CMP-F02). The current format's ID on Showdown is `gen9championsvgc2026regmc`.
+Smogon publishes monthly statistics for Showdown's ladder formats. They include usage %, moves, items, abilities, spreads and teammates, which covers common sets (CMP-F02). The current format's ID on Showdown is `gen9championsvgc2026regmd` (M-D).
 
 **DS-6, approved as D41:** use Smogon's monthly statistics for the current Champions VGC format, downloaded by the pipeline. Use only the **aggregated numbers**. The `@pkmn/smogon` project describes them as "freely available in the public domain", while Smogon's written sets and analyses are "copyrighted by Smogon and its contributors", so those are not used.
 
