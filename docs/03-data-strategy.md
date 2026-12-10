@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.21 — approved 2026-12-10** · Owner: @Alex
+**Version 1.22 — approved 2026-12-11** · Owner: @Alex
 
 ## Document status
 
-Version 1.21, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.22, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.21, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.22 corrects section 9: the COLOSSEUM's engine needs no generation 9 fallback, since the Champions mod inherits it (engine spike, Q75).
 - Version 1.21 moves the AI assistant and AENIGMA to Phase 6 and the FORUM to Phase 7 (D157, D158); section 11 no longer calls the assistant deferred.
 - Version 1.20 records Regulation Set M-D as current (section 1) and adds, in section 6, how a new regulation is noticed (D156).
 - Version 1.19 adds, in section 9, how the calculator handles Pokémon, moves, abilities and items outside Champions (D154).
@@ -235,7 +236,7 @@ Stat formulas (both systems and the converter, DS-3) are written by us, because 
 | Abilities | 215 | 320 |
 | Items | 166 | 583 |
 
-Kyogre, Mewtwo, Clefairy, Glacial Lance, Choice Specs and Assault Vest are missing from Champions mode; asking it for Kyogre throws an error. Generation 9 has them, older Megas included (Mega Mewtwo X). So the damage wrapper looks each entry up in Champions mode first and, only when it is missing, in the same library's generation 9 data, then calculates with Champions mechanics. In the check, Kyogre's Water Spout and Arctozolt's Glacial Lance calculated against Garchomp, with Kyogre's stats from the Stat Point formula (175 HP at level 50 with 0 Stat Points). Abilities and items were not tried yet; they are confirmed in M3.1. Every result that used a generation 9 entry is labelled (CMP rules). The COLOSSEUM's engine (`@pkmn/sim`) needs the same fallback; it is part of the engine spike (Q75).
+Kyogre, Mewtwo, Clefairy, Glacial Lance, Choice Specs and Assault Vest are missing from Champions mode; asking it for Kyogre throws an error. Generation 9 has them, older Megas included (Mega Mewtwo X). So the damage wrapper looks each entry up in Champions mode first and, only when it is missing, in the same library's generation 9 data, then calculates with Champions mechanics. In the check, Kyogre's Water Spout and Arctozolt's Glacial Lance calculated against Garchomp, with Kyogre's stats from the Stat Point formula (175 HP at level 50 with 0 Stat Points). Abilities and items were not tried yet; they are confirmed in M3.1. Every result that used a generation 9 entry is labelled (CMP rules). The COLOSSEUM's engine doesn't need this fallback: the Champions mod it runs on (`@pkmn/mods/champions`) is built on generation 9, so anything Champions lacks keeps its generation 9 data and behaviour, and Champions' version wins where both exist. Checked in the engine spike on 2026-12-10 (Q75): Kyogre with Choice Specs and Drizzle, Arctozolt's Glacial Lance and Mega Mewtwo X battled under Champions rules, Kyogre's stats by the Stat Point formula. The calculator still needs its own wrapper, because its Champions mode doesn't inherit.
 
 ## 10. Browser storage (Q26, Phase 2)
 
@@ -367,7 +368,7 @@ Opened on 2026-11-04.
 - [Add Champions Doubles format — Showdown pull request #12401](https://github.com/smogon/pokemon-showdown/pull/12401)
 - [PokéAPI repository](https://github.com/PokeAPI/pokeapi) (commit `e5b79b2`, 2026-11-02): license and `data/v2/csv`
 - [PokéAPI sprites repository](https://github.com/PokeAPI/sprites) (commit `1b3b7c0`, 2026-11-03): license and README
-- npm packages: `@pkmn/dex`, `@pkmn/data`, `@pkmn/mods` (0.10.13; item counts rechecked with 0.10.13 and 0.11.0 on 2026-11-21), `@pkmn/img` (0.3.5, README on hosting sprites), `@smogon/calc` (0.12.0), `dexie` (4.4.7)
+- npm packages: `@pkmn/dex`, `@pkmn/data`, `@pkmn/mods` (0.10.13; item counts rechecked with 0.10.13 and 0.11.0 on 2026-11-21), `@pkmn/img` (0.3.5, README on hosting sprites), `@smogon/calc` (0.12.0), `dexie` (4.4.7); `@pkmn/sim` and `@pkmn/mods` 0.11.2 in the engine spike (2026-12-10)
 - [Pokémon Champions format snapshot — MetaVGC](https://metavgc.com/guides/pokemon-champions-format-legal-pokemon-items-moves) (opened 2026-11-21): 117 allowed items in M-A
 - [pkmn/smogon — Smogon data APIs](https://github.com/pkmn/smogon)
 - [jsDelivr terms of use](https://raw.githubusercontent.com/jsdelivr/jsdelivr/master/Terms%20of%20Use.md)

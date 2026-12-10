@@ -6,6 +6,20 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-11 · Battle engine spike (Q75)
+
+- **Done:**
+  - Checked that `main` is at `67a710c`, and built from it.
+  - Ran Q75's engine check early, as a throwaway spike outside the repository, from a list of validation points written by the owner: `@pkmn/sim` and `@pkmn/mods` 0.11.2, `@smogon/calc` 0.12.0, Node and headless Chrome. No decision made; the architecture (D74) holds.
+  - Confirmed: Champions comes from `@pkmn/mods/champions`, not from `@pkmn/sim` itself; the engine and `@smogon/calc` gave the same stats and the same 16 rolls; a Free team battles under Champions rules with no fallback code; one battle format can serve Free and Current; every tested kind of luck can be forced through runtime hooks; states save and restore into independent branches; about 2 ms a turn in a Web Worker.
+  - Found: Champions formats must also be registered on the default Dex for `Battle.fromJSON`; hooks must be reattached after a restore; one random stream means a changed action changes later luck in that branch; Angular's production build minifies identifiers, which breaks the engine.
+  - Recorded the findings and what is still open in Q75's row (decision map). Corrected data strategy §9: the COLOSSEUM's engine needs no generation 9 fallback (v1.22).
+  - The full report is a separate doc outside the repository ("COLOSSEUM engine check (Q75 spike)").
+- **Next:** unchanged; the names review. M0.1 when the owner is ready.
+- **Notes:** when Phase 4 is specified, the architecture doc needs `@pkmn/mods` as a runtime dependency of the COLOSSEUM, the Web Worker as the plan, and a way to keep identifier names in the engine's bundle (`NG_BUILD_MANGLE=0`, or the worker built separately); LAB-F12 and LAB-F17 need a rule for luck across branches. Left for then, since nothing is decided.
+
+---
+
 ## 2026-12-10 · The AI assistant before the FORUM (D157, D158)
 
 - **Done:**
