@@ -14,7 +14,7 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
   - D158: the AI assistant is the project's distinguishing feature. Pokédexes, calculators and team builders already exist, and the Roman theme is only a theme; AI used to learn and to prepare, a coach that never plays for the trainer or makes them win, carried by the presenters' voices and jobs, is what makes the project its own. Phase 6: the assistant first, then AENIGMA's games. R6 revised; the vision, goals and differentiating features updated. Noctowl's regulation briefing now lives in the ATHENAEUM (AIA-F06), so the responsibility stands without the FORUM.
   - Docs updated: vision v1.59, decision map, modules v1.47, data strategy v1.21, architecture v1.36, design v1.41, roadmap v1.44, CLAUDE.md.
 - **Next:** the names review. M0.1 when the owner is ready.
-- **Notes:** the vision's Phase 4 summary still mentions a real match mode against a simple rival, which D147 moved out of Phase 4; fix when convenient. Whether the FORUM's seeded and event threads can be written by the assistant depends on a model the server can use (Q8), settled in the FORUM's specification.
+- **Notes:** the vision's Phase 4 summary still mentioned a real match mode against a simple rival, which D147 moved out of Phase 4; fixed in vision v1.60 (housekeeping). Whether the FORUM's seeded and event threads can be written by the assistant depends on a model the server can use (Q8), settled in the FORUM's specification.
 
 ---
 

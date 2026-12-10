@@ -1,10 +1,10 @@
 # Pokescientia — Vision & Requirements
 
-**Version 1.59 — approved 2026-12-10** · Owner: @Alex
+**Version 1.60 — approved 2026-12-10** · Owner: @Alex
 
 ## Document status
 
-Version 1.59, approved. Changes are made by editing this file and adding an entry to the Decision log.
+Version 1.60, approved. Changes are made by editing this file and adding an entry to the Decision log.
 
 Every statement carries one of five labels:
 
@@ -346,7 +346,7 @@ Approved with version 1. Milestones for each phase are in [`06-roadmap-and-miles
 2. **Phase 1: MVP, the BIBLIOTHECA (Pokédex).** Pokédex (Pokémon, moves, abilities, and every item in the ARMAMENTARIUM) with the competitive and full views, forms, search and filters.
 3. **Phase 2: LEGIO (teams).** Team builder with Showdown import and export, PokéPaste links and the team sheet, local saving, the active team that follows you between halls, and team analysis (D13, D68, D95).
 4. **Phase 3: ABACUS, ATHENAEUM and the CIRCUS (calculator, strategy and official competition).** Damage calculator working from the active team first, then usage data and common sets, the fundamentals pages and the glossary (D107), the threat list, speed benchmarks, trends; then the CIRCUS, to watch the big official tournaments with the teams in play (D102).
-5. **Phase 4: The COLOSSEUM (battle stage).** Turn-by-turn testing of a team in doubles, resolved by Showdown's battle engine: damage matrix, chosen or real chance, history with branching; then the animated PixiJS and GSAP stage; then a real match mode against a simple rival (D73–D75). The largest phase.
+5. **Phase 4: The COLOSSEUM (battle stage).** Turn-by-turn testing of a team in doubles, resolved by Showdown's battle engine: damage matrix, chosen or real chance, history with branching; then the animated PixiJS and GSAP stage (D73–D75). Testing is the hall; real match mode and the rival played by the assistant wait for Phase 6 (D147, D157). The largest phase.
 6. **Phase 5: Accounts.** Go backend with sign-in and team sync, layered on the local-first data.
 7. **Phase 6: The AI assistant and AENIGMA.** The assistant first, voiced by each hall's presenter (D82), with the turn advisor in the COLOSSEUM as its primary use (D76) and the presenters' responsibilities (D94); then AENIGMA's games, one at a time (D143–D146).
 8. **Phase 7: The FORUM.** Reddit-style discussion: posts that open a topic, replies, votes, and optional attachments from the other halls, with moderation in layers (D85–D87) and Braviary as the voice of moderation (D90). Needs the accounts of Phase 5 and a public deployment. The last phase, and optional: it may stay a design (D157).
@@ -407,6 +407,7 @@ Newest first.
 
 | Date | Decision | Source |
 | --- | --- | --- |
+| 2026-12-10 | Version 1.60: the Phase 4 summary in Scope and phases no longer ends with a real match mode against a simple rival, which D147 moved out of Phase 4 and D157 placed in Phase 6. No decision changes | Housekeeping |
 | 2026-12-10 | Version 1.59: D157 the FORUM goes last and is optional: new phase order Phase 5 accounts, Phase 6 the AI assistant and AENIGMA, Phase 7 the FORUM; the FORUM stays as specified but may stay a design; Braviary's moderation moves with it; accounts stay Phase 5 for sync and the Go backend; public deployment keeps no deadline; personal mute stays a leaning (Q102); closes Q101, revises D86. D158 the AI assistant is the project's distinguishing feature: AI to learn and prepare, a coach and never a player, carried by the presenters, built in Phase 6 before AENIGMA's games; revises R6; vision, goals and differentiating features updated; phase references moved across the docs; decision map, modules v1.47, data strategy v1.21, architecture v1.36, design v1.41, roadmap v1.44, CLAUDE.md | Q101: the social part's future |
 | 2026-12-09 | Version 1.58: D155 restoring a backup replaces what the file holds, never merges, with a confirmation counting what is replaced and a download of the current data first, a full check before anything changes, older backup versions upgraded and newer refused, one sample file per version in the tests (SHL-F11, STR-F07); D156 noticing a new regulation: a weekly CI check against the newest Champions format in `@pkmn/mods`, and the regulation's end date with a notice once it has passed (DAT-F08); D35 updated to Regulation Set M-D; P11 replay import parked, Q101 the social part's future and personal mute; decision map, modules v1.46, data strategy v1.20, architecture v1.35, roadmap v1.43, CLAUDE.md | Review of an outside report: remaining gaps |
 | 2026-12-09 | Version 1.57: D154 every team plays by Champions rules: two formats only (Free and Current regulation; past regulations are not formats, so a team isn't tied to the regulation it was built under); Champions' stat formula, damage and Megas for every team, Free only widening what is allowed; what Champions lacks taken from the engine's generation 9 data, Champions' version winning, Tera, Dynamax and Z-Moves left out; calculations using earlier games' data labelled; the COLOSSEUM's engine checked in Q75; P10 other Showdown formats parked (STR-F17 and CMP-F03 extended); decision map, modules v1.45, data strategy v1.19, architecture v1.34, roadmap v1.42, CLAUDE.md | Review of an outside report: regulations and Free teams |
