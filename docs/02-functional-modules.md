@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.46 — approved 2026-12-09** · Owner: @Alex
+**Version 1.47 — approved 2026-12-10** · Owner: @Alex
 
 ## Document status
 
-Version 1.46, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.47, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -32,9 +32,9 @@ Each module is presented as a hall of the Roman academy; the Latin hall names an
 | M4 | Calculator and strategy · ABACUS, ATHENAEUM | `CMP` | 3 | M1, M2, M3 |
 | M5 | Battle stage · COLOSSEUM | `LAB` | 4 | M1, M4 |
 | M6 | Accounts | `ACC` | 5 | M3 |
-| M7 | Games · AENIGMA | `QUZ` | 7 | M1, M2 |
-| M8 | AI assistant | `AIA` | 7 | M2, M3, M4 |
-| M9 | Forum · FORUM | `FOR` | 6 | M6 (attachments from M2–M5) |
+| M7 | Games · AENIGMA | `QUZ` | 6 | M1, M2 |
+| M8 | AI assistant | `AIA` | 6 | M2, M3, M4 |
+| M9 | Forum · FORUM | `FOR` | 7 (optional, D157) | M6 (attachments from M2–M5) |
 | M10 | Tournaments · CIRCUS | `CIR` | 3 | M0, M1, M3 |
 
 ```
@@ -65,7 +65,7 @@ These rules apply to every module and are not repeated in module sections.
 | X-07 | Responsive | Desktop-first, fully usable from 360 px width (A1). |
 | X-08 | States | Every data view has loading, empty and error states, each with a clear message and, for errors, a way to retry. |
 | X-09 | Shareable URLs | Every Pokémon, form, move, ability, item and hall has its own URL with stable English IDs (D17). |
-| X-10 | Presenters | Each hall has a presenter: portrait plus a short introduction (D14). The introduction can be dismissed. In Phase 7 the presenter is also the AI assistant's voice in its hall (D82). Cast and personalities: D84, design spec §7. |
+| X-10 | Presenters | Each hall has a presenter: portrait plus a short introduction (D14). The introduction can be dismissed. In Phase 6 the presenter is also the AI assistant's voice in its hall (D82). Cast and personalities: D84, design spec §7. |
 | X-11 | Legal | Every page links to About; the unofficial fan-project disclaimer is always reachable (Constraints). |
 | X-13 | Flashing | Nothing flashes more than three times per second, including battle effects (D78, WCAG 2.3.1). |
 | X-14 | Sound | Sound, if ever added, is optional, off by default, and never carries information that isn't also shown on screen. Any video has captions (D78). |
@@ -133,7 +133,7 @@ Hosts every hall. Global search links into M2.
 - **SHL-F03** *Given* the Pokédex exists, *when* I type "char" in the global search, *then* I see Charmander, Charmeleon, Charizard and any moves, abilities or items matching, grouped by kind, and I can open any result with the keyboard.
 - **SHL-F04** *Given* I chose English last time, *when* I visit the site root, *then* I am sent to `/en/`. *Given* no saved choice, *then* a browser set to Spanish opens `/es/`, one set to English opens `/en/`, one set to French opens `/en/`, and one set to French then Spanish opens `/es/`.
 - **SHL-F05** *Given* Día is active, *then* the switch shows Solrock and its label says "Cambiar a Noche"; *when* I press it, *then* Noche applies, Lunatone shows, and the choice is remembered. *Given* official images are off, *then* the switch shows the plain sun or moon and works the same way.
-- **SHL-F12** *Given* the current phase is 1 and LEGIO opens in Phase 2, *then* the crew stands at LEGIO's door and its line says it is almost finished; *given* the FORUM (Phase 6), *then* its line says there is only ground for now; every closed door still shows its phase as text. *Given* official images are off, *then* the crew shows the original fallback and the lines are unchanged.
+- **SHL-F12** *Given* the current phase is 1 and LEGIO opens in Phase 2, *then* the crew stands at LEGIO's door and its line says it is almost finished; *given* the FORUM (Phase 7), *then* its line says there is only ground for now; every closed door still shows its phase as text. *Given* official images are off, *then* the crew shows the original fallback and the lines are unchanged.
 - **SHL-F13** *Given* a new generation has been announced and has not released, *then* the ATRIUM shows Gothitelle's announcement, and it opens the page with every revealed Pokémon showing only what was officially revealed. *Given* the generation has released, *then* the announcement is gone and those Pokémon are normal Pokédex entries, with nothing moved.
 - **SHL-F14** *Given* I open a team from the CIRCUS in LEGIO and leave without saving it, *when* I go to the ATRIUM, *then* the tablet shows that team with "Open in LEGIO" and "Wipe", and "Open in LEGIO" opens it with any changes I made. *Given* I save it, *then* no tablet appears. *Given* I then open a second CIRCUS team and leave it unsaved, *then* only the second is on the tablet. *Given* a week has passed since it was opened, or I wipe it, *then* the tablet is gone. *Given* there is no draft, *then* the ATRIUM shows no tablet.
 - **SHL-F07** *Given* I open a URL that doesn't exist, *then* I see the not-found page in my language, with a link to the entrance.
@@ -180,7 +180,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F19 | **Pokémon categories** (D109): each Pokémon's category and sublabel from Showdown's tags, written into the Pokédex data; the PANTHEON's group texts in both languages and the notes where lore differs, hand-written in `pipeline/manual/`. | 1 |
 | DAT-F20 | **Berries** (D111): for every berry, PokéAPI's berry data (flavours, firmness, size, growth time, Natural Gift type and power), its chapter and its functions; chapters and functions start from PokéAPI's item categories and a short hand-maintained list in `pipeline/manual/` for the rest. | 1 |
 | DAT-F21 | **Formation definitions** (D125): for each formation, its name and a short text in both languages and its checklist premises (moves, abilities, doubles categories from DAT-F11, Speed thresholds), hand-written in `pipeline/manual/` and validated by the pipeline. Mechanics only. | 3 |
-| DAT-F22 | **Grand Quiz question bank** (D144): hand-written questions about lore, the anime and the games, each with four answers, the correct one, a difficulty and a source, in both languages, in `pipeline/manual/`, validated by the pipeline. Never competitive. | 7 |
+| DAT-F22 | **Grand Quiz question bank** (D144): hand-written questions about lore, the anime and the games, each with four answers, the correct one, a difficulty and a source, in both languages, in `pipeline/manual/`, validated by the pipeline. Never competitive. | 6 |
 
 ### Rules
 
@@ -506,7 +506,7 @@ None. Usage data (D41) and the calculator (D42) were decided in the data strateg
 **Purpose.** Test a team **turn by turn** in a doubles battle (D73). It is not another battle simulator: Showdown already exists. It is a place to study what actually happens in a turn, and why: theory in practice (D147).
 
 - **Testing mode is the hall:** you set up the scenario and control both sides, see what every move does to every target before choosing, decide what chance does (or leave it to real luck), and can rewind and branch.
-- **Real match mode** (Phase 7): you control only your side and the rival is played by the assistant (LAB-F13, LAB-F14); a practice partner, never a full opponent.
+- **Real match mode** (Phase 6): you control only your side and the rival is played by the assistant (LAB-F13, LAB-F14); a practice partner, never a full opponent.
 
 Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia builds the analysis, the history and the animated stage around it. Medium detail; specified fully before Phase 4.
 
@@ -526,9 +526,9 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 | LAB-F10 | **You choose what chance does** (testing mode). Before playing a turn, set the outcome of each random event: damage roll (minimum, average, maximum or a specific roll), critical hit, hit or miss, secondary effects, speed ties. Anything not set is left to **real luck**. | 4 |
 | LAB-F11 | **Turn history.** Every turn is logged: the actions chosen, the order they happened in, damage dealt, effects, and each Pokémon's HP afterwards. Forced outcomes are marked. | 4 |
 | LAB-F12 | **Branching.** Go back to any earlier turn and choose different actions or outcomes; this creates a new branch while the original is kept. Switch between branches to compare them. | 4 |
-| LAB-F13 | **Real match mode** (D147). You choose only your side's actions; the rival is played by the assistant (LAB-F14) or, as a fallback, simple documented rules (D75): the move with the best KO chance or damage according to the calculator, Protect when threatened, speed control when slower. Chance is always real. Open team sheets as in official VGC: the rival's moves, items and abilities are visible; its spreads and natures are not. | 7 |
-| LAB-F14 | **Smarter rival.** A rival that plans ahead and predicts, possibly using the AI assistant (M8). Still a practice partner, not an unbeatable player (D76). | 7+ |
-| LAB-F15 | **Action scoring** (D77, D147). For a given battle state and Pokémon, every possible action (each move with each target, each switch) ranked with a score and its facts: damage, KO chance, speed order, what the other side can do in return. A study aid in testing mode from Phase 4; reused by the rival of real match mode and the turn advisor (AIA-F03) in Phase 7. Works without the user interface. | 4 |
+| LAB-F13 | **Real match mode** (D147). You choose only your side's actions; the rival is played by the assistant (LAB-F14) or, as a fallback, simple documented rules (D75): the move with the best KO chance or damage according to the calculator, Protect when threatened, speed control when slower. Chance is always real. Open team sheets as in official VGC: the rival's moves, items and abilities are visible; its spreads and natures are not. | 6 |
+| LAB-F14 | **Smarter rival.** A rival that plans ahead and predicts, possibly using the AI assistant (M8). Still a practice partner, not an unbeatable player (D76). | 6+ |
+| LAB-F15 | **Action scoring** (D77, D147). For a given battle state and Pokémon, every possible action (each move with each target, each switch) ranked with a score and its facts: damage, KO chance, speed order, what the other side can do in return. A study aid in testing mode from Phase 4; reused by the rival of real match mode and the turn advisor (AIA-F03) in Phase 6. Works without the user interface. | 4 |
 | LAB-F16 | **Restart with the current team** (D137): starts the battle again with the team as it is now in LEGIO, keeping the rival and the opening. | 4 |
 | LAB-F17 | **Replay with another variant** (D137): the same turns (rival, opening, actions, forced outcomes) replayed with another variant or version of the family, as a new branch; stops at the first action the other variant cannot take and names it. | 4 |
 | LAB-F18 | **Battle summary** (D139): the result (won, lost or unfinished; tested results labelled, forced outcomes noted) and at most five key moments found by fixed rules from the history, ordered by turn. Facts only. | 4 |
@@ -537,11 +537,11 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 
 - The COLOSSEUM **does not implement battle rules itself**: Showdown's battle engine (`@pkmn/sim`, MIT) is the referee (D74). This replaces the earlier rule that the COLOSSEUM only played scripted scenes (D7).
 - Mechanics follow the current game (Champions) as far as the engine supports it; any mechanic it doesn't support is listed as a known limitation on the page.
-- Testing mode controls both sides and allows forced outcomes; real match mode (Phase 7) controls one side and never forces outcomes. A tested result is never presented as a real one.
+- Testing mode controls both sides and allows forced outcomes; real match mode (Phase 6) controls one side and never forces outcomes. A tested result is never presented as a real one.
 - **The code never chooses four** (D147): at team preview the trainer chooses both sides' four and leads.
 - Every turn can be read as text in the history; the animation is optional and has a reduced-motion version (X-06).
 - A battle lives in the page while it is open. Saving and sharing battles is not part of the first version.
-- **The battle summary states facts, never a judgment** (D139): its key moments come from fixed rules over the history; why they happened is Incineroar's review in Phase 7 (AIA-F07).
+- **The battle summary states facts, never a judgment** (D139): its key moments come from fixed rules over the history; why they happened is Incineroar's review in Phase 6 (AIA-F07).
 - The rival and the turn advisor share one action scoring (LAB-F15, D77). Anything that simulates the rival must **not** assume it always plays the top-scored action; simulations include other reasonable choices.
 - Pokémon images come only from the chosen sources; all effects, fields and UI are original work.
 
@@ -562,15 +562,15 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 - **STR-F33/LAB-F16** *Given* a battle started from LEGIO, *when* I change a move in LEGIO and choose "Restart with the current team", *then* the battle restarts with the new move, the same rival and the same opening.
 - **LAB-F17** *Given* three turns played with variant A, *when* I replay with variant B, *then* a new branch plays the same actions and forced outcomes with B and can be compared with A's turn by turn; *given* B lacks a move A used on turn 2, *then* the replay stops before turn 2 and names the move.
 - **LAB-F18** *Given* a finished battle where my Urshifu was knocked out on turn 2 before moving, *then* the summary shows the result and "Urshifu was outsped and knocked out on turn 2 before acting" among at most five key moments; *given* a forced critical hit decided a knockout, *then* that moment says so.
-- **LAB-F13** (Phase 7) *Given* real match mode, *then* the rival's actions are chosen automatically, no outcome can be forced, and the rival's spreads and natures are not shown.
+- **LAB-F13** (Phase 6) *Given* real match mode, *then* the rival's actions are chosen automatically, no outcome can be forced, and the rival's spreads and natures are not shown.
 
-**Testing approach:** unit tests for the setup, the rival's rules and the history and branching logic; tests that compare forced outcomes with the calculator's numbers; end-to-end tests for a full test battle (and, in Phase 7, a real match); the animated stage checked visually and in reduced motion.
+**Testing approach:** unit tests for the setup, the rival's rules and the history and branching logic; tests that compare forced outcomes with the calculator's numbers; end-to-end tests for a full test battle (and, in Phase 6, a real match); the animated stage checked visually and in reduced motion.
 
 ---
 
 ## M6 — Accounts (`ACC`) · Phase 5
 
-**Purpose.** Sign in and keep teams in sync across devices, through the Go backend (D4). Accounts are also what the FORUM needs to post (M9, Phase 6). Outline.
+**Purpose.** Sign in and keep teams in sync across devices, through the Go backend (D4). Accounts are also what the FORUM needs to post (M9, Phase 7, D157); the AI assistant (M8) does not need them, since the user's own AI key stays in the browser (Q8). Outline.
 
 - **ACC-F01** Sign in and sign out (method: Q6).
 - **ACC-F02** First sign-in uploads existing local teams; the app keeps working offline and syncs later (D3).
@@ -581,24 +581,24 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 ---
 
-## M7 — Games · AENIGMA (`QUZ`) · Phase 7
+## M7 — Games · AENIGMA (`QUZ`) · Phase 6
 
-**Purpose.** A games room (D143): short Pokémon-themed browser games for fun, hosted by Delphox (D84). Not about competitive data: Pokémon data is the games' material, never what is tested. Two sections: **Daily**, one puzzle of each game a day, the same for everyone; **Unlimited**, the Grand Quiz and endless versions of the other games. Outline; specified fully at the start of Phase 7. The menu label "Quiz" goes to the names review.
+**Purpose.** A games room (D143): short Pokémon-themed browser games for fun, hosted by Delphox (D84). Not about competitive data: Pokémon data is the games' material, never what is tested. Two sections: **Daily**, one puzzle of each game a day, the same for everyone; **Unlimited**, the Grand Quiz and endless versions of the other games. Outline; specified fully after the AI assistant, in Phase 6 (D158). The menu label "Quiz" goes to the names review.
 
 ### Features
 
 | ID | Feature | Phase |
 | --- | --- | --- |
-| QUZ-F01 | **Daily and Unlimited** (D143; formerly question types from data). Daily: today's puzzle of each game, chosen from the date, the same for everyone, no server; the entrance shows today's puzzles and which are solved. Unlimited: every game without limit, the answer chosen at random. Which midnight starts a new day is settled when built. | 7 |
-| QUZ-F02 | **Scores** of every game kept in the browser. | 7 |
-| QUZ-F03 | **Ladder of hints** (D94). A riddle and two clues built by code from the data: the first narrows it down (a type, a generation, a region), the second almost gives it away (a sharper silhouette, the first letter). Each hint used lowers the points. Works as templates without a language model; from Phase 7 Delphox words them (AIA-F08). Used by the riddles and any guessing game. | 7 |
-| QUZ-F04 | **The oracle's riddles** (D144): Delphox's riddle about a Pokémon, with the ladder of hints; daily and unlimited. | 7 |
-| QUZ-F05 | **Pokémon Deduction** (D144): guess a hidden Pokémon; each guess shows, for types, generation, colour, evolution stage, height and weight, whether it matches, partly matches or is higher or lower; daily and unlimited. | 7 |
-| QUZ-F06 | **Pokémon Wordle** (D144): guess a Pokémon's name from letter-position clues; length shown; only Pokémon names accepted; daily and unlimited. | 7 |
-| QUZ-F07 | **Who's That Pokémon?** (D144): recognise a Pokémon from its silhouette or a progressively revealed image; daily and unlimited. Cries parked (P9). | 7 |
-| QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines; questions built from data with rule-based difficulty plus a hand-written bank (DAT-F22); unlimited only. | 7 |
-| QUZ-F09 | **Share and streaks** (D145): a spoiler-free grid of symbols to share after a daily; the days in a row each daily is solved, kept in the browser. | 7 |
-| QUZ-F10 | **Voltorb Flip** (D146): the HeartGold and SoulSilver minigame recreated in its rules: 5×5 hidden tiles (1, 2, 3 or Voltorb), row and column clues (points and Voltorbs), coins multiplied per flip, eight levels with the original's progression and drops, memo marks, quitting keeps the coins, leaving resets to level 1. Unlimited only. Coins are a score. Delphox explains the rules and reasoning, never the current board. Hisuian Voltorb on a Roman wooden board. | 7 |
+| QUZ-F01 | **Daily and Unlimited** (D143; formerly question types from data). Daily: today's puzzle of each game, chosen from the date, the same for everyone, no server; the entrance shows today's puzzles and which are solved. Unlimited: every game without limit, the answer chosen at random. Which midnight starts a new day is settled when built. | 6 |
+| QUZ-F02 | **Scores** of every game kept in the browser. | 6 |
+| QUZ-F03 | **Ladder of hints** (D94). A riddle and two clues built by code from the data: the first narrows it down (a type, a generation, a region), the second almost gives it away (a sharper silhouette, the first letter). Each hint used lowers the points. Works as templates without a language model; from Phase 6 Delphox words them (AIA-F08). Used by the riddles and any guessing game. | 6 |
+| QUZ-F04 | **The oracle's riddles** (D144): Delphox's riddle about a Pokémon, with the ladder of hints; daily and unlimited. | 6 |
+| QUZ-F05 | **Pokémon Deduction** (D144): guess a hidden Pokémon; each guess shows, for types, generation, colour, evolution stage, height and weight, whether it matches, partly matches or is higher or lower; daily and unlimited. | 6 |
+| QUZ-F06 | **Pokémon Wordle** (D144): guess a Pokémon's name from letter-position clues; length shown; only Pokémon names accepted; daily and unlimited. | 6 |
+| QUZ-F07 | **Who's That Pokémon?** (D144): recognise a Pokémon from its silhouette or a progressively revealed image; daily and unlimited. Cries parked (P9). | 6 |
+| QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines; questions built from data with rule-based difficulty plus a hand-written bank (DAT-F22); unlimited only. | 6 |
+| QUZ-F09 | **Share and streaks** (D145): a spoiler-free grid of symbols to share after a daily; the days in a row each daily is solved, kept in the browser. | 6 |
+| QUZ-F10 | **Voltorb Flip** (D146): the HeartGold and SoulSilver minigame recreated in its rules: 5×5 hidden tiles (1, 2, 3 or Voltorb), row and column clues (points and Voltorbs), coins multiplied per flip, eight levels with the original's progression and drops, memo marks, quitting keeps the coins, leaving resets to level 1. Unlimited only. Coins are a score. Delphox explains the rules and reasoning, never the current board. Hisuian Voltorb on a Roman wooden board. | 6 |
 
 ### Rules
 
@@ -620,17 +620,17 @@ Voltorb Flip first (D146; it sets up the scores and the hall), then Wordle (the 
 
 ### Connections
 
-Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 7, Delphox hosts the games as the assistant's voice here (AIA-F08, D82).
+Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 6, Delphox hosts the games as the assistant's voice here (AIA-F08, D82).
 
 ---
 
-## M8 — AI assistant (`AIA`) · Phase 7 candidate
+## M8 — AI assistant (`AIA`) · Phase 6
 
-**Purpose.** A **tutor**, not an unbeatable player (D76). Its primary use is advising each turn in the COLOSSEUM: why to use, or not use, each action a Pokémon has. It also critiques teams and answers questions with evidence. Outline; model source: Q8.
+**Purpose.** The project's **distinguishing feature** (D158): AI used to learn and to prepare. A **tutor**, not an unbeatable player (D76): it never plays for the trainer or makes them win; it explains, and the trainer decides. Its primary use is advising each turn in the COLOSSEUM: why to use, or not use, each action a Pokémon has. It also critiques teams and answers questions with evidence. Outline; model source: Q8.
 
 **Voice (D82).** The assistant has no figure of its own: each hall's presenter speaks for it in that hall (the turn advisor through the COLOSSEUM's presenter, team critique through LEGIO's) and can hand a question to another presenter. In the FORUM it speaks as Braviary, the voice of reporting and moderation (AIA-F04, D90). Details are open (Q82).
 
-**Responsibilities (D94).** Every presenter answers questions in its own way; some also carry a responsibility, a job that acts, owns a process and would be missed (design §7): Falinks inspects and fixes teams (AIA-F01, AIA-F05), Noctowl writes the metagame report (AIA-F06), Incineroar coaches the battle (AIA-F03, AIA-F07), Braviary moderates (AIA-F04) and Delphox runs the quiz (AIA-F08). Arcanine, Mew and Metagross have none. A hint mode in every hall is open (Q90).
+**Responsibilities (D94).** Every presenter answers questions in its own way; some also carry a responsibility, a job that acts, owns a process and would be missed (design §7): Falinks inspects and fixes teams (AIA-F01, AIA-F05), Noctowl writes the metagame report (AIA-F06), Incineroar coaches the battle (AIA-F03, AIA-F07), Braviary moderates (AIA-F04, with the FORUM in Phase 7, D157) and Delphox runs the quiz (AIA-F08). Arcanine, Mew and Metagross have none. A hint mode in every hall is open (Q90).
 
 **Principle: code calculates, the AI explains** (D76). Every number (damage, KO chance, speed order, win estimate) comes from the battle engine, the calculator or simulations. The language model only explains and weighs strategy, using those results as tools, and never invents a number. Its advice is expected to be useful and predictable, not perfect: it runs on modest resources, and its assumptions are always shown.
 
@@ -638,14 +638,14 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 7, Delpho
 
 | ID | Feature | Phase |
 | --- | --- | --- |
-| AIA-F01 | **Team critique** by Falinks (D94) that cites the same analyses the teams hall shows (STR-F08 to STR-F11) and, when available, usage data and damage calculations. | 7 |
-| AIA-F02 | **Evidence:** every claim points to the data it comes from. | 7 |
-| AIA-F03 | **Turn advisor** (primary use, D76). After start-of-turn effects (Intimidate, weather…), for each Pokémon on your side: every action (its moves with their targets, and each switch) with a short reason to use it or not, and an estimated win chance. Built in four steps; steps 1–3 need no AI and are useful on their own. | 7 |
+| AIA-F01 | **Team critique** by Falinks (D94) that cites the same analyses the teams hall shows (STR-F08 to STR-F11) and, when available, usage data and damage calculations. | 6 |
+| AIA-F02 | **Evidence:** every claim points to the data it comes from. | 6 |
+| AIA-F03 | **Turn advisor** (primary use, D76). After start-of-turn effects (Intimidate, weather…), for each Pokémon on your side: every action (its moves with their targets, and each switch) with a short reason to use it or not, and an estimated win chance. Built in four steps; steps 1–3 need no AI and are useful on their own. | 6 |
 | AIA-F04 | **Moderation through Braviary** (D90). In the FORUM, users report a post by talking to Braviary. It reads the post against the public rules, says what it will do and why, may hide the post at once while it is reviewed, and proposes the penalty. A moderator confirms every penalty; appeals go to a person (D87). Acting alone on clear cases is open (Q88). | 7 |
-| AIA-F05 | **Inspection and fixes by Falinks** (D94). After a critique, Falinks proposes concrete fixes (a move or item swap, an illegal set, a spread conversion with STR-F19); the trainer accepts or rejects each one, and only accepted fixes change the team. It offers an inspection when a team enters the COLOSSEUM (LAB-F07) or is attached to a FORUM post (FOR-F03). It warns and proposes, never blocks (D27). | 7 |
-| AIA-F06 | **Metagame report by Noctowl** (D94). Noctowl writes the weekly "metagame of the week" thread (FOR-F13) from ATHENAEUM's data, and a briefing when a new regulation arrives: what changed, what rose and fell, what to watch. Every figure comes from the usage data; Noctowl explains it. | 7 |
-| AIA-F07 | **Battle review by Incineroar** (D94). After a battle, Incineroar goes through the turn history (LAB-F11) and points out the two or three turns that decided it. The turns are found by code, where the estimated win chance (AIA-F03 step 3) swung most; Incineroar explains why. | 7 |
-| AIA-F08 | **Delphox hosts the games** (D94, D143). It words the riddles (QUZ-F04) and the ladder of hints (QUZ-F03), hosts the Grand Quiz (QUZ-F08) and its lifelines, accepts answers written in the player's own words and keeps the score. The correct answer always comes from the data. | 7 |
+| AIA-F05 | **Inspection and fixes by Falinks** (D94). After a critique, Falinks proposes concrete fixes (a move or item swap, an illegal set, a spread conversion with STR-F19); the trainer accepts or rejects each one, and only accepted fixes change the team. It offers an inspection when a team enters the COLOSSEUM (LAB-F07) or is attached to a FORUM post (FOR-F03). It warns and proposes, never blocks (D27). | 6 |
+| AIA-F06 | **Metagame report by Noctowl** (D94). Noctowl writes a briefing in the ATHENAEUM when a new regulation arrives: what changed, what rose and fell, what to watch; with the FORUM (Phase 7, D157), also the weekly "metagame of the week" thread (FOR-F13), from ATHENAEUM's data. Every figure comes from the usage data; Noctowl explains it. | 6 (thread: 7) |
+| AIA-F07 | **Battle review by Incineroar** (D94). After a battle, Incineroar goes through the turn history (LAB-F11) and points out the two or three turns that decided it. The turns are found by code, where the estimated win chance (AIA-F03 step 3) swung most; Incineroar explains why. | 6 |
+| AIA-F08 | **Delphox hosts the games** (D94, D143). It words the riddles (QUZ-F04) and the ladder of hints (QUZ-F03), hosts the Grand Quiz (QUZ-F08) and its lifelines, accepts answers written in the player's own words and keeps the score. The correct answer always comes from the data. | 6 |
 
 ### Turn advisor steps (AIA-F03)
 
@@ -666,32 +666,32 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 7, Delpho
 
 ---
 
-## M9 — Forum · FORUM (`FOR`) · Phase 6
+## M9 — Forum · FORUM (`FOR`) · Phase 7
 
-**Purpose.** The academy's public square: users open topics and others discuss them, like Reddit (R21, D85). What sets it apart is that a post can carry work from the other halls, shown already analysed. Outline: the full specification is written at the start of Phase 6, together with Q84, Q86 and Q87. Presenter: Braviary, the guardian of the square (D89).
+**Purpose.** The academy's public square: users open topics and others discuss them, like Reddit (R21, D85). What sets it apart is that a post can carry work from the other halls, shown already analysed. **The last phase, and optional** (D157): it may stay a design, and nothing in the other halls depends on it. Outline: the full specification is written at the start of Phase 7, together with Q84, Q86, Q87 and Q102. Presenter: Braviary, the guardian of the square (D89).
 
 ### Features
 
 | ID | Feature | Phase |
 | --- | --- | --- |
-| FOR-F01 | **Read** without an account: categories, post lists and threads. | 6 |
-| FOR-F02 | **Open a topic:** a post with a title, text and a category. Needs an account (M6). | 6 |
-| FOR-F03 | **Attachments:** a post can carry one item from another hall: a team (LEGIO, with its analysis), a Pokémon (BIBLIOTHECA), a calculation (ABACUS) or a battle (COLOSSEUM). It is shown as a card that opens the item in its hall. A **CIRCUS replay** can also be attached, as a card with both teams (D142). Every team in a post, attached or in a replay, has "Import into my teams" and "Copy as Showdown text"; a team's game plan is never included (D126). | 6 |
-| FOR-F04 | **Replies**, nested up to 3–4 levels, readable on a phone. | 6 |
-| FOR-F05 | **Votes** up and down on posts and replies. | 6 |
-| FOR-F06 | **Sorting:** topics by Hot, New and Top; replies within a thread by votes ("Best") by default, or New, at each level of nesting (D140). | 6 |
-| FOR-F07 | **Categories:** a few at launch (for example Competitive, Team rating, Questions, Pokédex and lore, General); new ones only when the existing ones are busy. | 6 |
-| FOR-F08 | **Edit and delete** my own posts and replies. | 6 |
-| FOR-F09 | **Report** a post or reply, with a reason. | 6 |
-| FOR-F10 | **Trust levels:** users unlock abilities through good participation (D87). Internal only: never shown as badges, titles or ranks (D97). | 6 |
-| FOR-F11 | **Moderation tools:** review queue, actions with a logged reason, the penalty ladder, appeals (the *provocatio*, D96). | 6 |
-| FOR-F12 | **Automatic filters** that hold suspicious posts for review. | 6 |
-| FOR-F13 | **Seeded threads:** a weekly thread opened automatically (for example the metagame of the week, from ATHENAEUM's data), so the forum never looks empty. A template in Phase 6; from Phase 7 Noctowl writes the metagame thread (AIA-F06, D94). | 6 |
-| FOR-F14 | **Reply notices** on the site when someone answers my post or reply. | 6 |
-| FOR-F15 | **LEX FORI** (D96): the public rules as twelve tablets, *TABULA I* to *TABULA XII*, each with the rule in plain language in both languages. Moderation actions, reports and appeals refer to a tablet by its number. | 6 |
-| FOR-F16 | **ACTA** (D96): the public log of moderation actions, each with the date, the tablet it applies and the reason. Whether it names the user is decided with Q86. | 6 |
-| FOR-F17 | **Polls** (D141): one poll per post, 2–6 options, one choice per account, optional closing date; anonymous totals; results after voting, or at close if the author chooses. | 6 |
-| FOR-F18 | **Event threads** (D142): opened automatically in Competitive when a covered event starts, one per event, in Rillaboom's name, linking to the CIRCUS; a "contains results" warning in the thread and on the CIRCUS's link to it. | 6 |
+| FOR-F01 | **Read** without an account: categories, post lists and threads. | 7 |
+| FOR-F02 | **Open a topic:** a post with a title, text and a category. Needs an account (M6). | 7 |
+| FOR-F03 | **Attachments:** a post can carry one item from another hall: a team (LEGIO, with its analysis), a Pokémon (BIBLIOTHECA), a calculation (ABACUS) or a battle (COLOSSEUM). It is shown as a card that opens the item in its hall. A **CIRCUS replay** can also be attached, as a card with both teams (D142). Every team in a post, attached or in a replay, has "Import into my teams" and "Copy as Showdown text"; a team's game plan is never included (D126). | 7 |
+| FOR-F04 | **Replies**, nested up to 3–4 levels, readable on a phone. | 7 |
+| FOR-F05 | **Votes** up and down on posts and replies. | 7 |
+| FOR-F06 | **Sorting:** topics by Hot, New and Top; replies within a thread by votes ("Best") by default, or New, at each level of nesting (D140). | 7 |
+| FOR-F07 | **Categories:** a few at launch (for example Competitive, Team rating, Questions, Pokédex and lore, General); new ones only when the existing ones are busy. | 7 |
+| FOR-F08 | **Edit and delete** my own posts and replies. | 7 |
+| FOR-F09 | **Report** a post or reply, with a reason. | 7 |
+| FOR-F10 | **Trust levels:** users unlock abilities through good participation (D87). Internal only: never shown as badges, titles or ranks (D97). | 7 |
+| FOR-F11 | **Moderation tools:** review queue, actions with a logged reason, the penalty ladder, appeals (the *provocatio*, D96). | 7 |
+| FOR-F12 | **Automatic filters** that hold suspicious posts for review. | 7 |
+| FOR-F13 | **Seeded threads:** a weekly thread opened automatically (for example the metagame of the week, from ATHENAEUM's data), so the forum never looks empty. A template, or Noctowl's metagame thread (AIA-F06, D94) if the FORUM's specification finds a model to write it (Q8). | 7 |
+| FOR-F14 | **Reply notices** on the site when someone answers my post or reply. | 7 |
+| FOR-F15 | **LEX FORI** (D96): the public rules as twelve tablets, *TABULA I* to *TABULA XII*, each with the rule in plain language in both languages. Moderation actions, reports and appeals refer to a tablet by its number. | 7 |
+| FOR-F16 | **ACTA** (D96): the public log of moderation actions, each with the date, the tablet it applies and the reason. Whether it names the user is decided with Q86. | 7 |
+| FOR-F17 | **Polls** (D141): one poll per post, 2–6 options, one choice per account, optional closing date; anonymous totals; results after voting, or at close if the author chooses. | 7 |
+| FOR-F18 | **Event threads** (D142): opened automatically in Competitive when a covered event starts, one per event, in Rillaboom's name, linking to the CIRCUS; a "contains results" warning in the thread and on the CIRCUS's link to it. | 7 |
 
 ### Rules (D87)
 
@@ -752,7 +752,7 @@ Reads the tournaments file (DAT-F16). Stores a dismissed herald notice, the watc
 
 ### Connections
 
-Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. From Phase 6, each event links to its FORUM thread, with a "contains results" warning (D142). A team left unsaved is remembered on the ATRIUM's wax tablet (SHL-F14, D120). From Phase 7 Rillaboom is also the assistant's voice here (M8, D82).
+Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. Once the FORUM exists (Phase 7), each event links to its FORUM thread, with a "contains results" warning (D142). A team left unsaved is remembered on the ATRIUM's wax tablet (SHL-F14, D120). From Phase 6 Rillaboom is also the assistant's voice here (M8, D82).
 
 ### Acceptance criteria (outline)
 

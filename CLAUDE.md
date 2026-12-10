@@ -6,7 +6,9 @@ Permanent instructions for Claude in this repository. Keep this file short; deta
 
 Pokescientia is a personal, non-commercial, bilingual (Spanish first, English second) Pokémon knowledge
 platform styled as a classical academy of natural science. Competitive play, mainly official doubles (VGC),
-is the main lens. It is also a learning project: Angular i18n, GSAP/PixiJS animation, and later a Go backend.
+is the main lens. Its distinguishing feature is the AI assistant, voiced by the halls' presenters: AI to learn and
+prepare, never to play for the trainer (D158); the Roman academy is only a theme. It is also a learning project:
+Angular i18n, GSAP/PixiJS animation, and later a Go backend.
 
 ## Current phase
 
@@ -121,18 +123,20 @@ when they choose. Small throwaway experiments outside the repository are welcome
   never write battle rules ourselves. Analysis, not recreating the game. Joined to LEGIO (D137): "Test in the
   Colosseum", version or variant choice, restart with the current team, replay the same turns with another variant.
   "Play this match" from ABACUS's board (D138). Battle summary: result and key moments by fixed rules (D139).
-  Practice, not matches (D147): testing mode is the hall; you choose both sides' four; real match mode is Phase 7.
-- AI assistant (D76, D77, Phase 7): its main use is the turn advisor. Code calculates, the AI explains and never
+  Practice, not matches (D147): testing mode is the hall; you choose both sides' four; real match mode is Phase 6.
+- AI assistant (D76, D77, D158, Phase 6, right after accounts): the project's distinguishing feature, a coach that
+  never plays for the trainer or makes them win; its main use is the turn advisor. Code calculates, the AI explains and never
   invents numbers; a predictable tutor, not a perfect opponent. The rival and the advisor share one action scoring.
   Its voice is each hall's presenter, peers that can hand questions to each other (D82; details Q82).
 - Presenters (D84): Arcanine (ATRIUM), Mew (BIBLIOTHECA), Falinks (LEGIO), Metagross (ABACUS), Noctowl (ATHENAEUM),
   Incineroar (COLOSSEUM), Delphox (AENIGMA), Braviary (FORUM, D89: the *aquila* of SPQR, a guardian with moderation as
   its role), Rillaboom (CIRCUS, D105: the herald). Presenters need not be Roman; each fits through lore, personality
   and role. Each has a vivid personality of its own matching its hall, and is shown alive, never as a statue (D91,
-  design §7). In Phase 7 Braviary is the AI face of reporting and moderation; a moderator confirms penalties (D90). A
-  presenter has a responsibility only when it acts, owns a process and would be missed (D94): Falinks inspects and
-  fixes teams, Noctowl writes the metagame report, Incineroar coaches the battle, Delphox hosts the games, Rillaboom
-  announces the big events (from Phase 3, by code); Arcanine, Mew and Metagross only answer, each in its own way.
+  design §7). They carry the assistant: its voice and its jobs (D158). With the FORUM (Phase 7) Braviary is the AI
+  face of reporting and moderation; a moderator confirms penalties (D90). A presenter has a responsibility only when
+  it acts, owns a process and would be missed (D94): Falinks inspects and fixes teams, Noctowl writes the metagame
+  report, Incineroar coaches the battle, Delphox hosts the games, Rillaboom announces the big events (from Phase 3,
+  by code); Arcanine, Mew and Metagross only answer, each in its own way.
 - ATHENAEUM (D106, D107): menu Estrategia / Strategy, route `/strategy`; it teaches as well as showing the metagame.
   Fundamentals pages are written once (mechanics only) with a live part from usage data; roles on usage pages; a
   glossary with `ps-term` tooltips from Phase 1 (M1.10), the rest in Phase 3 (M3.5). No separate learning hall.
@@ -146,16 +150,17 @@ when they choose. Small throwaway experiments outside the repository are welcome
   hosting, standings, brackets, player pages or live game data.
   No winner shown: "Champion" only on a watched final's team (D134); replays by round and players; watched marks,
   undoable (D135); season calendar from the official calendar only, each date with when it was checked (D136).
-- FORUM (D85–D87, Phase 6, after accounts in Phase 5; its future under review, Q101): Reddit-style topics,
+- FORUM (D85–D87, D157, Phase 7, the last phase): optional, it may stay a design; nothing else depends on it.
+  Reddit-style topics,
   nested replies and votes; a post can attach a team, Pokémon, calculation or battle from another hall.
   Moderation in layers: limits by design (no
   private messages or image uploads at launch), entrance limits, trust levels, filters that only hold posts for
   review, reports, public rules with logged actions. Every user looks the same: trust levels are internal, never
   shown (D97). Roman civic framing (D96): rules as the LEX FORI in twelve tablets (real-world politics off-topic),
-  appeals as *provocatio*, the public ACTA log. AENIGMA and AI assistant are Phase 7 (D86). Replies sorted by votes,
+  appeals as *provocatio*, the public ACTA log. Personal mute only is the leaning (Q102). Replies sorted by votes,
   no accepted answer (D140); polls with anonymous totals (D141); event threads with a results warning, CIRCUS
   replays as attachments, every team in a post importable or copyable as Showdown text (D142).
-- AENIGMA (D143–D145, Phase 7): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
+- AENIGMA (D143–D145, Phase 6, after the assistant): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
   date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, Pokémon Wordle, Who's That Pokémon?,
   Grand Quiz. Data is material, never competitive; original games on known formats; scores and streaks local only.
   Voltorb Flip (D146) is built first: the HGSS minigame recreated in its rules only, Unlimited, reset on leaving,

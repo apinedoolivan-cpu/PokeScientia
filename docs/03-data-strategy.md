@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.20 — approved 2026-12-09** · Owner: @Alex
+**Version 1.21 — approved 2026-12-10** · Owner: @Alex
 
 ## Document status
 
-Version 1.20, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.21, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.20, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.21 moves the AI assistant and AENIGMA to Phase 6 and the FORUM to Phase 7 (D157, D158); section 11 no longer calls the assistant deferred.
 - Version 1.20 records Regulation Set M-D as current (section 1) and adds, in section 6, how a new regulation is noticed (D156).
 - Version 1.19 adds, in section 9, how the calculator handles Pokémon, moves, abilities and items outside Champions (D154).
 - Version 1.4 moves the AI assistant to Phase 7 (D86). What users write in the FORUM (Phase 6) is not game data: its storage and legal handling are specified with Phase 6 (Q86).
@@ -244,7 +245,7 @@ Kyogre, Mewtwo, Clefairy, Glacial Lance, Choice Specs and Assault Vest are missi
 | Teams (STR-F01, STR-F14) | IndexedDB, through **Dexie** (Apache-2.0) | Structured, large, asynchronous; Dexie makes it simple |
 | Versions, families and game plans (D124, D126, Phase 2) | IndexedDB, with the teams | Grows with the versions kept; how many is settled when built, after measuring |
 | The current match (D130, Phase 3) | localStorage | Small: the opponent's six and the optional match state, until cleared; a rival saved as a team goes with the teams |
-| AENIGMA's scores, streaks and today's progress (D143, D145, Phase 7) | localStorage | Small; personal, never shared except as a spoiler-free result grid |
+| AENIGMA's scores, streaks and today's progress (D143, D145, Phase 6) | localStorage | Small; personal, never shared except as a spoiler-free result grid |
 | The CIRCUS draft (D120, Phase 3) | localStorage | One small team, temporary: the latest CIRCUS team left unsaved, kept a week, outside the team library and the backup |
 | Marks and their notes (D121, Phase 1) | localStorage | Small: page IDs and short notes; in the full backup from Phase 2 |
 | Watched replays (D135, Phase 3) | localStorage | Small: replay IDs; in the full backup |
@@ -252,9 +253,9 @@ Kyogre, Mewtwo, Clefairy, Glacial Lance, Choice Specs and Assault Vest are missi
 
 **DS-8, approved as D43:** adopt this split, and ask the browser for persistent storage so teams aren't cleared under storage pressure. Backup export (STR-F07) remains the safety net. This closes Q26.
 
-## 11. AI integration (Phase 7)
+## 11. AI integration (Phase 6)
 
-The AI assistant (M8) is deferred (R6); its model source is Q8. The only requirement for now, already in the module spec: analyses and calculations must work without the interface, so the assistant can call them later. The assistant must cite the same data sources listed here.
+The AI assistant (M8) is the project's distinguishing feature (D158), built in Phase 6, right after accounts; its model source is Q8. The only requirement for now, already in the module spec: analyses and calculations must work without the interface, so the assistant can call them later. The assistant must cite the same data sources listed here.
 
 ## 12. Licenses and credits
 

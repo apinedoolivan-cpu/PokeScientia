@@ -1,15 +1,15 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.43 — approved 2026-12-09** · Owner: @Alex
+**Version 1.44 — approved 2026-12-10** · Owner: @Alex
 
 ## Document status
 
-Version 1.43, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.44, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
 - Changes are recorded in the vision's decision log. Later phases are added as new versions of this document.
-- New decisions from this document: **D65–D67** (section 12). Version 1.1 adds the active team and team-centered calculation (D68, D69); version 1.2 adds type tiers and the member coverage view (D71, D72); version 1.3 redefines Phase 4 (D73–D75); version 1.4 adds the action scoring and the turn advisor (D76, D77); version 1.5 adds low-cost accessibility checks (D78); version 1.6 adds the image fallback switch and music (D79, D80); version 1.7 adds Smogon tiers (D81); version 1.8 adds the presenters as the assistant's voice to Phase 6 (D82); version 1.9 adds the competitive section and the VGC usage history (D83); version 1.10 adds the FORUM as Phase 6 and moves the quiz and the AI assistant to Phase 7 (D85–D87); version 1.11 casts Braviary for the FORUM (D89); version 1.12 makes Braviary the voice of moderation in Phase 7 (D90, D91); version 1.13 adds the `/commit-message` skill to M0.1 (D93); version 1.14 adds the presenters' responsibilities to Phase 7 (D94); version 1.15 adds PokéPaste links and the team sheet to Phase 2 (D95); version 1.17 adds low-cost security checks (D98); version 1.18 adds the ARMAMENTARIUM and every item (D99–D101); version 1.19 adds the CIRCUS to Phase 3 (D102–D105).
+- New decisions from this document: **D65–D67** (section 12). Version 1.1 adds the active team and team-centered calculation (D68, D69); version 1.2 adds type tiers and the member coverage view (D71, D72); version 1.3 redefines Phase 4 (D73–D75); version 1.4 adds the action scoring and the turn advisor (D76, D77); version 1.5 adds low-cost accessibility checks (D78); version 1.6 adds the image fallback switch and music (D79, D80); version 1.7 adds Smogon tiers (D81); version 1.8 adds the presenters as the assistant's voice to Phase 6 (D82); version 1.9 adds the competitive section and the VGC usage history (D83); version 1.10 adds the FORUM as Phase 6 and moves the quiz and the AI assistant to Phase 7 (D85–D87); version 1.11 casts Braviary for the FORUM (D89); version 1.12 makes Braviary the voice of moderation in Phase 7 (D90, D91); version 1.13 adds the `/commit-message` skill to M0.1 (D93); version 1.14 adds the presenters' responsibilities to Phase 7 (D94); version 1.15 adds PokéPaste links and the team sheet to Phase 2 (D95); version 1.17 adds low-cost security checks (D98); version 1.18 adds the ARMAMENTARIUM and every item (D99–D101); version 1.19 adds the CIRCUS to Phase 3 (D102–D105); version 1.44 makes the AI assistant and AENIGMA Phase 6 and the FORUM Phase 7, last and optional (D157, D158).
 
 ## 1. Planning principles
 
@@ -49,8 +49,8 @@ A milestone is done when all of these hold:
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 13 | 135–209 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing and the animated stage | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
-| 6 | FORUM | Reddit-style discussion with attachments from the halls; moderation in layers | outline | 90–150 h | `v0.7.0` |
-| 7 | AENIGMA | Quiz, then AI assistant | outline | open | `v0.8.0`+ |
+| 6 | Every hall, AENIGMA | The AI assistant, voiced by the presenters (D158); then AENIGMA's games | outline | open | `v0.7.0`+ |
+| 7 | FORUM | Reddit-style discussion with attachments from the halls; moderation in layers. Last and optional (D157) | outline | 90–150 h | `v0.8.0` |
 
 At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing aid, not a schedule.
 
@@ -420,24 +420,24 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 3. **The animated stage:** PixiJS setup, doubles stage, effect library, animated turns and playback controls with a reduced-motion version (LAB-F01, F02, F04–F06); the optional Three.js exploration (Q63).
 4. **The action scoring** (LAB-F15, D77) as a study aid in testing mode. Shape the standing luck rules (Q99) in the specification.
 
-Real match mode and the rival that plays by itself (LAB-F13, LAB-F14) wait for Phase 7 (D147).
+Real match mode and the rival that plays by itself (LAB-F13, LAB-F14) wait for Phase 6 (D147, D157).
 
 **Phase 5 — Accounts (`v0.6.0`).** Specify accounts and sync first (ACC features, Q6, Q34). Then the OpenAPI contract, the Go service, sign-in, sync of local teams, account deletion, the Account section of Settings (ACC-F06, D112), and hosting for the backend (Q7). The specification settles the account security checklist (Q91, D98).
 
-**Phase 6 — FORUM (`v0.7.0`).** Needs a public deployment. Specify it fully first (FOR features): build or adopt (Q84), the legal requirements and minimum age (Q86), and free CAPTCHA and filter tools (Q87). The presenter is Braviary (D89). Then:
+**Phase 6 — The AI assistant and AENIGMA (`v0.7.0`+).** The project's distinguishing feature (D158), right after accounts: the assistant does not need them, since a user's own AI key stays in their browser (Q8). Specify the assistant first (AIA features, Q8, Q82). Each hall's presenter is the assistant's voice there (D82): a coach that explains and never plays for the trainer. The assistant's primary feature is the turn advisor (AIA-F03, D76), built in its four steps: facts, ranking and win estimates first (no language model needed), explanations last. The presenters' responsibilities come with it (D94): Falinks's inspection and fixes (AIA-F05), Noctowl's regulation briefing in the ATHENAEUM (AIA-F06), Incineroar's battle review (AIA-F07), and Delphox hosting the games (AIA-F08) with its ladder of hints (QUZ-F03), which works without a language model. Real match mode and the rival played by the assistant (LAB-F13, LAB-F14, D147) join the COLOSSEUM. Decide the hint mode (Q90) in the specification. Braviary's moderation waits for the FORUM (Phase 7). Then AENIGMA, specified on its own (QUZ features).
+
+**AENIGMA's games** (D143–D145) are built one at a time, after the assistant, each one or two small milestones, in this order: Voltorb Flip (D146, with the hall and the scores), Wordle (with the shared daily seed, streaks and share grid), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz with its question bank (DAT-F22). The hall opens when the first games are ready. The games depend only on the Phase 1 data, so the owner may build them earlier if wanted.
+
+**Phase 7 — FORUM (`v0.8.0`).** The last phase, and optional: it may stay a design, and nothing in the earlier phases depends on it (D157). Needs a public deployment. Specify it fully first (FOR features): build or adopt (Q84), the legal requirements and minimum age (Q86), free CAPTCHA and filter tools (Q87), and personal mute (Q102). The presenter is Braviary (D89). Then:
 
 1. **Reading:** categories, post lists and threads from the API (FOR-F01, FOR-F06, FOR-F07).
 2. **Writing:** posts, nested replies, editing and deleting (FOR-F02, FOR-F04, FOR-F08), with entrance and rate limits from the first day (D87).
 3. **Attachments** from the other halls, CIRCUS replays included, and importing teams from posts (FOR-F03, D142).
 4. **Votes, trust levels and reply notices** (FOR-F05, FOR-F10, FOR-F14), with replies sorted by votes (D140) and polls (FOR-F17, D141). Trust levels stay internal (D97). Event threads (FOR-F18, D142) join the seeded threads.
-5. **Moderation:** reports, filters, review queue, penalty ladder, appeals, the LEX FORI and the public ACTA (FOR-F09, FOR-F11, FOR-F12, FOR-F15, FOR-F16; D96). Complete **before** the forum opens to the public.
-6. **Launch content:** the first categories and seeded threads (FOR-F13).
+5. **Moderation:** reports, filters, review queue, penalty ladder, appeals, the LEX FORI and the public ACTA (FOR-F09, FOR-F11, FOR-F12, FOR-F15, FOR-F16; D96). Complete **before** the forum opens to the public. In the FORUM the assistant speaks as Braviary and becomes the main way to report and moderate (AIA-F04, D90): it handles reports and proposes actions, a moderator confirms penalties. Whether it may act alone on clear cases is decided once it has run (Q88).
+6. **Launch content:** the first categories and seeded threads (FOR-F13), with Noctowl's metagame thread (AIA-F06) if a model can write it (Q8).
 
-**Phase 7 — AENIGMA and the AI assistant (`v0.8.0`+).** Specify each first (QUZ, AIA features, Q8, Q82). Each hall's presenter is the assistant's voice there (D82). The assistant's primary feature is the turn advisor (AIA-F03, D76), built in its four steps: facts, ranking and win estimates first (no language model needed), explanations last. In the FORUM the assistant speaks as Braviary and becomes the main way to report and moderate (AIA-F04, D90): it handles reports and proposes actions, a moderator confirms penalties. Whether it may act alone on clear cases is decided once it has run (Q88). The other presenters' responsibilities come with it (D94): Falinks's inspection and fixes (AIA-F05), Noctowl's metagame report (AIA-F06, taking over FOR-F13's template), Incineroar's battle review (AIA-F07) and Delphox hosting the games (AIA-F08) with its ladder of hints (QUZ-F03), which works without a language model. Decide the hint mode (Q90) in the specification.
-
-**AENIGMA's games** (D143–D145) are built one at a time, each one or two small milestones, in this order: Voltorb Flip (D146, with the hall and the scores), Wordle (with the shared daily seed, streaks and share grid), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz with its question bank (DAT-F22). The hall opens when the first games are ready. The games depend only on the Phase 1 data, so the owner may build them earlier if wanted.
-
-**Public deployment** is not tied to a phase. When the owner wants the site online, a short milestone decides hosting and address (Q7, Q35) and adds a deployment step to CI, with a Content Security Policy (D98). A natural moment is after Phase 1, when the Pokédex is usable. It must happen before Phase 6: the FORUM only makes sense online (D86).
+**Public deployment** is not tied to a phase. When the owner wants the site online, a short milestone decides hosting and address (Q7, Q35) and adds a deployment step to CI, with a Content Security Policy (D98). A natural moment is after Phase 1, when the Pokédex is usable. It must happen before Phase 7: the FORUM only makes sense online (D86, D157).
 
 ## 10. Recurring work
 
@@ -470,7 +470,7 @@ Before the pipeline exists (M0.9), a new regulation needs no work.
 | Prerendering ~6,600 pages is slow | Long builds | Measured in M0.3 before the Pokédex is built |
 | Design choices keep changing | Rework | Decided at fixed review points (M0.4–M0.7, M1.5); tokens make colors cheap to change |
 | A source changes format, or a regulation adds a mechanic | Pipeline or team builder breaks | Pinned inputs, pipeline validation; mechanics changes become their own milestone |
-| Moderating the FORUM takes over the owner's time | Spam or abuse stays up, or the project turns into policing | Layers that need no moderator come first (D87); moderators recruited from trusted users later; the forum can be switched to read-only |
+| Moderating the FORUM takes over the owner's time | Spam or abuse stays up, or the project turns into policing | Layers that need no moderator come first (D87); moderators recruited from trusted users later; the forum can be switched to read-only, or never built: it is the last phase and optional (D157) |
 | The FORUM looks empty at launch | Visitors leave | Few categories and seeded weekly threads (FOR-F07, FOR-F13) |
 | Keeping the CIRCUS current takes time | Missing or stale events | Only the big events, a few a season; the coverage rule keeps each one complete; the herald reads the dates already in the file (D104, D105) |
 | Long breaks between sessions | Lost context | `docs/progress.md` and this checklist are the memory; every session starts from them |
@@ -494,7 +494,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D106, D107 | The glossary and term tooltips come in Phase 1 (M1.10, before music); the fundamentals pages, roles and glossary page in Phase 3 (M3.5, right after the ATHENAEUM's usage pages, which their live part needs). Later milestones are renumbered: Phase 1 closes with M1.12 (M1.13 since D108), Phase 3 with M3.11. |
 | D108, D109 | The PANTHEON and the category labels are built in Phase 1 (M1.12, about 5–8 h), after the glossary so its category terms can link to it; Phase 1 closes with M1.13 (M1.14 since D111). |
 | D110, D111 | The bookcase and the book components are built once in M1.5 and reused by every book; the HERBARIUM is built in Phase 1 (M1.13, about 4–6 h); Phase 1 closes with M1.14. |
-| D112 | Settings grows with the phases: Preferences and clearing data in M1.11, the full backup in M2.3, the Account section in Phase 5 (ACC-F06), the persona switch in Phase 7 if Q82 adopts it. |
+| D112 | Settings grows with the phases: Preferences and clearing data in M1.11, the full backup in M2.3, the Account section in Phase 5 (ACC-F06), the persona switch in Phase 6 if Q82 adopts it. |
 | D113 | The theme switch is built in M0.6 with a plain sun and moon, and gets its Solrock and Lunatone sprites in M0.7, once the image service exists. |
 | D115 | The builders are built with the ATRIUM in M0.7; at each release the current-phase value is updated, which moves the crew and changes the lines. |
 | D117 | Aegislash's bookend is built with the bookcase in M1.5. |
@@ -508,11 +508,12 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D131–D133 | The learning path and formation pages join M3.5 (about 8–13 h more, mostly writing); past regulations join M3.4 (about 2 h). |
 | D134–D136 | Watched marks, the winner after watching and the season calendar join M3.9 (about 2–3 h more). |
 | D137–D139 | The LEGIO link, "Play this match", replaying with another variant and the battle summary join Phase 4's testing mode; the match record (P7) and saving battles (P8) are parked. |
-| D140–D142 | Reply sorting, polls, event threads, replay attachments and team import join Phase 6's FORUM parts 3 and 4. |
-| D143–D145 | AENIGMA's games in Phase 7, one at a time in the order Wordle, Deduction, Who's That Pokémon?, the riddles, the Grand Quiz; they need only Phase 1 data. |
+| D140–D142 | Reply sorting, polls, event threads, replay attachments and team import join Phase 7's FORUM parts 3 and 4. |
+| D143–D145 | AENIGMA's games in Phase 6, one at a time in the order Wordle, Deduction, Who's That Pokémon?, the riddles, the Grand Quiz; they need only Phase 1 data. |
 | D146 | Voltorb Flip is AENIGMA's first game; it needs no Pokémon data beyond one image, so it can be built at any time. |
-| D147–D149 | Phase 4 loses real match mode and the rule-based rival (to Phase 7); the rival label changes in M3.3b; sample games join the formation pages in M3.5 when the videos are found. |
+| D147–D149 | Phase 4 loses real match mode and the rule-based rival (to Phase 7, now Phase 6 by D157); the rival label changes in M3.3b; sample games join the formation pages in M3.5 when the videos are found. |
 | D151, D152 | The way back is built with the active team (M2.9, about 1–2 h more); tags, filters, search and sort in their own milestone after versions and variants (M2.12b, about 6–9 h); the formation filter joins in Phase 3 with formations (M3.5). |
 | D153 | The field panel is built with the calculator in M3.1 (about 2–3 h more). |
 | D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
+| D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

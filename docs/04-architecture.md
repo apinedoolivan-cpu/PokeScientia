@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.35 — approved 2026-12-09** · Owner: @Alex
+**Version 1.36 — approved 2026-12-10** · Owner: @Alex
 
 ## Document status
 
-Version 1.35, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.36, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -30,7 +30,8 @@ Pokescientia is a **static website**: every page is generated at build time, and
  Only when the user asks: pokepast.es, to read a pasted team link or create a paste (D95).
 
  Phase 5: Go API (backend/) with its OpenAPI contract (api/) for accounts and sync.
- Phase 6: the same API serves the FORUM: posts, replies, votes and moderation (Q84).
+ Phase 6: the AI assistant; the user's own AI key stays in the browser (Q8).
+ Phase 7: the same API serves the FORUM: posts, replies, votes and moderation (Q84).
 ```
 
 ## 2. Repository structure
@@ -85,8 +86,8 @@ frontend/src/app/
     ├── strategy/     ATHENAEUM: usage data and trends, fundamentals, glossary (M4, Phase 3; D106)
     ├── tournaments/  CIRCUS: player, event panel, replays, teams, top players (M10, Phase 3)
     ├── colosseum/    COLOSSEUM: turn-by-turn battle testing and stage (M5, Phase 4)
-    ├── forum/        FORUM: categories, threads, moderation (M9, Phase 6)
-    ├── quiz/         AENIGMA (M7, Phase 7): the games room, one folder per game
+    ├── forum/        FORUM: categories, threads, moderation (M9, Phase 7)
+    ├── quiz/         AENIGMA (M7, Phase 6): the games room, one folder per game
     ├── settings/     Settings: preferences, data, later the account (D112)
     └── about/        About and credits, not-found page
 ```
@@ -225,7 +226,7 @@ Path words are English and identical in both languages (D17). Hall names and Lat
 | `/strategy`, `/strategy/start`, `/strategy/fundamentals/:id`, `/strategy/formations/:id`, `/strategy/glossary` | ATHENAEUM: usage data and trends (past regulations by query parameter), the learning path, fundamentals and formation pages, and the glossary (Phase 3, D106, D107, D131–D133) | Prerendered, every ID |
 | `/tournaments` | CIRCUS: official VGC tournaments (Phase 3) | Prerendered |
 | `/colosseum` | COLOSSEUM: turn-by-turn battle testing and stage (Phase 4) | Prerendered shell |
-| `/forum`, `/forum/:postId` | FORUM: categories and threads (Phase 6) | Shell prerendered; content loaded from the API in the browser |
+| `/forum`, `/forum/:postId` | FORUM: categories and threads (Phase 7) | Shell prerendered; content loaded from the API in the browser |
 | `/quiz` | AENIGMA (later) | Prerendered shell |
 | `/settings` | Settings: preferences, data and, from Phase 5, the account (D112) | Prerendered shell; content from the browser's storage |
 | `/about` | About and credits | Prerendered |
@@ -432,14 +433,14 @@ A failure shows on the commit in GitHub; a failed scheduled run is emailed to th
 
 Guidelines 1–4 also keep the parked fakémon idea (P1) cheap if it's ever reopened.
 
-## 14. Future: backend (Phases 5 and 6)
+## 14. Future: backend (Phases 5 and 7)
 
 Reserved only:
 
 - `backend/`: a Go API for accounts and team sync (D4); framework and database are Q34.
 - `api/openapi.yaml`: the contract; the frontend generates its TypeScript types from it.
 - The frontend keeps working without it (local-first, D3).
-- From Phase 6 the API also serves the FORUM (M9): posts, replies, votes, reports and moderation, under the rules of D87. Whether the forum is built on our own API or adopts an existing open-source forum engine is Q84.
+- From Phase 7 the API also serves the FORUM (M9), the last and optional phase (D157): posts, replies, votes, reports and moderation, under the rules of D87. Whether the forum is built on our own API or adopts an existing open-source forum engine is Q84.
 - Security for accounts, the FORUM and the AI assistant follows D98; its checklist is Q91.
 
 ## 15. Phase 0 setup
@@ -498,7 +499,7 @@ Approved in review on 2026-11-04.
 | — | D57 | Git practices for a solo developer (section 12) and `.gitattributes` with LF line endings; experiment branches optional |
 | — | D79, D80 | `ImageService` with an original fallback and one switch for all official images; `AudioService` for free-licensed music |
 | — | D76, D77 | Action scoring and playouts beside the battle engine wrapper, independent of screens; playouts in a Web Worker (section 4) |
-| — | D85–D87 | FORUM reserved: `halls/forum/`, `/forum` routes whose content comes from the API, and forum data in the backend from Phase 6 (Q84) |
+| — | D85–D87 | FORUM reserved: `halls/forum/`, `/forum` routes whose content comes from the API, and forum data in the backend from Phase 7 (Q84, D157) |
 | — | D68, D69 | Active team as shared state in `core/` (`ActiveTeamService`), its ID kept in preferences; calculations opened from other halls through `/calculator` query parameters (section 3) |
 | — | D98 | Low-cost security: imported text never rendered as HTML (guideline 10), `npm audit` in CI, a Content Security Policy at deployment; account checklist in Q91 (section 14) |
 | — | D99–D101 | Every item from PokéAPI, battle items completed from Showdown with their current-game availability (pipeline step 5); `/items` pages for every item, about 3,400 more prerendered pages (section 7) |
@@ -524,6 +525,7 @@ Approved in review on 2026-11-04.
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
 | — | D155, D156 | Backup import as a parse-validate-then-replace step in `core/`, one transaction, older formats migrated, sample files per version in the tests; the regulation file gains its end date, compared with today's date in the browser (never at build time); a scheduled GitHub Actions workflow for the weekly regulation check |
+| — | D157, D158 | Phase 6 is the AI assistant and AENIGMA, Phase 7 the FORUM (last, optional); nothing in the structure changes: `halls/forum/` stays reserved, and the assistant still calls analyses, calculations and the action scoring without the user interface |
 | — | D150 | Competitive filters as pure functions in `domain/`, used by LEGIO's picker; an analysis opens the picker with a filter value, never a computed suggestion |
 | — | D147–D149 | Real match mode and the rule-based rival leave Phase 4's code; the action scoring stays in `domain/` for testing mode; one rival like the active team (`isRival`, a fixed copy when the team had versions); formation pages read a hand-written list of sample games per formation |
 

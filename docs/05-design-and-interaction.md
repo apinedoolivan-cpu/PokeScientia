@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.40 — approved 2026-12-09** · Owner: @Alex
+**Version 1.41 — approved 2026-12-10** · Owner: @Alex
 
 ## Document status
 
-Version 1.40, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.41, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -59,8 +59,8 @@ Greek learning appears as **content, not as a second style**. Rome preserved and
 | Estrategia | Strategy | **ATHENAEUM** | How competitive play works and what is used: fundamentals, glossary, common sets, partners, trends | Strategy and knowledge | M4 | 3 | `/strategy` |
 | Torneos | Tournaments | **CIRCUS** | Watch the big official VGC tournaments, with both teams beside each game, and the season's best players | Spectacle | M10 | 3 | `/tournaments` |
 | Coliseo | Colosseum | **COLOSSEUM** | Turn-by-turn doubles battle testing, with an animated stage | Strategy and spectacle | M5 | 4 | `/colosseum` |
-| Foro | Forum | **FORUM** | The public square: open a topic and discuss it, with teams, calculations and battles attached | Community | M9 | 6 | `/forum` |
-| Quiz | Quiz | **AENIGMA** | Riddles and challenges | Knowledge | M7 | 7 | `/quiz` |
+| Foro | Forum | **FORUM** | The public square: open a topic and discuss it, with teams, calculations and battles attached | Community | M9 | 7 | `/forum` |
+| Quiz | Quiz | **AENIGMA** | Riddles and challenges | Knowledge | M7 | 6 | `/quiz` |
 
 Strategy and information get more halls than spectacle, on purpose: battles are one part of the academy, not its center. The FORUM is the one community hall (D85): the Roman forum was where citizens met and argued, so the name says what the hall does in both languages. *Forum* is the Latin word; *foro* is its Spanish descendant. The CIRCUS is the spectacle of other people's battles (D102): the Circus Maximus held Rome's chariot races, a different building and show from the Colosseum's gladiators, so the COLOSSEUM is where you fight and the CIRCUS is where you watch the champions. *Circus* appears only as the inscription, with the racetrack in its imagery; the menu says Torneos / Tournaments (D59).
 
@@ -191,12 +191,12 @@ The same frame in every hall: the presenter stands **under a Roman arch**, on a 
 
 - **Phase 0–2 (D14):** the presenter appears in the hall header with a short introduction (one or two sentences). The introduction can be dismissed and stays dismissed.
 - **Later:** an optional **companion** mode (a small portrait in a corner offering tips, which can be hidden) may be added. Not in the MVP.
-- **Phase 7 (D82):** each presenter becomes the AI assistant's voice in its hall, as the hall's *genius loci*, and can hand a question to another presenter. All presenters are peers. The companion mode is a natural way to reach it; details are open (Q82).
+- **Phase 6 (D82, D158):** each presenter becomes the AI assistant's voice in its hall, the project's distinguishing feature, as the hall's *genius loci*, and can hand a question to another presenter. All presenters are peers. The companion mode is a natural way to reach it; details are open (Q82).
 - **Image treatment (Proposal DP-4):** official artwork in **original color** by default. A duotone or "statue" treatment of presenters is ruled out (D91): they will speak for the assistant, so they look alive.
 
 ### Cast (D84)
 
-Four rules (D82, D84, D91, D94): a presenter's **lore or a clear symbol must tell what its hall does**, so it is believable as that hall's teacher; it has **a clear personality that matches that function**; that personality is **vivid and its own**, so that in Phase 7 talking to the assistant feels like talking to that presenter; and it has **a responsibility only when it does a real job** that passes the three tests below. Presenters are shown alive, in original color. The personality sets the tone of its introductions and, in Phase 7, of its assistant voice; it never changes facts or numbers (D76). Each voice is an original academy role, not an imitation of the Pokémon's official personality (Q82). Any presenter may be swapped before its hall is built.
+Four rules (D82, D84, D91, D94): a presenter's **lore or a clear symbol must tell what its hall does**, so it is believable as that hall's teacher; it has **a clear personality that matches that function**; that personality is **vivid and its own**, so that in Phase 6 talking to the assistant feels like talking to that presenter; and it has **a responsibility only when it does a real job** that passes the three tests below. Presenters are shown alive, in original color. The personality sets the tone of its introductions and, in Phase 6, of its assistant voice; it never changes facts or numbers (D76). Each voice is an original academy role, not an imitation of the Pokémon's official personality (Q82). Any presenter may be swapped before its hall is built.
 
 **Presenters are not meant to be Roman** (D105): no Pokémon is. Each fits through its lore, personality and role in the hall; a Roman link (Arcanine's *cave canem*, Braviary's *aquila*, Rillaboom's *praeco*) is a bonus, never a requirement.
 
@@ -224,7 +224,7 @@ Every presenter has a **personality**. A presenter has a **responsibility** only
 2. **It owns a process:** it does the work at its own moment (every report, every week, every turn, every round), not only when asked.
 3. **Without it, something stops happening:** removing the presenter leaves part of the academy with no one doing it. Removing only its answers leaves the hall working.
 
-Like every voice, a responsibility follows D76: code produces every fact and number; the presenter decides how to say it and, where allowed, proposes actions. Responsibilities arrive with the assistant in Phase 7 unless stated otherwise. Future presenters are cast with the same test.
+Like every voice, a responsibility follows D76: code produces every fact and number; the presenter decides how to say it and, where allowed, proposes actions. Responsibilities arrive with the assistant in Phase 6 unless stated otherwise; Braviary's arrives with the FORUM in Phase 7 (D157). Future presenters are cast with the same test.
 
 | Presenter | Personality | Responsibility | Way of answering (not a responsibility) |
 | --- | --- | --- | --- |
@@ -232,7 +232,7 @@ Like every voice, a responsibility follows D76: code produces every fact and num
 | **Mew** (BIBLIOTHECA) | The naturalist who has met them all. Curious, playful and easily delighted; treats every species as a favorite, the obscure ones included, and always has one odd detail to share ("Did you know…?"). Wanders into trivia but always lands on the fact. Refuses to say which Pokémon is "best" and sends you to Noctowl | **None.** Its hall is pure knowledge | Tells the origin and inspiration of a Pokémon |
 | **Falinks** (LEGIO) | The drill sergeant, a squad of six. Short, clipped orders, and it speaks as "we". Reports as an inspection: "Formation: … Weak flank: … Orders: …". Blunt about the team, never about the trainer. A well-covered team earns a salute, rare and meant | **Inspecting and fixing formations:** team critique (AIA-F01) plus proposed fixes the trainer accepts or rejects one by one, and an inspection offered when a team enters the COLOSSEUM or is attached to a FORUM post (AIA-F05). It warns and proposes; it never blocks (D27) | — |
 | **Metagross** (ABACUS) | The reckoner. Calm, exact, never in a hurry. States its assumptions before its result ("Assuming Adamant, 32 SP in Attack…"), never rounds without saying so, and replaces "probably" with a percentage. Not cold, only precise; closes a result with one word: "Calculated." | **None.** Its hall is answered by the calculator itself | Sets up a calculation from a plain question ("Does my Flutter Mane knock out Incineroar in the sun?") and opens ABACUS with it loaded, assumptions shown |
-| **Noctowl** (ATHENAEUM) | The night strategist. Measured and patient; pauses before answering, sets out options ("Two paths…") and explains why one wins. Unlike Metagross, at ease with uncertainty: the metagame is likelihoods, not certainties. Remembers how past regulations went and likes to point out patterns. Also the patient teacher (D106): no question is too basic, it answers a beginner as seriously as an expert, and points to the right fundamentals page | **The metagame report:** writes the weekly "metagame of the week" thread in the FORUM (FOR-F13; a template in Phase 6, Noctowl's voice from Phase 7) and a briefing when a new regulation arrives (AIA-F06) | — |
+| **Noctowl** (ATHENAEUM) | The night strategist. Measured and patient; pauses before answering, sets out options ("Two paths…") and explains why one wins. Unlike Metagross, at ease with uncertainty: the metagame is likelihoods, not certainties. Remembers how past regulations went and likes to point out patterns. Also the patient teacher (D106): no question is too basic, it answers a beginner as seriously as an expert, and points to the right fundamentals page | **The metagame report:** writes a briefing in the ATHENAEUM when a new regulation arrives (AIA-F06) and, with the FORUM (Phase 7), the weekly "metagame of the week" thread (FOR-F13) | — |
 | **Incineroar** (COLOSSEUM) | The showman in your corner. Loud and theatrical while a battle plays: narrates big plays, hypes a good read, loves a comeback. Between turns it drops the act and gives straight advice like a coach. Owns mistakes ("That one's on us") and never sugarcoats a losing position | **Coaching the battle:** the turn advisor (AIA-F03, D76) and a review after each battle that points out the two or three turns that decided it (AIA-F07) | — |
 | **Rillaboom** (CIRCUS) | The herald of the games. Warm, rhythmic and generous with praise; opens every event with a drum roll, builds the tension before a final and celebrates the winner, whoever it is. Never takes sides: it respects whoever performs best, as its troop follows its best drummer. Gentle off the stage, values harmony, and loves telling you which match not to miss | **Announcing the big events** (CIR-F07, D105), from Phase 3 and by code, without the assistant: its door at the ATRIUM shows the next or current event and when it airs, and while one is live a small notice appears in every hall | — |
 | **Braviary** (FORUM) | A proud, brave standard-bearer and the guardian of the square. Welcomes newcomers loudly, raises the best discussions high, and as a bird of prey swoops on abusive posts. Moderation first, messages second | **Reporting and moderation** (AIA-F04, D90): handles every report, may hide a post while it is reviewed, proposes the penalty; a moderator confirms | — |
@@ -244,7 +244,7 @@ The daily riddle is now one of AENIGMA's daily puzzles (D143). Idea kept open: a
 
 - **The eagle of the people, not of war.** The *aquila* led the legions, but its standard also bore SPQR. In the FORUM it stands for the community the hall exists for, so it does not compete with LEGIO's Falinks: LEGIO forms the team, the eagle is the standard everyone gathers under.
 - **The American look.** Braviary is a bald eagle in red, white and blue. The answer is the framing: the idea of an eagle as a state's emblem comes from Rome's *aquila*, so a national eagle is Rome's symbol reused; it is shown alive, in its own colors, like every presenter (D91).
-- **The voice of moderation (Phase 7, D90).** When the assistant arrives, Braviary is the main way to report a post and to moderate. Users report by talking to it; it reads the post against the rules, says what it will do and why, may hide the post while it is reviewed, and proposes the penalty, which a moderator confirms. Its brave, protective temper suits the job: firm with abuse, warm with the people it guards.
+- **The voice of moderation (Phase 7, D90).** With the FORUM, Braviary is the main way to report a post and to moderate. Users report by talking to it; it reads the post against the rules, says what it will do and why, may hide the post while it is reviewed, and proposes the penalty, which a moderator confirms. Its brave, protective temper suits the job: firm with abuse, warm with the people it guards.
 - **Forum lore for its introductions** (texts present these as the academy's stories):
   - **Pliny's phoenix.** The *Natural History* reports a phoenix brought to Rome under Claudius in 47 CE and shown in the Comitium, the forum's place of assembly, which Pliny judged a fake: Rome's first viral hoax, and a good opening for the rules on false information.
   - **Pliny's pigeons.** During the siege of Mutina, Decimus Brutus sent letters tied to pigeons' feet (*Natural History*, book X): messages carried by air, fitting for reply notices.
@@ -496,8 +496,8 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | COLOSSEUM design | Phase 4 specification | Includes Three.js exploration (Q63); the setup's version or variant choice and "Restart with the current team" (D137); comparing two variants' branches turn by turn (D137); the battle summary at the end, result first, then the key moments as plain lines (D139) |
 | CIRCUS design | M3.9 | The player area, the team lists beside it, the replay row with round, players and watched marks («Visto» / "Watched", undoable), the "Champion" label after a watched final (D134), the season calendar with «comprobado el [fecha]» (D136), Rillaboom's frame and the herald's notice; the racetrack imagery |
 | ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page; the learning path's start, lesson navigation and read marks (D131); formation pages (D132); the past-regulations selector (D133). The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
-| FORUM design | Phase 6 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
-| Companion presenters | After the MVP | Optional; in Phase 7 a way to reach the assistant (D82, Q82) |
+| FORUM design | Phase 7 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
+| Companion presenters | After the MVP | Optional; in Phase 6 a way to reach the assistant (D82, Q82) |
 
 ## 15. Decisions and proposals
 
@@ -517,7 +517,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 
 | ID | Decision |
 | --- | --- |
-| D82 | Each hall's presenter is the AI assistant's voice in that hall (its *genius loci*); presenters are peers and can hand questions to each other. Details in Q82 (Phase 7). Supersedes the separate assistant figure (Q74). |
+| D82 | Each hall's presenter is the AI assistant's voice in that hall (its *genius loci*); presenters are peers and can hand questions to each other. Details in Q82 (Phase 6). Supersedes the separate assistant figure (Q74). |
 
 ### Approved (2026-11-16)
 
@@ -603,6 +603,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D152 | The library's toolbar, rows with tags and warnings, and «Gestionar etiquetas» (section 9). |
 | D150 | LEGIO's competitive filters in the picker, opened from the analyses with «Buscar» (section 9). |
 | D153 | ABACUS in three columns with the field in the middle; paired toggles, the short list and «Más (n)»; panels below (section 9). |
+| D157, D158 | The AI assistant is the project's distinguishing feature and comes in Phase 6, so the presenters' personalities and voices (section 7) are its voice; the FORUM's design waits for Phase 7, last and optional. |
 
 ### Proposals awaiting approval
 

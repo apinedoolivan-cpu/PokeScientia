@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-10 · The AI assistant before the FORUM (D157, D158)
+
+- **Done:**
+  - Checked that `main` is at `51d9167`, and built from it.
+  - Settled Q101. D157: the FORUM stays as specified but becomes the last phase (Phase 7) and optional: it may stay a design, and nothing earlier depends on it. It is the only hall that makes the project responsible for other people, and it is worth something only if a community turns up; designing it is already the enjoyment. Braviary's moderation and the FORUM's metagame thread move with it; accounts stay Phase 5 (team sync, the Go backend); public deployment has no deadline but must come before Phase 7. Personal mute stays the leaning, now Q102.
+  - D158: the AI assistant is the project's distinguishing feature. Pokédexes, calculators and team builders already exist, and the Roman theme is only a theme; AI used to learn and to prepare, a coach that never plays for the trainer or makes them win, carried by the presenters' voices and jobs, is what makes the project its own. Phase 6: the assistant first, then AENIGMA's games. R6 revised; the vision, goals and differentiating features updated. Noctowl's regulation briefing now lives in the ATHENAEUM (AIA-F06), so the responsibility stands without the FORUM.
+  - Docs updated: vision v1.59, decision map, modules v1.47, data strategy v1.21, architecture v1.36, design v1.41, roadmap v1.44, CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** the vision's Phase 4 summary still mentions a real match mode against a simple rival, which D147 moved out of Phase 4; fix when convenient. Whether the FORUM's seeded and event threads can be written by the assistant depends on a model the server can use (Q8), settled in the FORUM's specification.
+
+---
+
 ## 2026-12-09 · Backups replace; noticing a new regulation (D155, D156)
 
 - **Done:**
