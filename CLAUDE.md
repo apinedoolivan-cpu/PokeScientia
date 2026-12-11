@@ -91,13 +91,14 @@ when they choose. Small throwaway experiments outside the repository are welcome
   («En construcción» ready-made), filters by tag, Pokémon, format and warnings, search, sort, warning count per team.
 - ABACUS (D127–D129): the spread optimizer works on one Pokémon against benchmarks, each with its own opponent;
   smallest spread by exhaustive search, nature chosen unless fixed; shows what is met and what is missing, never drops
-  one. Members keep their spread's reasons. "Copy result" gives the standard result line; no calculation links.
-  Layout (D153): attacker left, defender right, the field in the middle (whole field on top, one-side effects as
-  paired toggles); a short list always visible, «Más (n)» for the rest; the sides' Ruin abilities and auras set
-  themselves; panels below the calculator.
-  Match board (D130): active team against an opponent's six (quick fields, pasted text or a saved team), assumed
-  values labelled, 6×6 board under one second, one field bar, optional match state. One rival (D148): at most one team,
-  loaded by default in the match board and the COLOSSEUM; a fixed copy, no versions or variants.
+  one. Members keep their spread's reasons. "Copy result" gives the standard result line; no calculation links. Layout
+  (D153): attacker left, defender right, the field in the middle (whole field on top, one-side effects as paired
+  toggles); a short list always visible, «Más (n)» for the rest; the sides' Ruin abilities and auras set themselves;
+  panels below the calculator. Match board (D130): active team against an opponent's six (quick fields, pasted text or
+  a saved team), assumed values labelled, 6×6 board under one second, one field bar, optional match state. Matchup
+  summary (D159, CMP-F27): speed order of both teams, quick knockouts, each side's tools, what the team can't answer;
+  facts only, by code. One rival (D148): at most one team, loaded by default in the match board and the COLOSSEUM; a
+  fixed copy, no versions or variants.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup
@@ -135,8 +136,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   design §7). They carry the assistant: its voice and its jobs (D158). With the FORUM (Phase 7) Braviary is the AI
   face of reporting and moderation; a moderator confirms penalties (D90). A presenter has a responsibility only when
   it acts, owns a process and would be missed (D94): Falinks inspects and fixes teams, Noctowl writes the metagame
-  report, Incineroar coaches the battle, Delphox hosts the games, Rillaboom announces the big events (from Phase 3,
-  by code); Arcanine, Mew and Metagross only answer, each in its own way.
+  report and the matchup briefing for the rival (D159, AIA-F09, in the ATHENAEUM, from the match board), Incineroar
+  coaches the battle, Delphox hosts the games, Rillaboom announces the big events (from Phase 3, by code); Arcanine,
+  Mew and Metagross only answer, each in its own way.
 - ATHENAEUM (D106, D107): menu Estrategia / Strategy, route `/strategy`; it teaches as well as showing the metagame.
   Fundamentals pages are written once (mechanics only) with a live part from usage data; roles on usage pages; a
   glossary with `ps-term` tooltips from Phase 1 (M1.10), the rest in Phase 3 (M3.5). No separate learning hall.

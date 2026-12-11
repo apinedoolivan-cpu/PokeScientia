@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-11 · Matchup analysis (D159)
+
+- **Done:**
+  - Checked that `main` is at `3e3dafc`, and built from it.
+  - Talked through the battle stage's technology: Angular is not the battle engine; `@pkmn/sim` is the only engine with Champions and doubles (`@pkmn/engine` covers only early generations, poke-engine only singles), so nothing changes. The open choice is how the stage is drawn (PixiJS or DOM with GSAP), for the Phase 4 specification.
+  - Settled the owner's idea of a matchup analyzer. D159: two layers. The matchup summary on ABACUS's match board, by code, in Phase 3 (CMP-F27, M3.3c): speed order of both teams, quick knockouts, each side's doubles tools, what the team can't answer. Noctowl's matchup briefing in the ATHENAEUM, in Phase 6 (AIA-F09): leads, what to protect, win conditions, dangerous turns, each point linked to its calculation; options, never a pick of four. Built from the match board, not the COLOSSEUM, whose battles are optional evidence. Noctowl writes it for the rival as a responsibility (extends D94). New U31.
+  - Docs updated: vision v1.61, modules v1.48, design v1.42, roadmap v1.45, CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** the ATHENAEUM's role is now "where the trainer studies and prepares": against the whole regulation (AIA-F06) and against one opponent (AIA-F09).
+
+---
+
 ## 2026-12-11 · Battle engine spike (Q75)
 
 - **Done:**
