@@ -6,6 +6,20 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-11 · Your Pokémon and Delphox's reading (D160, D161)
+
+- **Done:**
+  - Checked that `main` is at `a27c020`, and built from it.
+  - Talked through the owner's idea of Pokémon Mystery Dungeon portraits as avatars, chosen through a personality quiz. Checked PMDCollab's SpriteCollab (commit `aea4a61`): every species has at least a Normal portrait, 716 the full set of expressions; 40×40; submitted portraits CC BY-NC 4.0 with per-artist credits, the games' own portraits fan content (D79). No open quiz covering every Pokémon was found.
+  - D160: «Tu Pokémon», a PMD portrait as the avatar, never an upload; every Pokémon (Legendary, Mythical, Ultra Beast and Paradox included), form, shiny and expression; chosen freely, never earned (D97); a plain picker in Settings from Phase 1 (SHL-F15, DAT-F23, M1.11); linked from SpriteCollab and credited, behind the image switch (X-15). Revises the FORUM's exclusion of custom avatars.
+  - D161: Delphox's reading in AENIGMA (QUZ-F11, DAT-F24): about eight questions in her voice; every Pokémon ranked by code from the answers' points (nature by stat shape, type, PokéAPI colour and shape); the nature and its battle effect explained; three suggestions, never imposed; answers never stored. A throwaway spike outside the repository (63,000 answer profiles, rough weights) reached 837 Pokémon as the top result and 1,009 of 1,025 in the top three; a test will require every Pokémon reachable. Built first in AENIGMA, then Voltorb Flip (revises D146's order). New U32.
+  - Opened Q103: presenters speaking through their own PMD portraits in a chat, in PMD's dialogue style; the owner likes it but wants to see it executed first.
+  - Docs updated: vision v1.62, decision map, modules v1.49, data strategy v1.23, architecture v1.37, design v1.43, roadmap v1.46, CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+- **Notes:** before M1.11, check the two Special expression slots in SpriteCollab (their use varies by Pokémon) and decide whether the picker offers them; the form map in `pipeline/manual/` is written then.
+
+---
+
 ## 2026-12-11 · Matchup analysis (D159)
 
 - **Done:**

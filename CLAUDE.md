@@ -53,7 +53,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   (`@pkmn`) is master for mechanics; PokéAPI raw files for names, descriptions and encyclopedic data; one master
   per field. Public IDs are PokéAPI-style (`ninetales-alola`). Missing Spanish comes from an overrides file, else
   English, marked. Images are linked from PokéAPI's sprite repo, pinned to a commit; never stored, never from
-  Showdown's sprite server.
+  Showdown's sprite server. Users' avatars: PMDCollab's SpriteCollab portraits, linked the same way (D160).
 - Current game (D35): Pokémon Champions; the current regulation is set in one regulation file. Teams choose
   Stat Points (default) or EVs/IVs (D38); damage always uses Champions mechanics via `@smogon/calc` (D42).
   Stat formulas are our own code, tested against `@smogon/calc`. One rulebook (D154): only two formats, Free and
@@ -165,8 +165,13 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - AENIGMA (D143–D145, Phase 6, after the assistant): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
   date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, Pokémon Wordle, Who's That Pokémon?,
   Grand Quiz. Data is material, never competitive; original games on known formats; scores and streaks local only.
-  Voltorb Flip (D146) is built first: the HGSS minigame recreated in its rules only, Unlimited, reset on leaving,
-  coins only a score, Delphox explains but never solves, Hisuian Voltorb on a Roman wooden board.
+  Delphox's reading (D161) is built first: about eight questions in her voice, scored by code over every Pokémon
+  (nature by stat shape, type, colour, shape), three suggestions, never imposed, answers never stored. Then Voltorb
+  Flip (D146): the HGSS minigame recreated in its rules only, Unlimited, reset on leaving, coins only a score, Delphox
+  explains but never solves, Hisuian Voltorb on a Roman wooden board.
+- Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
+  shiny and expression, chosen freely in Settings, never earned (D97); shown in the account menu (Phase 5), beside
+  the user's messages to presenters (Phase 6) and posts (Phase 7). Presenters as PMD portraits in chat: open (Q103).
 - UI (D19, D20): light and dark themes on design tokens; WCAG 2.2 AA; always honor `prefers-reduced-motion`.
 - Identity (D58–D64): a Roman academy. Menu labels are plain words (Inicio, Pokédex, Equipos, Calculadora,
   Estrategia, Torneos, Coliseo, Foro, Quiz); halls carry Latin inscriptions (ATRIUM, BIBLIOTHECA, LEGIO, ABACUS,

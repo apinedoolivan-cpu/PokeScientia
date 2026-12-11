@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.36 — approved 2026-12-10** · Owner: @Alex
+**Version 1.37 — approved 2026-12-11** · Owner: @Alex
 
 ## Document status
 
-Version 1.36, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.37, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -422,7 +422,7 @@ A failure shows on the commit in GitHub; a failed scheduled run is emailed to th
 1. **Types and type chart come from data.** Never hardcode the 18 types.
 2. **IDs are opaque text.** Never assume an ID contains a Pokédex number.
 3. **Components receive data as inputs.** Entry sections don't look things up by number themselves.
-4. **Image URLs come from data**, never built from a pattern in components (D40). Components ask an `ImageService` in `core/` for a Pokémon's image; it returns the official URL or the original fallback, depending on one setting (X-15, D79).
+4. **Image URLs come from data**, never built from a pattern in components (D40). Components ask an `ImageService` in `core/` for a Pokémon's image; it returns the official URL or the original fallback, depending on one setting (X-15, D79). The users' Pokémon Mystery Dungeon portraits (D160) go through the same service, from the portrait index (DAT-F23) and SpriteCollab's pinned commit.
 - **Music** (SHL-F09, D80): an `AudioService` in `core/` plays free-licensed tracks from `frontend/public/audio/`, loaded only when played; volume and on/off are stored with the other preferences.
 5. **No hardcoded format rules.** Level, clauses and legality come from `regulation.json` (R17).
 6. **Every visible text is translatable** (`i18n` or `$localize`); no concatenated sentences.

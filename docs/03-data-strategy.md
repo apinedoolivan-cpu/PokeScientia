@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.22 — approved 2026-12-11** · Owner: @Alex
+**Version 1.23 — approved 2026-12-11** · Owner: @Alex
 
 ## Document status
 
-Version 1.22, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.23, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.22, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.23 adds the Pokémon Mystery Dungeon portraits for the users' avatars (D160), in section 20, with their credits (section 12) and the avatar choice in browser storage (section 10); and Delphox's reading (D161), scored from base stats, types and PokéAPI's colour and shape, with its question pool among our own texts (section 16).
 - Version 1.22 corrects section 9: the COLOSSEUM's engine needs no generation 9 fallback, since the Champions mod inherits it (engine spike, Q75).
 - Version 1.21 moves the AI assistant and AENIGMA to Phase 6 and the FORUM to Phase 7 (D157, D158); section 11 no longer calls the assistant deferred.
 - Version 1.20 records Regulation Set M-D as current (section 1) and adds, in section 6, how a new regulation is noticed (D156).
@@ -35,6 +36,7 @@ Version 1.22, approved. Defines where every piece of data comes from, under whic
 | Images | PokéAPI sprites repository, linked through `raw.githubusercontent.com` | Images © The Pokémon Company; repository CC0 | D40 |
 | Usage statistics (Phase 3) | Smogon's monthly statistics for Showdown's Champions VGC ladder | Aggregated stats: public domain | D41 |
 | Damage calculator (Phase 3) | `@smogon/calc` as the engine; our own calculator experience on top | MIT | D42 |
+| Users' avatars (Phase 1) | PMDCollab's SpriteCollab repository (Pokémon Mystery Dungeon portraits), linked through `raw.githubusercontent.com` | Fan-made portraits CC BY-NC 4.0, credited per artist; the games' own portraits © their owners | D160 |
 | Browser storage (Phase 2) | localStorage for preferences, IndexedDB through Dexie for teams | Dexie: Apache-2.0 | D43 |
 | Official VGC tournaments (Phase 3): events, team lists, top players, videos | Hand-curated from official results (Play! Pokémon, RK9), cross-checked with community sources; videos embedded from Pokémon's official YouTube channel | Facts, credited; videos under YouTube's terms, never copied | D104 |
 
@@ -242,7 +244,7 @@ Kyogre, Mewtwo, Clefairy, Glacial Lance, Choice Specs and Assault Vest are missi
 
 | Data | Storage | Why |
 | --- | --- | --- |
-| Language, theme, dismissed presenters | localStorage | Tiny values, read on startup |
+| Language, theme, dismissed presenters, the avatar choice (D160) | localStorage | Tiny values, read on startup; the avatar choice is in the full backup |
 | Teams (STR-F01, STR-F14) | IndexedDB, through **Dexie** (Apache-2.0) | Structured, large, asynchronous; Dexie makes it simple |
 | Versions, families and game plans (D124, D126, Phase 2) | IndexedDB, with the teams | Grows with the versions kept; how many is settled when built, after measuring |
 | The current match (D130, Phase 3) | localStorage | Small: the opponent's six and the optional match state, until cleared; a rival saved as a team goes with the teams |
@@ -274,6 +276,7 @@ The About page (SHL-F06) credits:
 | PokéPaste (service used to import and export team links, D95) | Source code BSD-style; pastes are their authors' | PokéPaste, by Felix Friedlander |
 | Official results, team lists and Championship Points (D104) | Facts; no license published | Play! Pokémon (The Pokémon Company International); RK9 |
 | Tournament videos, through YouTube's embedded player (D104) | YouTube API Services Terms; videos are their owner's | The Pokémon Company, on YouTube |
+| Pokémon Mystery Dungeon portraits (D160) | Fan-made portraits CC BY-NC 4.0; the games' own portraits © Spike Chunsoft and The Pokémon Company | PMDCollab's SpriteCollab and every artist named in its credit files, per portrait; Spike Chunsoft |
 
 Plus the unofficial fan-project disclaimer (README, Constraints).
 
@@ -336,7 +339,7 @@ The CIRCUS (M10) shows the big official VGC events. No source offers them as ope
 
 ## 16. Our own texts (Phases 1 and 3, D107)
 
-The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125, with the written part of their ATHENAEUM pages, D132), plus the learning path's beginner pages (D131) and the Grand Quiz's question bank (DAT-F22, D144), are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
+The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125, with the written part of their ATHENAEUM pages, D132), plus the learning path's beginner pages (D131) the Grand Quiz's question bank (DAT-F22, D144) and Delphox's questions for the reading (DAT-F24, D161), are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
 
 - **No translation from sources** (D2 is about game data): both languages are written, and the pipeline rejects a term or text missing either.
 - **What they may say:** mechanics only. Anything that changes with the regulation (who is popular, what is legal) is read from the usage and regulation data at build time, never written into the text, so a new regulation needs no rewriting.
@@ -354,6 +357,21 @@ PokéAPI (CC BY-SA 4.0 for its data, like the rest) has a berry resource beside 
 ## 19. Revealed Pokémon (D118)
 
 Before a new generation releases, its officially revealed Pokémon are **Pokédex records like any other** (DAT-F01), with the status *revealed* and only the fields that were shown (names, types, artwork, a short description); every other field is empty and shown as pending. At release, the sources' updates fill the records and the status is removed: nothing is copied or moved. Showdown and PokéAPI add a generation only around its release, so before then the data must come from somewhere else; the likely way is a hand-written file in `pipeline/manual/` with a link to the official source for every fact, as for the CIRCUS (section 15). Not decided (Q96). Official reveals only: never leaks or datamined data.
+
+## 20. Pokémon Mystery Dungeon portraits (Phase 1, D160)
+
+The users' avatars come from **PMDCollab's SpriteCollab repository** on GitHub, the community collection behind the PMD portrait sites (its viewer is `portraits.pmdcollab.org`). Checked on 2026-12-11 at commit `aea4a61`:
+
+- **Coverage:** all 1,025 species have at least a Normal portrait; 716 have the full set of expressions, 309 are marked unfinished. Forms, shiny versions and female variants have their own folders.
+- **Format:** 40×40 PNG, up to 18 named expressions (Normal, Happy, Pain, Angry, Worried, Sad, Crying, Shouting, Teary-Eyed, Determined, Joyous, Inspired, Surprised, Dizzy, Sigh, Stunned, plus two Special slots whose use varies). Files ending in `^` are right-facing versions. Path: `portrait/<dex number>/<form>/<shiny>/<Expression>.png`, each folder with a `credits.txt`.
+- **License:** the repository's submission policy licenses submitted portraits under **CC BY-NC 4.0**: non-commercial use with appropriate credit, which fits R7. The portraits made for the games by Spike Chunsoft are official art: used as fan content, like every official image (D79).
+- **Credits:** `tracker.json` gives each species' and form's portrait credit (an artist ID), and `credit_names.txt` turns IDs into names and links. The pipeline builds the portrait index (DAT-F23) and the credits list from them; About credits every artist whose portrait can be chosen, and the picker shows the chosen portrait's artist.
+
+**Linking, not storing** (as D40): images are linked through `raw.githubusercontent.com`, pinned to a commit, and served through the `ImageService` with the original fallback (X-15). Only the index is committed. The same risk as section 7 applies: GitHub's raw service is not a CDN; if the site is deployed publicly and grows, mirror the few files in use.
+
+**Mapping forms:** SpriteCollab numbers forms inside each species' folder (`0001`, `0002`…, named in `tracker.json`); a small hand-written map in `pipeline/manual/` ties them to our form IDs (`ninetales-alola`), and the build reports any form left unmapped.
+
+**Delphox's reading (D161)** needs no new source: it ranks Pokémon by Showdown's base stats and types and PokéAPI's species colour and shape (`pokemon_species.csv`); its question pool is our own text (DAT-F24, section 16).
 
 ## Sources
 
@@ -373,5 +391,7 @@ Opened on 2026-11-04.
 - [pkmn/smogon — Smogon data APIs](https://github.com/pkmn/smogon)
 - [jsDelivr terms of use](https://raw.githubusercontent.com/jsdelivr/jsdelivr/master/Terms%20of%20Use.md)
 - [About MunchStats](https://munchstats.com/about)
+- [PMDCollab SpriteCollab repository](https://github.com/PMDCollab/SpriteCollab) (commit `aea4a61`, 2026-12-11): README (submission and use policy), `LICENSE.md`, `tracker.json`, `credit_names.txt`
+- [PMDCollab portrait viewer](https://portraits.pmdcollab.org)
 - Opened on 2026-11-24, for official tournaments (D104): [2023 season — Victory Road](https://victoryroad.pro/2023-season) (open team lists in TPCi events), [VGC handbook update for Pokémon Champions — Bulbanews](https://www.bulbagarden.net/threads/pokemon-champions-axes-local-communication-options-new-information-released-in-vgc-handbook.310263/), [Pokémon Champions regulations — Victory Road](https://victoryroad.pro/champions-regulations/), [2026 LAIC broadcast — The Pokémon Company press release](https://press.pokemon.com/en/Tune-In-to-the-2026-Latin-America-International-Championships-Live-Nov), [Embed videos and playlists — YouTube Help](https://support.google.com/youtube/answer/171780), [YouTube API Services Required Minimum Functionality](https://developers.google.com/youtube/terms/required-minimum-functionality)
 - [NCP VGC Damage Calculator](https://nerd-of-now.github.io/NCP-VGC-Damage-Calculator/) and [its repository](https://github.com/nerd-of-now/NCP-VGC-Damage-Calculator) (MIT; commit `a2e408c`, 2026-10-24)

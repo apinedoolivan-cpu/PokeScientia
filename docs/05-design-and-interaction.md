@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.42 — approved 2026-12-11** · Owner: @Alex
+**Version 1.43 — approved 2026-12-11** · Owner: @Alex
 
 ## Document status
 
-Version 1.42, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.43, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -89,7 +89,7 @@ The texts are drafts, written in full when it is built. The tablet is only shown
 
 - **Desktop:** a top bar with the wordmark, the menu, the language switch, the theme switch (Solrock or Lunatone, D113) and, at the far right, a gear icon for **Settings** (D112), followed by the ornament band. From Phase 5 the gear becomes the account menu.
 - **Phone:** the menu collapses into a "Salas" button that opens a full-screen list of halls, each with its inscription and one-line description.
-- **Utility pages stay plain (D112):** Settings, About and the not-found page use the academy's fonts, colors and ornament band, but no Latin inscription, no presenter and no lore. Settings is a simple page of sections (Preferences, Your data, and later Account), with plain labels.
+- **Utility pages stay plain (D112):** Settings, About and the not-found page use the academy's fonts, colors and ornament band, but no Latin inscription, no presenter and no lore. Settings is a simple page of sections (Preferences, Your data, and later Account), with plain labels. **«Tu Pokémon» / "Your Pokémon" (D160)** sits in Preferences: the chosen portrait large, a search box for the Pokémon, then a row of forms, a shiny toggle and a strip of the expressions the set has for it; nothing else themed. Once AENIGMA is open, one plain line links to Delphox's reading.
 - **Within a hall:** the hall header shows the presenter, the inscription and a short introduction. A breadcrumb in small capitals (BIBLIOTHECA · HISTORIA NATURALIS · LIBER I) shows depth.
 
 ## 4. Color
@@ -192,6 +192,8 @@ The same frame in every hall: the presenter stands **under a Roman arch**, on a 
 - **Phase 0–2 (D14):** the presenter appears in the hall header with a short introduction (one or two sentences). The introduction can be dismissed and stays dismissed.
 - **Later:** an optional **companion** mode (a small portrait in a corner offering tips, which can be hidden) may be added. Not in the MVP.
 - **Phase 6 (D82, D158):** each presenter becomes the AI assistant's voice in its hall, the project's distinguishing feature, as the hall's *genius loci*, and can hand a question to another presenter. All presenters are peers. The companion mode is a natural way to reach it; details are open (Q82).
+- **The user's portrait (D160):** the user's Pokémon Mystery Dungeon portrait stands beside their own messages when they talk to a presenter (Phase 6), and beside their posts in the FORUM (Phase 7). The idea of the presenters speaking through their own PMD portraits, in a chat in PMD's dialogue style with expressions that fit what they say, is liked by the owner and open until a real execution is seen (Q103).
+- **Portraits are pixel art:** 40×40, always scaled by whole multiples (2×, 3×) with pixelated rendering, never smoothed; in the same family as the pixel Solrock and Lunatone of the theme switch (D113).
 - **Image treatment (Proposal DP-4):** official artwork in **original color** by default. A duotone or "statue" treatment of presenters is ruled out (D91): they will speak for the assistant, so they look alive.
 
 ### Cast (D84)
@@ -397,6 +399,8 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **Voltorb Flip (D146)** has its own board: **a Roman wooden table**, the 5×5 tiles carved in wood, the row and column clues engraved at the edges (points above, Voltorbs below, in numerals large enough to read at a glance), classical ornament on the frame. Flipped tiles show 1, 2 or 3 carved, or Hisuian Voltorb by its official artwork. Memo marks are small engraved symbols in a tile's corners. Level, round coins and total coins sit above the board. Keyboard: arrows to move, Enter to flip, M for memo mode, 1–3 and V to mark. With reduced motion the flip is a crossfade. Nothing copies the original's screens.
 
+**Delphox's reading (D161)** is a conversation, not a form: Delphox beside her flames, her line in a dialogue box, the answers as three or four buttons below, and a quiet count of the questions (no score, no timer). The flames grow as the reading goes on; with reduced motion they stay still. The result: the nature in Cinzel with its battle effect in plain words, then three portraits (the best match large, two alternatives smaller), each with its one-line reason, «Usar como mi Pokémon» / "Use as my Pokémon", «Elegir otro» / "Choose another" and «Repetir» / "Read again". Keyboard first; the answers are numbered.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" and «Hacer rival» / "Make rival" (D148); «Limpiar» / "Clear" ends the match. «Resumen» / "Summary" (D159) opens as a panel beside the board, or above the list on phones: the speed order of both teams with its Tailwind and Trick Room tabs, the quick knockouts each way, the two sides' doubles tools in two columns, and the unanswered Pokémon; each line highlights its pairs on the board. From Phase 6 the panel ends with «Informe de Noctowl» / "Noctowl's briefing", which opens the briefing in the ATHENAEUM; each point there has a link back to its calculation.
@@ -497,6 +501,9 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | CIRCUS design | M3.9 | The player area, the team lists beside it, the replay row with round, players and watched marks («Visto» / "Watched", undoable), the "Champion" label after a watched final (D134), the season calendar with «comprobado el [fecha]» (D136), Rillaboom's frame and the herald's notice; the racetrack imagery |
 | ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page; the learning path's start, lesson navigation and read marks (D131); formation pages (D132); the past-regulations selector (D133). The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
 | FORUM design | Phase 7 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
+| Your Pokémon (D160) | M1.11 | The picker's layout, the preview's scale, the expression strip, the fallback when official images are off |
+| Delphox's reading (D161) | AENIGMA's specification (Phase 6) | The conversation screen, the flames, the result's three portraits |
+| Presenters as PMD portraits (Q103) | Phase 6 specification | Judged on a real chat; how it sits with the arch and plinth (DP-3) |
 | Companion presenters | After the MVP | Optional; in Phase 6 a way to reach the assistant (D82, Q82) |
 
 ## 15. Decisions and proposals
@@ -605,6 +612,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D153 | ABACUS in three columns with the field in the middle; paired toggles, the short list and «Más (n)»; panels below (section 9). |
 | D157, D158 | The AI assistant is the project's distinguishing feature and comes in Phase 6, so the presenters' personalities and voices (section 7) are its voice; the FORUM's design waits for Phase 7, last and optional. |
 | D159 | The matchup summary as a panel of the match board; Noctowl's matchup briefing in the ATHENAEUM, linked both ways (sections 7, 9). |
+| D160, D161 | «Tu Pokémon» in Settings and the user's PMD portrait as pixel art (sections 3, 7); Delphox's reading as a conversation in AENIGMA (section 9). |
 
 ### Proposals awaiting approval
 

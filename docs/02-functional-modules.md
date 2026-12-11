@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.48 — approved 2026-12-11** · Owner: @Alex
+**Version 1.49 — approved 2026-12-11** · Owner: @Alex
 
 ## Document status
 
-Version 1.48, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.49, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -102,11 +102,12 @@ These rules apply to every module and are not repeated in module sections.
 | SHL-F07 | **Not-found page**, in the academy style, with a way back. | 0 |
 | SHL-F08 | **Presenter area** in each hall (X-10). | 0 |
 | SHL-F09 | **Music** (D80). A small control in the header: play or pause, volume, track name. Off by default and remembered (X-14); files load only when played. Only free-licensed tracks in a style that fits the academy or Pokémon, credited on About; optionally a different track per hall. | 1 |
-| SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), and restoring dismissed presenter introductions. **Clear local data**, after a confirmation that says what will be removed. | 1 |
+| SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), restoring dismissed presenter introductions, and the user's Pokémon (SHL-F15). **Clear local data**, after a confirmation that says what will be removed. | 1 |
 | SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks, watched replays and preferences, D121, D135) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. **Importing replaces, never merges** (D155): what the file holds replaces the current data after a confirmation that counts what is replaced and offers to download the current data first; older backup versions are upgraded, newer ones refused. | 2 |
 | SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
 | SHL-F14 | **The wax tablet** (D120): at the ATRIUM, a small wax tablet with one line while a CIRCUS team opened in LEGIO is left unsaved (CIR-F05): the player, the event and the round, with "Open in LEGIO" and "Wipe", framed by Arcanine in a fixed text. Only the latest unsaved team; it expires one week after it was opened. Not shown when there is no draft. | 3 |
+| SHL-F15 | **Your Pokémon** (D160): in Settings, choose a Pokémon Mystery Dungeon portrait as the avatar: search a Pokémon, then its form, shiny or not, and the expression, with a preview. Any Pokémon (Legendary, Mythical, Ultra Beast and Paradox included) and any expression the set has for it; never an upload. Once AENIGMA is open, a line links to Delphox's reading (QUZ-F11). The choice is kept with the preferences and in the full backup; it shows in the account menu (Phase 5, ACC-F06), beside the user's messages to presenters (Phase 6) and beside posts and replies (Phase 7). | 1 |
 
 ### Rules
 
@@ -116,12 +117,13 @@ These rules apply to every module and are not repeated in module sections.
 - No copyrighted music is ever used, published or committed, including Pokémon songs (D80).
 - **Utility pages stay plain** (D112): Settings, About and the not-found page use the academy's fonts and colors, with no Latin inscription, no presenter and no lore.
 - Settings is private: it shows only the visitor's own preferences and data (D97).
+- **Avatars only from the PMD portrait set** (D160): never an upload or any other image; every Pokémon and every expression open to everyone, nothing earned or unlocked (D97).
 - **The wax tablet** (D120) holds only the latest CIRCUS team left unsaved: never site news, work from other halls or reminders of saved teams. It never pushes the doors aside: they stay the entrance's main content.
 - **The upcoming-generation page** (D118) is not a hall and has no menu entry: it is reached only through its announcement at the ATRIUM, or its address. Official reveals only, never leaks. Rillaboom's notices stay for competitive events (D119).
 
 ### Data
 
-Reads the search index (DAT-F10), the list of halls with their phases and the current phase (D115); for SHL-F13, the Pokédex records with the status *revealed* and the reveal data (source open, Q96). Stores the preferences in the browser; from Phase 2, Settings reads and writes the teams for the full backup (SHL-F11); from Phase 3, the ATRIUM reads the CIRCUS draft for the wax tablet (SHL-F14, D120).
+Reads the search index (DAT-F10), the list of halls with their phases and the current phase (D115); for SHL-F13, the Pokédex records with the status *revealed* and the reveal data (source open, Q96); for SHL-F15, the portrait index (DAT-F23). Stores the preferences in the browser; from Phase 2, Settings reads and writes the teams for the full backup (SHL-F11); from Phase 3, the ATRIUM reads the CIRCUS draft for the wax tablet (SHL-F14, D120).
 
 ### Connections
 
@@ -141,6 +143,7 @@ Hosts every hall. Global search links into M2.
 - **SHL-F11** *Given* two teams and a chosen language, *when* I export from Settings and import the file in another browser, *then* both teams and the language are restored.
 - **SHL-F11** *Given* a browser with three teams, *when* I import a backup holding two other teams, *then* the confirmation says three teams will be replaced and offers to download them first; after confirming, only the two teams from the file remain. *Given* a damaged file or one from a newer backup version, *then* nothing changes and the message says why.
 - **SHL-F09** *Given* a first visit, *then* no music plays. *When* I press play and reload the page, *then* the music control remembers my choice and volume, and plays only after I interact with the page (browsers block sound before that).
+- **SHL-F15** *Given* I choose shiny Mew with the Happy expression and reload, *then* Settings shows that portrait. *Given* a Pokémon whose set lacks some expressions, *then* only the expressions it has are offered. *Given* I export a backup and import it in another browser, *then* my Pokémon is restored. *Given* official images are off, *then* the original fallback shows in its place and the choice is kept.
 - **X-15** *Given* the official-images setting is off, *when* I open any page, *then* every Pokémon image shows the original fallback and nothing breaks.
 
 **Testing approach:** end-to-end tests for navigation, search and settings; unit tests for the search ranking.
@@ -181,6 +184,8 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F20 | **Berries** (D111): for every berry, PokéAPI's berry data (flavours, firmness, size, growth time, Natural Gift type and power), its chapter and its functions; chapters and functions start from PokéAPI's item categories and a short hand-maintained list in `pipeline/manual/` for the rest. | 1 |
 | DAT-F21 | **Formation definitions** (D125): for each formation, its name and a short text in both languages and its checklist premises (moves, abilities, doubles categories from DAT-F11, Speed thresholds), hand-written in `pipeline/manual/` and validated by the pipeline. Mechanics only. | 3 |
 | DAT-F22 | **Grand Quiz question bank** (D144): hand-written questions about lore, the anime and the games, each with four answers, the correct one, a difficulty and a source, in both languages, in `pipeline/manual/`, validated by the pipeline. Never competitive. | 6 |
+| DAT-F23 | **Portrait index** (D160): for every Pokémon and form, which Pokémon Mystery Dungeon portraits exist in PMDCollab's SpriteCollab repository (expressions, shiny) with the artist credited for each, read from the repository's tracker and credit files at a pinned commit and mapped to our IDs (forms through a small hand-written map in `pipeline/manual/`). Only the index is written; the images stay linked. | 1 |
+| DAT-F24 | **Delphox's questions** (D161): the reading's question pool, each answer with the points it adds to natures, types, colours and shapes, hand-written in both languages in `pipeline/manual/` and validated by the pipeline. | 6 |
 
 ### Rules
 
@@ -204,6 +209,8 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 - **DAT-F13** *Given* the tier file is missing one combination or lists one twice, *when* the pipeline runs, *then* it stops and names the combination.
 - **DAT-F14** *Given* the pipeline has run, *then* every Pokémon and form has its Champions singles, National Dex and Doubles tiers exactly as in the pinned Showdown data, or an explicit empty value; Pokémon not legal in Champions have no Champions tier; Mega Kangaskhan's Doubles tier is DUber from Generation 7.
 - **DAT-F17** *Given* a glossary term missing its English or Spanish definition, or linking to a fundamentals page that doesn't exist, *when* the pipeline runs, *then* it stops and names the term.
+- **DAT-F23** *Given* the pipeline has run, *then* every Pokémon from #1 to the latest has at least a Normal portrait listed with its artist; a listed portrait with no credit stops the build and names it.
+- **DAT-F24** *Given* an answer that adds points to a nature, type, colour or shape that doesn't exist, or a question missing its Spanish or English text, *when* the pipeline runs, *then* it stops and names the question.
 - **DAT-F15** *Given* the archive has been processed, *then* each Pokémon with a VGC record has its best rank with format and month, a Pokémon never used in VGC has none, and two runs give the same file.
 - **General** *Given* the pipeline runs twice with the same sources, *then* the output files are identical.
 
@@ -602,12 +609,14 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines; questions built from data with rule-based difficulty plus a hand-written bank (DAT-F22); unlimited only. | 6 |
 | QUZ-F09 | **Share and streaks** (D145): a spoiler-free grid of symbols to share after a daily; the days in a row each daily is solved, kept in the browser. | 6 |
 | QUZ-F10 | **Voltorb Flip** (D146): the HeartGold and SoulSilver minigame recreated in its rules: 5×5 hidden tiles (1, 2, 3 or Voltorb), row and column clues (points and Voltorbs), coins multiplied per flip, eight levels with the original's progression and drops, memo marks, quitting keeps the coins, leaving resets to level 1. Unlimited only. Coins are a score. Delphox explains the rules and reasoning, never the current board. Hisuian Voltorb on a Roman wooden board. | 6 |
+| QUZ-F11 | **Delphox's reading** (D161): Delphox reads the trainer's aura in a conversation of about eight questions drawn from a pool (DAT-F24); the answers' hidden points rank every Pokémon by nature (stat shape), type, colour and shape; the result names the nature and its battle effect and suggests the best match and two alternatives with short reasons, «Usar como mi Pokémon» or the picker for any other (SHL-F15). Retaken at any time; no score; the answers are never stored. | 6 |
 
 ### Rules
 
 - **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game.
 - **Answers come from the data**, so every game is fair; the Grand Quiz's hand-written questions are reviewed like the other manual texts (DAT-F22).
 - **Original games on known formats:** no code, art, levels, names or branding copied from existing games or shows. An official Pokémon minigame may be recreated in its rules (Voltorb Flip, D146); its code, art, sounds and music never. Pokémon images only from the chosen sources (D29).
+- **The reading suggests, never decides** (D161): a game, never presented as a personality assessment; the user may ignore the result and choose any portrait; only the chosen portrait is kept. Every Pokémon must be reachable in some top three, checked by a test.
 - **Coins are a score** (D146): never bought, spent or exchanged.
 - **Help explains, never solves** (D146): in Voltorb Flip, Delphox explains rules and reasoning, never which tiles are safe on the board in play.
 - **Personal, never a ranking** (D97, D145): scores and streaks stay in the browser; no public leaderboards.
@@ -615,11 +624,11 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 ### Data
 
-Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the Grand Quiz's question bank (DAT-F22). Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
+Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the Grand Quiz's question bank (DAT-F22); Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
 ### Build order (D144)
 
-Voltorb Flip first (D146; it sets up the scores and the hall), then Wordle (the daily seed and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz. The hall opens when the first games are ready and grows one game at a time.
+Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Wordle (the daily seed and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz. The hall opens when the first games are ready and grows one game at a time.
 
 ### Connections
 
@@ -648,7 +657,7 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 6, Delpho
 | AIA-F05 | **Inspection and fixes by Falinks** (D94). After a critique, Falinks proposes concrete fixes (a move or item swap, an illegal set, a spread conversion with STR-F19); the trainer accepts or rejects each one, and only accepted fixes change the team. It offers an inspection when a team enters the COLOSSEUM (LAB-F07) or is attached to a FORUM post (FOR-F03). It warns and proposes, never blocks (D27). | 6 |
 | AIA-F06 | **Metagame report by Noctowl** (D94). Noctowl writes a briefing in the ATHENAEUM when a new regulation arrives: what changed, what rose and fell, what to watch; with the FORUM (Phase 7, D157), also the weekly "metagame of the week" thread (FOR-F13), from ATHENAEUM's data. Every figure comes from the usage data; Noctowl explains it. | 6 (thread: 7) |
 | AIA-F07 | **Battle review by Incineroar** (D94). After a battle, Incineroar goes through the turn history (LAB-F11) and points out the two or three turns that decided it. The turns are found by code, where the estimated win chance (AIA-F03 step 3) swung most; Incineroar explains why. | 6 |
-| AIA-F08 | **Delphox hosts the games** (D94, D143). It words the riddles (QUZ-F04) and the ladder of hints (QUZ-F03), hosts the Grand Quiz (QUZ-F08) and its lifelines, accepts answers written in the player's own words and keeps the score. The correct answer always comes from the data. | 6 |
+| AIA-F08 | **Delphox hosts the games** (D94, D143). It words the riddles (QUZ-F04) and the ladder of hints (QUZ-F03), hosts the Grand Quiz (QUZ-F08) and its lifelines, accepts answers written in the player's own words and keeps the score; it may word the reading (QUZ-F11), never changing its result. The correct answer always comes from the data. | 6 |
 | AIA-F09 | **Matchup briefing by Noctowl** (D159). In the ATHENAEUM, from the matchup summary (CMP-F27) and the match board: possible leads on each side, what has to be protected, each side's win condition and the dangerous turns, each point opening its calculation in ABACUS (AIA-F02). Options with their reasons, never which four to bring (D158); it states what it assumes (assumed values; four of six brought). Battles already played against that opponent in the COLOSSEUM are optional extra evidence. Written for the rival when it is made rival, kept with it, marked out of date when either team changes and rewritten when next opened; for any other opponent on request («Informe de Noctowl» on the board). Any point can be copied into the team's matchup notes or game plan (STR-F29, D126) once the trainer confirms. | 6 |
 
 ### Turn advisor steps (AIA-F03)
@@ -718,7 +727,7 @@ Needs accounts (M6). Attachments open in LEGIO, BIBLIOTHECA, ABACUS, the COLOSSE
 
 ### Out of scope (for now)
 
-Private messages, image uploads, custom avatars, real-time chat, email notifications, visible ranks or badges (D97, parked as P4).
+Private messages, image uploads, avatars other than the PMD portraits (D160), real-time chat, email notifications, visible ranks or badges (D97, parked as P4).
 
 ---
 
