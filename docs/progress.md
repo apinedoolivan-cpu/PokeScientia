@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-13 · One wreath per win (D162 amended)
+
+- **Done:**
+  - Checked that `main` is at `6553ff5` and matches what was sent, and built from it.
+  - D162 amended at the owner's choice: a form shows one wreath per win, in a row, each naming its year (Garchomp, Incineroar and Amoonguss three each), instead of one wreath with «×3»; the form tab keeps a single small wreath.
+  - Checked how sources count Mega Evolutions: there is no single standard. Players and lists of winners name the base Pokémon; tournament data sites (Limitless, Pokémon Zone, MetaVGC) record the Mega as its own entry. D163 (both forms) covers both conventions.
+  - Docs updated: vision v1.65, modules v1.52, design v1.46.
+- **Next:** the names review. M0.1 when the owner is ready.
+
+---
+
 ## 2026-12-13 · The laurel on battle-only forms (D163)
 
 - **Done:**
