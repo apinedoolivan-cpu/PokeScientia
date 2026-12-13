@@ -512,7 +512,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | FORUM design | Phase 7 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
 | Your Pokémon (D160) | M1.11 | The picker's layout, the preview's scale, the expression strip, the fallback when official images are off |
 | Delphox's reading (D161) | AENIGMA's specification (Phase 6) | The conversation screen, the flames, the result's three portraits |
-| The laurel (D162) | M1.14b | The wreath's drawing and size beside the name and on form tabs; how a row of wreaths sits beside a long name and on phones; the World Champion page's team row; the page on phones |
+| The laurel (D162) | M1.14b | The wreath's drawing and size beside the name and on form tabs; how the wreaths sit: a row beside the name, or a column below it if three are too many for a row; the World Champion page's team row; the page on phones |
 | Presenters as PMD portraits (Q103) | Phase 6 specification | Judged on a real chat; how it sits with the arch and plinth (DP-3) |
 | Companion presenters | After the MVP | Optional; in Phase 6 a way to reach the assistant (D82, Q82) |
 
