@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-13 · The laurel: World Champions in the BIBLIOTHECA (D162)
+
+- **Done:**
+  - Checked that `main` is at `f98193a`, and built from it.
+  - Talked through the owner's idea of marking the Pokémon that have won the World Championships, and how an entry is shown today (the spread, extra pages, labels and marks).
+  - D162: the laurel, a Roman victor's wreath (a star reads as shiny, a ribbon is already a label or a mark), on the entry and the form tab of each form that won the VGC World Championships, Masters only, from 2011; never on the species (Alolan Marowak, not Marowak; Calyrex's Shadow Rider, not Calyrex). It opens the World Champion page after the spread: year, place, game, champion, the team of six, set where published, source; LEGIO and the final from Phase 3. «Campeones del mundo» filter in the List view. One hand-curated file (DAT-F25), also the CIRCUS's source for World Championships winners from Phase 3. Facts only, separate from the Smogon-only competitive section; spoilers outside the CIRCUS accepted. New ARC-F22, DAT-F25, U33; milestone M1.14b.
+  - Opened Q104: Mega Evolutions, Primal Reversion and other item or battle forms; recommendation: the form that battled.
+  - Docs updated: vision v1.63, decision map, modules v1.50, data strategy v1.24, architecture v1.38, design v1.44, roadmap v1.47, CLAUDE.md.
+- **Next:** Q104 when the owner wants; the names review. M0.1 when the owner is ready.
+- **Notes:** a community list of winning teams (checked 2026-12-13) gives fourteen Masters finals from 2011 to 2026; each must be checked against a second source when the file is written in M1.14b.
+
+---
+
 ## 2026-12-11 · Your Pokémon and Delphox's reading (D160, D161)
 
 - **Done:**

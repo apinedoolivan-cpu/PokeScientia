@@ -75,6 +75,10 @@ when they choose. Small throwaway experiments outside the repository are welcome
   Your marks (D121): any page, optional note, the ribbon in the spine, a "My marks" List filter. Navigation bar
   (D122): previous/next in National order, a search box inside the book, the List filters. Two books open (D123,
   Phase 2): two Pokémon compared, one page each, facts only; "Compare in battle" opens ABACUS (Phase 3).
+  The laurel (D162, Phase 1): a form that won the VGC World Championships (Masters, from 2011) carries a laurel on
+  its entry and form tab, never the species; it opens the World Champion page (year, place, champion, team of six,
+  source); a «Campeones del mundo» List filter; one hand-curated file, the CIRCUS's winner source from Phase 3.
+  Forms given by an item or in battle (Megas): Q104.
 - Items (D99–D101): the ARMAMENTARIUM, a book of the BIBLIOTHECA (no menu entry, Mew presents it), shows every
   item from PokéAPI; battle items (those in Showdown's data) get the full page, with availability in the current game
   from the Champions mod. Opens on items available in the current game. LEGIO marks and warns about unavailable items.

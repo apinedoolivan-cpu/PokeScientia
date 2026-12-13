@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.43 — approved 2026-12-11** · Owner: @Alex
+**Version 1.44 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.43, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.44, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -312,6 +312,15 @@ New sections (R16) are added as **extra pages** after the spread, reached by rib
 
 Each difference is marked on the side it favours ("+15" beside a stat bar; a matchup only one of them resists or is weak to), in words and numbers, never colour alone. No verdict: Mew compares, never ranks. **"Comparar en combate" / "Compare in battle"** (from Phase 3) opens ABACUS's matchup grid with both. On phones the two pages stack. Closing returns to the first Pokémon's spread.
 
+### The laurel (D162)
+
+- **A Roman victor's wreath** on the entry's left page, beside the name, for each form that won the VGC World Championships (Masters). Drawn as an original line ornament in the ornament colour, about the size of a bookmark's icon; a count beside it when the form won more than once («×3»). Its accessible name and tooltip say «Campeón del mundo · 2017», never the icon alone. Not a star (players read it as shiny) and not a ribbon (labels and marks are ribbons).
+- **On the form, never the species:** a winning form's tab carries a small laurel, so Marowak's page shows it only on the Alolan tab, and Calyrex's only on the Shadow Rider's.
+- **The laurel is a button:** choosing it turns the page (DP-5) to the **World Champion page**, after the spread and the competitive page, titled «Campeón del mundo» / "World Champion". Each win is a section, newest first: the year and place as a running head, the game and regulation, the champion and country, the team of six as small portraits in a row with this form framed, its set below where known, the source in small type. From Phase 3, «Abrir en LEGIO» and «Ver la final».
+- **Facts only:** Mew compares and records, never ranks; no "best" on the page.
+- **On a phone:** the laurel opens the page as a third page after "I · Identidad" and "II · Ciencia"; swiping between Pokémon is unchanged.
+- **In the List view:** the «Campeones del mundo» filter; each winning form shows a small laurel beside its name.
+
 ### Navigation
 
 - **Thumb index:** tabs cut into the page edge, one per book, labelled with Roman numerals and named for screen readers.
@@ -503,6 +512,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | FORUM design | Phase 7 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
 | Your Pokémon (D160) | M1.11 | The picker's layout, the preview's scale, the expression strip, the fallback when official images are off |
 | Delphox's reading (D161) | AENIGMA's specification (Phase 6) | The conversation screen, the flames, the result's three portraits |
+| The laurel (D162) | M1.14b | The wreath's drawing and size beside the name and on form tabs; the World Champion page's team row; the page on phones |
 | Presenters as PMD portraits (Q103) | Phase 6 specification | Judged on a real chat; how it sits with the arch and plinth (DP-3) |
 | Companion presenters | After the MVP | Optional; in Phase 6 a way to reach the assistant (D82, Q82) |
 
@@ -613,6 +623,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D157, D158 | The AI assistant is the project's distinguishing feature and comes in Phase 6, so the presenters' personalities and voices (section 7) are its voice; the FORUM's design waits for Phase 7, last and optional. |
 | D159 | The matchup summary as a panel of the match board; Noctowl's matchup briefing in the ATHENAEUM, linked both ways (sections 7, 9). |
 | D160, D161 | «Tu Pokémon» in Settings and the user's PMD portrait as pixel art (sections 3, 7); Delphox's reading as a conversation in AENIGMA (section 9). |
+| D162 | The laurel on the entry's left page and on the winning form's tab, and the World Champion page after the spread (section 8). |
 
 ### Proposals awaiting approval
 

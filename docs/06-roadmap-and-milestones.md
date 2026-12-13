@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.46 — approved 2026-12-11** · Owner: @Alex
+**Version 1.47 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.46, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.47, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -171,6 +171,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M1.12 — The PANTHEON
 - [ ] M1.13 — The HERBARIUM
 - [ ] M1.14 — Marks and the navigation bar
+- [ ] M1.14b — The laurel
 - [ ] M1.15 — Close Phase 1
 
 ### M1.1 — Pokédex list · ~6–10 h
@@ -269,6 +270,14 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - The navigation bar on the *Historia Naturalis*: previous and next with number and name, the search box inside the book (on the search index from M1.9) and the filters (ARC-F20, D122).
 
 **Done when:** ARC-F19 and ARC-F20 acceptance criteria pass in both languages, with keyboard and on a phone.
+
+### M1.14b — The laurel · ~5–8 h
+
+- Settle Q104 (forms given by an item or taken in battle). The World Champions file in `pipeline/manual/` from 2011, every fact with its source, validated by the pipeline (DAT-F25).
+- The laurel on the entry and on the winning form's tab, the World Champion page after the spread, and the «Campeones del mundo» filter of the List view (ARC-F22, ARC-F02).
+- **Design review:** the wreath and the page (design §8, §14).
+
+**Done when:** ARC-F22 and DAT-F25 acceptance criteria pass in both languages, with keyboard and on a phone.
 
 ### M1.15 — Close Phase 1 · ~4–6 h
 
@@ -521,4 +530,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |
+| D162 | The laurel is built after the marks (M1.14b, about 5–8 h, mostly the data file); «Abrir en LEGIO» and «Ver la final» join M3.9 with the CIRCUS, which then reads its World Championships winners from the same file. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

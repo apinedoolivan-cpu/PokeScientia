@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.23 — approved 2026-12-11** · Owner: @Alex
+**Version 1.24 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.23, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.24, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.23, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.24 adds the World Champions list for the BIBLIOTHECA's laurel (D162), in section 21, which also becomes the CIRCUS's source for World Championships winners.
 - Version 1.23 adds the Pokémon Mystery Dungeon portraits for the users' avatars (D160), in section 20, with their credits (section 12) and the avatar choice in browser storage (section 10); and Delphox's reading (D161), scored from base stats, types and PokéAPI's colour and shape, with its question pool among our own texts (section 16).
 - Version 1.22 corrects section 9: the COLOSSEUM's engine needs no generation 9 fallback, since the Champions mod inherits it (engine spike, Q75).
 - Version 1.21 moves the AI assistant and AENIGMA to Phase 6 and the FORUM to Phase 7 (D157, D158); section 11 no longer calls the assistant deferred.
@@ -39,6 +40,7 @@ Version 1.23, approved. Defines where every piece of data comes from, under whic
 | Users' avatars (Phase 1) | PMDCollab's SpriteCollab repository (Pokémon Mystery Dungeon portraits), linked through `raw.githubusercontent.com` | Fan-made portraits CC BY-NC 4.0, credited per artist; the games' own portraits © their owners | D160 |
 | Browser storage (Phase 2) | localStorage for preferences, IndexedDB through Dexie for teams | Dexie: Apache-2.0 | D43 |
 | Official VGC tournaments (Phase 3): events, team lists, top players, videos | Hand-curated from official results (Play! Pokémon, RK9), cross-checked with community sources; videos embedded from Pokémon's official YouTube channel | Facts, credited; videos under YouTube's terms, never copied | D104 |
+| World Champions (Phase 1): each VGC World Championships' Masters winner and winning team | Hand-curated from official results, cross-checked with community records | Facts; no license published | D162 |
 
 ## 1. The current competitive context (Q22)
 
@@ -274,7 +276,7 @@ The About page (SHL-F06) credits:
 | `@smogon/calc` | MIT | Smogon |
 | Dexie | Apache-2.0 | Dexie.js |
 | PokéPaste (service used to import and export team links, D95) | Source code BSD-style; pastes are their authors' | PokéPaste, by Felix Friedlander |
-| Official results, team lists and Championship Points (D104) | Facts; no license published | Play! Pokémon (The Pokémon Company International); RK9 |
+| Official results, team lists and Championship Points (D104, D162) | Facts; no license published | Play! Pokémon (The Pokémon Company International); RK9 |
 | Tournament videos, through YouTube's embedded player (D104) | YouTube API Services Terms; videos are their owner's | The Pokémon Company, on YouTube |
 | Pokémon Mystery Dungeon portraits (D160) | Fan-made portraits CC BY-NC 4.0; the games' own portraits © Spike Chunsoft and The Pokémon Company | PMDCollab's SpriteCollab and every artist named in its credit files, per portrait; Spike Chunsoft |
 
@@ -372,6 +374,17 @@ The users' avatars come from **PMDCollab's SpriteCollab repository** on GitHub, 
 **Mapping forms:** SpriteCollab numbers forms inside each species' folder (`0001`, `0002`…, named in `tracker.json`); a small hand-written map in `pipeline/manual/` ties them to our form IDs (`ninetales-alola`), and the build reports any form left unmapped.
 
 **Delphox's reading (D161)** needs no new source: it ranks Pokémon by Showdown's base stats and types and PokéAPI's species colour and shape (`pokemon_species.csv`); its question pool is our own text (DAT-F24, section 16).
+
+## 21. World Champions (Phase 1, D162)
+
+The laurel (ARC-F22) needs, for each VGC World Championships, the Masters champion and the six Pokémon of the winning team. The list grows by one entry a year, so it is **hand-curated** in one file in `pipeline/manual/` (DAT-F25), like the tournaments file (section 15), with a source link for every fact.
+
+- **Coverage:** the Masters division only, from 2011, the first World Championships with a VGC Masters division (2009 and 2010 had Juniors and Seniors only); 2020 and 2021 were not held. Fourteen finals by 2026.
+- **Sources:** Pokémon's official World Championships pages, which publish the Masters results and top teams for recent years; for older years, community records (Bulbapedia, Victory Road), each cross-checked with a second source. Open team lists, from the 2023 season, add each Pokémon's ability, item and moves; earlier teams are recorded only as far as a source shows them, never completed by guesswork.
+- **Forms:** each Pokémon is stored as the form that played (`marowak-alola`, `calyrex-shadow`), mapped to our form IDs; forms the Pokédex does not separate (Gastrodon's East Sea) are stored as the form it shows. Forms given by a held item or taken in battle wait for Q104.
+- **Upkeep:** one entry a year, after the World Championships in August, once the official results are out (section 13: wait for them, then cross-check).
+- **One source for winners:** from Phase 3, the CIRCUS's «Campeón» label (D134) reads a World Championships' winner from this file, so a winner is written once; the tournaments file keeps the replays and every other team list.
+- **People:** as in section 15: adults of the Masters division, name and country only, removed on request.
 
 ## Sources
 

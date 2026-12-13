@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.37 — approved 2026-12-11** · Owner: @Alex
+**Version 1.38 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.37, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.38, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -528,6 +528,7 @@ Approved in review on 2026-11-04.
 | — | D157, D158 | Phase 6 is the AI assistant and AENIGMA, Phase 7 the FORUM (last, optional); nothing in the structure changes: `halls/forum/` stays reserved, and the assistant still calls analyses, calculations and the action scoring without the user interface |
 | — | D150 | Competitive filters as pure functions in `domain/`, used by LEGIO's picker; an analysis opens the picker with a filter value, never a computed suggestion |
 | — | D147–D149 | Real match mode and the rule-based rival leave Phase 4's code; the action scoring stays in `domain/` for testing mode; one rival like the active team (`isRival`, a fixed copy when the team had versions); formation pages read a hand-written list of sample games per formation |
+| — | D162 | The World Champions file in `pipeline/manual/`, validated and written to a small `champions.json`; the entry reads it for the laurel, and the World Champion page is one more extra `ps-book-page` of the entry, like the competitive page; the List view's filter reads the same file; from Phase 3 the CIRCUS reads its World Championships winners from it |
 
 ## Sources
 
