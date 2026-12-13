@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.44 — approved 2026-12-13** · Owner: @Alex
+**Version 1.45 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.44, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.45, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -315,7 +315,7 @@ Each difference is marked on the side it favours ("+15" beside a stat bar; a mat
 ### The laurel (D162)
 
 - **A Roman victor's wreath** on the entry's left page, beside the name, for each form that won the VGC World Championships (Masters). Drawn as an original line ornament in the ornament colour, about the size of a bookmark's icon; a count beside it when the form won more than once («×3»). Its accessible name and tooltip say «Campeón del mundo · 2017», never the icon alone. Not a star (players read it as shiny) and not a ribbon (labels and marks are ribbons).
-- **On the form, never the species:** a winning form's tab carries a small laurel, so Marowak's page shows it only on the Alolan tab, and Calyrex's only on the Shadow Rider's.
+- **On the form, never the species:** a winning form's tab carries a small laurel, so Marowak's page shows it only on the Alolan tab, and Calyrex's only on the Shadow Rider's. A battle-only form shares its win with the form it comes from (D163): Dragonite and its Mega tab both carry it, with the same count and page.
 - **The laurel is a button:** choosing it turns the page (DP-5) to the **World Champion page**, after the spread and the competitive page, titled «Campeón del mundo» / "World Champion". Each win is a section, newest first: the year and place as a running head, the game and regulation, the champion and country, the team of six as small portraits in a row with this form framed, its set below where known, the source in small type. From Phase 3, «Abrir en LEGIO» and «Ver la final».
 - **Facts only:** Mew compares and records, never ranks; no "best" on the page.
 - **On a phone:** the laurel opens the page as a third page after "I · Identidad" and "II · Ciencia"; swiping between Pokémon is unchanged.
@@ -624,6 +624,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D159 | The matchup summary as a panel of the match board; Noctowl's matchup briefing in the ATHENAEUM, linked both ways (sections 7, 9). |
 | D160, D161 | «Tu Pokémon» in Settings and the user's PMD portrait as pixel art (sections 3, 7); Delphox's reading as a conversation in AENIGMA (section 9). |
 | D162 | The laurel on the entry's left page and on the winning form's tab, and the World Champion page after the spread (section 8). |
+| D163 | A battle-only form and the form it comes from both carry the laurel (section 8). |
 
 ### Proposals awaiting approval
 

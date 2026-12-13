@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.50 — approved 2026-12-13** · Owner: @Alex
+**Version 1.51 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.50, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.51, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -186,7 +186,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F22 | **Grand Quiz question bank** (D144): hand-written questions about lore, the anime and the games, each with four answers, the correct one, a difficulty and a source, in both languages, in `pipeline/manual/`, validated by the pipeline. Never competitive. | 6 |
 | DAT-F23 | **Portrait index** (D160): for every Pokémon and form, which Pokémon Mystery Dungeon portraits exist in PMDCollab's SpriteCollab repository (expressions, shiny) with the artist credited for each, read from the repository's tracker and credit files at a pinned commit and mapped to our IDs (forms through a small hand-written map in `pipeline/manual/`). Only the index is written; the images stay linked. | 1 |
 | DAT-F24 | **Delphox's questions** (D161): the reading's question pool, each answer with the points it adds to natures, types, colours and shapes, hand-written in both languages in `pipeline/manual/` and validated by the pipeline. | 6 |
-| DAT-F25 | **World Champions** (D162): for each VGC World Championships from 2011, Masters division: year, place, game and regulation, the champion's name and country, and the six Pokémon of the winning team as form IDs, each with its set where the published list shows it; every fact with a source link; hand-curated in `pipeline/manual/` and validated by the pipeline. From Phase 3 the CIRCUS's «Campeón» label reads its World Championships winners from it. | 1 |
+| DAT-F25 | **World Champions** (D162): for each VGC World Championships from 2011, Masters division: year, place, game and regulation, the champion's name and country, and the six Pokémon of the winning team as form IDs with their items, each with its set where the published list shows it; the pipeline derives each battle-only form from Showdown's data (D163); every fact with a source link; hand-curated in `pipeline/manual/` and validated by the pipeline. From Phase 3 the CIRCUS's «Campeón» label reads its World Championships winners from it. | 1 |
 
 ### Rules
 
@@ -253,7 +253,7 @@ Live querying of external APIs from the browser (A4); data for spin-off games; a
 | ARC-F19 | **Your marks** (D121): mark any page of any book (a Pokémon or form, a move, an ability, an item, a berry), with an optional note of up to 200 characters; the mark shows as the ribbon sewn into the book's spine; "My marks" is a filter of the List view across every book, showing each note. Stored in the browser; in the full backup from Phase 2. | 1 |
 | ARC-F20 | **Navigation bar** (D122): on every page of the *Historia Naturalis*, previous and next in National Pokédex order (ARC-F05) with number and name, a search box that jumps to a Pokémon of the book by name or number, and the List view's filters (type, generation, category), which open the List view already filtered. One row on phones. | 1 |
 | ARC-F21 | **Two books open** (D123): "Compare" on an entry, then a second Pokémon; each is condensed into one page, side by side: header, base stats with each difference marked, type effectiveness with the differences marked, abilities; a form selector on each side; stacked on phones. "Compare in battle" opens ABACUS's matchup grid (CMP-F07) with both, from Phase 3. | 2 |
-| ARC-F22 | **The laurel** (D162): on the entry's left page, a laurel for each form that won the VGC World Championships (Masters division), with the count when it won more than once, also shown on that form's tab; never on a form that didn't win. Choosing it turns to the World Champion page: per win, newest first, year, place, game and regulation, the champion and country, the team of six linking to their entries with this form highlighted, its set where published, and the source; from Phase 3 «Abrir en LEGIO» and «Ver la final» when the CIRCUS covers the event. The List view gains the «Campeones del mundo» filter (ARC-F02). | 1 |
+| ARC-F22 | **The laurel** (D162): on the entry's left page, a laurel for each form that won the VGC World Championships (Masters division), with the count when it won more than once, also shown on that form's tab; never on a form that didn't win. A battle-only form that won (Mega Evolution, Primal Reversion, Zacian's Crowned forme) shares the win with the form it comes from, so both carry the laurel (D163). Choosing it turns to the World Champion page: per win, newest first, year, place, game and regulation, the champion and country, the team of six linking to their entries with this form highlighted, its set where published, and the source; from Phase 3 «Abrir en LEGIO» and «Ver la final» when the CIRCUS covers the event. The List view gains the «Campeones del mundo» filter (ARC-F02). | 1 |
 
 ### Entry sections (ARC-F03)
 
@@ -277,7 +277,7 @@ Live querying of external APIs from the browser (A4); data for spin-off games; a
 - **Every section of the BIBLIOTHECA is a book** (D110): opened the same way, with chapters, thumb index and the List view; labels are bookmarks.
 - **Marks are not labels** (D121): a user's mark is the ribbon in the spine, private and shown only to that user; labels are tabs on the page edge, the same for everyone. Notes are plain text, never rendered as HTML (D98).
 - **The comparison states facts, never a verdict** (D123): no "better" or "winner"; the battle side is ABACUS's.
-- **The laurel belongs to the form** (D162): a form carries it only if it played a winning World Championships final in the Masters division; the species never inherits it from a form. Its page states what was won, never a verdict, and is separate from the competitive section, which stays Smogon's data (D83).
+- **The laurel belongs to the form** (D162): a form carries it only if it played a winning World Championships final in the Masters division; the species never inherits it from a permanent form; a battle-only form shares its win with the form it comes from (D163). Its page states what was won, never a verdict, and is separate from the competitive section, which stays Smogon's data (D83).
 - **Category labels come from the competitive data** (D109), never from the games' legendary flag; one label per Pokémon. Mythical is never shown as a kind of Legendary.
 
 ### Data
@@ -307,6 +307,7 @@ Global search (M0) links here. ARC-F11 sends a Pokémon to the teams hall, LEGIO
 - **ARC-F20** *Given* Charmander's page, *then* the bar shows previous #003 Venusaur and next #005 Charmeleon; *when* I type "25" or "Pikachu" in its box, *then* Pikachu's page opens; *when* I choose Fire in its filters, *then* the List view opens filtered by Fire, with the filter in the URL.
 - **ARC-F21** *Given* Charizard's entry, *when* I compare it with Blastoise, *then* both appear on one page each, side by side, Speed shows Charizard +22, and Rock ×4 is marked only on Charizard; *when* I select Mega Charizard Y on the left, *then* only the left side changes; *when* I close the comparison, *then* Charizard's spread returns. (Phase 3) *When* I choose "Compare in battle", *then* ABACUS's matchup grid opens with both.
 - **ARC-F22** *Given* the entries of Alolan Marowak and Marowak, *then* the laurel shows on Alolan Marowak's page and, on Marowak's page, only on the Alolan form's tab. *Given* Incineroar, *then* the laurel shows «×3» and its page lists 2022, 2019 and 2018 in that order, each with six Pokémon and a source. *Given* Pachirisu, *when* I choose the laurel, *then* the page turns to the 2014 win with Sejun Park's team and Pachirisu highlighted. *When* I choose «Campeones del mundo» in the List view, *then* Alolan Marowak appears and Marowak doesn't.
+- **ARC-F22/D163** *Given* the 2026 win, *then* Dragonite and Mega Dragonite both show the laurel, Eternal Flower Floette and Mega Floette both show it and Floette doesn't; *given* Garchomp, *then* it shows «×3» (2026, 2014, 2012) and Mega Garchomp shows no laurel.
 - **ARC-F12** (Phase 3) *Given* usage data is loaded, *then* the VGC part shows the current rank and percentage and the best VGC record with format and month, each naming its source and period; a Pokémon never used in VGC shows "Sin registro VGC".
 
 **Testing approach:** unit tests for type effectiveness and filtering logic; end-to-end tests for list, entry, form switch and detail pages in both languages; prerender check that every entity page is generated.

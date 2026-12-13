@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.47 — approved 2026-12-13** · Owner: @Alex
+**Version 1.48 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.47, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.48, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -273,7 +273,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 ### M1.14b — The laurel · ~5–8 h
 
-- Settle Q104 (forms given by an item or taken in battle). The World Champions file in `pipeline/manual/` from 2011, every fact with its source, validated by the pipeline (DAT-F25).
+- The World Champions file in `pipeline/manual/` from 2011, every fact with its source, validated by the pipeline, with battle-only forms derived from Showdown's data (DAT-F25, D163).
 - The laurel on the entry and on the winning form's tab, the World Champion page after the spread, and the «Campeones del mundo» filter of the List view (ARC-F22, ARC-F02).
 - **Design review:** the wreath and the page (design §8, §14).
 
@@ -531,4 +531,5 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |
 | D162 | The laurel is built after the marks (M1.14b, about 5–8 h, mostly the data file); «Abrir en LEGIO» and «Ver la final» join M3.9 with the CIRCUS, which then reads its World Championships winners from the same file. |
+| D163 | Battle-only forms are derived by the pipeline in M1.14b; no change in time. |
 | D98 | `npm audit` and Dependabot join CI in M0.2; the first public deployment adds a Content Security Policy; the Phase 5 specification settles the account security checklist (Q91). |

@@ -6,6 +6,16 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-13 · The laurel on battle-only forms (D163)
+
+- **Done:**
+  - Checked that `main` is at `d94d5cc` and matches what was sent, and built from it.
+  - D163 closes Q104, by the owner's choice: permanent forms win alone (Alolan Marowak, Calyrex's Shadow Rider, masked Ogerpon); a battle-only form shares its win with the form it comes from, as winners' lists usually count it, so both carry the laurel (Dragonite and Mega Dragonite; Eternal Flower Floette and Mega Floette, not plain Floette). A Pokémon that won without its Mega Stone gives nothing to its Megas (Garchomp ×3, Mega Garchomp none). The file records the Pokémon and its item; the pipeline derives the form from Showdown's `battleOnly` and `requiredItem` (checked with `@pkmn/dex` 0.11.3).
+  - Docs updated: vision v1.64, decision map, modules v1.51, data strategy v1.25, design v1.45, roadmap v1.48, CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+
+---
+
 ## 2026-12-13 · The laurel: World Champions in the BIBLIOTHECA (D162)
 
 - **Done:**

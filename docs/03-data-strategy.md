@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.24 — approved 2026-12-13** · Owner: @Alex
+**Version 1.25 — approved 2026-12-13** · Owner: @Alex
 
 ## Document status
 
-Version 1.24, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.25, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.24, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.25 adds, in section 21, how battle-only forms share a win with the form they come from (D163).
 - Version 1.24 adds the World Champions list for the BIBLIOTHECA's laurel (D162), in section 21, which also becomes the CIRCUS's source for World Championships winners.
 - Version 1.23 adds the Pokémon Mystery Dungeon portraits for the users' avatars (D160), in section 20, with their credits (section 12) and the avatar choice in browser storage (section 10); and Delphox's reading (D161), scored from base stats, types and PokéAPI's colour and shape, with its question pool among our own texts (section 16).
 - Version 1.22 corrects section 9: the COLOSSEUM's engine needs no generation 9 fallback, since the Champions mod inherits it (engine spike, Q75).
@@ -381,7 +382,7 @@ The laurel (ARC-F22) needs, for each VGC World Championships, the Masters champi
 
 - **Coverage:** the Masters division only, from 2011, the first World Championships with a VGC Masters division (2009 and 2010 had Juniors and Seniors only); 2020 and 2021 were not held. Fourteen finals by 2026.
 - **Sources:** Pokémon's official World Championships pages, which publish the Masters results and top teams for recent years; for older years, community records (Bulbapedia, Victory Road), each cross-checked with a second source. Open team lists, from the 2023 season, add each Pokémon's ability, item and moves; earlier teams are recorded only as far as a source shows them, never completed by guesswork.
-- **Forms:** each Pokémon is stored as the form that played (`marowak-alola`, `calyrex-shadow`), mapped to our form IDs; forms the Pokédex does not separate (Gastrodon's East Sea) are stored as the form it shows. Forms given by a held item or taken in battle wait for Q104.
+- **Forms:** each Pokémon is stored as the form that played (`marowak-alola`, `calyrex-shadow`), mapped to our form IDs; forms the Pokédex does not separate (Gastrodon's East Sea) are stored as the form it shows. **Battle-only forms** (D163) are not typed by hand: the file records each Pokémon with its item, as the team list shows it, and the pipeline reads Showdown's data (`battleOnly`, `requiredItem`) to give the win to the battle-only form as well (Dragonite with its Mega Stone: Dragonite and Mega Dragonite; Eternal Flower Floette with its Mega Stone: both, never plain Floette; Zacian with the Rusted Sword: Zacian and Crowned Zacian). Masked Ogerpon is a permanent form there, so it wins alone. Where an older source names a Mega Evolution without its item, the Mega and its base form are recorded.
 - **Upkeep:** one entry a year, after the World Championships in August, once the official results are out (section 13: wait for them, then cross-check).
 - **One source for winners:** from Phase 3, the CIRCUS's «Campeón» label (D134) reads a World Championships' winner from this file, so a winner is written once; the tournaments file keeps the replays and every other team list.
 - **People:** as in section 15: adults of the Masters division, name and country only, removed on request.

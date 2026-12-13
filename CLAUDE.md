@@ -78,7 +78,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   The laurel (D162, Phase 1): a form that won the VGC World Championships (Masters, from 2011) carries a laurel on
   its entry and form tab, never the species; it opens the World Champion page (year, place, champion, team of six,
   source); a «Campeones del mundo» List filter; one hand-curated file, the CIRCUS's winner source from Phase 3.
-  Forms given by an item or in battle (Megas): Q104.
+  A battle-only form (Mega, Primal, Crowned Zacian) shares its win with the form it comes from (D163).
 - Items (D99–D101): the ARMAMENTARIUM, a book of the BIBLIOTHECA (no menu entry, Mew presents it), shows every
   item from PokéAPI; battle items (those in Showdown's data) get the full page, with availability in the current game
   from the Champions mod. Opens on items available in the current game. LEGIO marks and warns about unavailable items.
