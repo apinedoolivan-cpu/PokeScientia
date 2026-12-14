@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-14 · The best Smogon tier ever (D164)
+
+- **Done:**
+  - Checked that `main` is at `4a81a27` and built from it.
+  - Reviewed formats against Showdown's `config/formats.ts`: a format is a `mod`, a game type, a ruleset and bans; a tier is a label on each species, and tier formats ban by those labels (UU is OU's rules plus a ban on OU and UUBL). Smogon's doubles tiers stop at DUber, DOU, DUU; most Pokémon are the unranked «(DUU)».
+  - Free and Current regulation stay the two formats. D164: the competitive section shows each Pokémon's best Smogon tier ever, doubles and singles, with the generation (final tier of each generation, only real tiers), so Pokémon that shone only in lower tiers keep their story. Tier-limited pools and own banlists were considered and dropped: a format means something only because people play it.
+  - P10 narrowed: only formats people play, as an optional check on Free teams; Champions-mechanics formats cheap, others labelled; past Smogon formats stay out.
+  - Docs updated: vision v1.66, modules v1.53, data strategy v1.26, decision map, CLAUDE.md.
+- **Open:** CIR-F05 says a CIRCUS team opens as «Free format with warnings for teams from earlier games», but STR-F17 says Free has no legality warnings; one needs rewording.
+- **Next:** the names review. M0.1 when the owner is ready.
+
+---
+
 ## 2026-12-13 · One wreath per win (D162 amended)
 
 - **Done:**

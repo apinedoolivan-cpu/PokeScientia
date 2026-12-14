@@ -115,7 +115,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   Showdown's tags, one per Pokémon: Legendary (Sub-legendary or Restricted), Mythical (never a kind of Legendary),
   Ultra Beast, Paradox; each group's legality read from the regulation data.
 - Competitive section (D83): every entry shows Smogon data only, VGC first (current usage, best usage ever in any
-  VGC format, common sets; Phase 3), then Smogon Doubles and singles tiers (Phase 1). No hand-made Pokémon ranking.
+  VGC format, common sets; Phase 3), then Smogon Doubles and singles tiers (Phase 1), each with the best tier ever
+  reached and its generation (D164). No hand-made Pokémon ranking, and no tier pools or formats of our own (P10).
 - Persistence (D3, D4): local-first in the browser; accounts and sync later via the Go backend.
 - Architecture (D45–D54): `pipeline/` (own package; manual files in `pipeline/manual/`) writes committed JSON
   to `frontend/public/data/`. Every page prerendered (`outputMode: static`), Spanish source under `/es/`, English

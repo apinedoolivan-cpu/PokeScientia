@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.25 — approved 2026-12-13** · Owner: @Alex
+**Version 1.26 — approved 2026-12-14** · Owner: @Alex
 
 ## Document status
 
-Version 1.25, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.26, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.25, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.26 adds, in section 3, each Pokémon's best Smogon tier in any generation (D164), read from the same per-generation tier data.
 - Version 1.25 adds, in section 21, how battle-only forms share a win with the form they come from (D163).
 - Version 1.24 adds the World Champions list for the BIBLIOTHECA's laurel (D162), in section 21, which also becomes the CIRCUS's source for World Championships winners.
 - Version 1.23 adds the Pokémon Mystery Dungeon portraits for the users' avatars (D160), in section 20, with their credits (section 12) and the avatar choice in browser storage (section 10); and Delphox's reading (D161), scored from base stats, types and PokéAPI's colour and shape, with its question pool among our own texts (section 16).
@@ -99,7 +100,7 @@ Neither source is enough alone: Showdown has the mechanics but no Spanish; Poké
 | Learnsets (DAT-F05) | Showdown | — |
 | Type chart (DAT-F06) | Showdown | — |
 | Legality and format rules (DAT-F08) | Showdown Champions mod | Hand-maintained regulation file for name and dates |
-| Smogon tiers: Champions singles, National Dex, Doubles (DAT-F14) | Showdown (`tier` in the Champions mod, `natDexTier`, `doublesTier` of each generation) | — |
+| Smogon tiers: Champions singles, National Dex, Doubles, best tier ever (DAT-F14, D164) | Showdown (`tier` in the Champions mod, `natDexTier`, `tier` and `doublesTier` of each generation, through `@pkmn/dex`'s `forGen`) | — |
 | VGC usage history (DAT-F15, Phase 3) | Smogon's statistics archive | — |
 | Search index (DAT-F10) | Built from the above | — |
 
