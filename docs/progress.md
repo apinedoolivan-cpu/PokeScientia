@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-16 · Shiny Noctowl (D166)
+
+- **Done:**
+  - Checked that `main` is at `ebdfa7a` (D165) and matches what was sent, and built from it.
+  - Owner's review: Noctowl is right for the ATHENAEUM in meaning, but not memorable beside the other presenters. Instead of replacing it, D166 shows it shiny: the only shiny presenter and featured Pokémon; the gold marks it as rare, and it is Ash's Noctowl (the first Shiny in the anime, small and unusually intelligent, turning its head to think). A golden-statue reading was set aside: it goes against D91, and Athena's owl was struck on silver coins.
+  - Images checked: PokéAPI has the shiny official artwork for #164; SpriteCollab has a shiny Noctowl portrait with all 16 standard expressions (for Q103).
+  - Docs updated: vision v1.68, design v1.48, data strategy v1.27, CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+
+---
+
 ## 2026-12-15 · How a Pokémon is played (D165)
 
 - **Done:**

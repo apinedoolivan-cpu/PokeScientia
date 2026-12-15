@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.47 — approved 2026-12-15** · Owner: @Alex
+**Version 1.48 — approved 2026-12-16** · Owner: @Alex
 
 ## Document status
 
-Version 1.47, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.48, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -194,7 +194,7 @@ The same frame in every hall: the presenter stands **under a Roman arch**, on a 
 - **Phase 6 (D82, D158):** each presenter becomes the AI assistant's voice in its hall, the project's distinguishing feature, as the hall's *genius loci*, and can hand a question to another presenter. All presenters are peers. The companion mode is a natural way to reach it; details are open (Q82).
 - **The user's portrait (D160):** the user's Pokémon Mystery Dungeon portrait stands beside their own messages when they talk to a presenter (Phase 6), and beside their posts in the FORUM (Phase 7). The idea of the presenters speaking through their own PMD portraits, in a chat in PMD's dialogue style with expressions that fit what they say, is liked by the owner and open until a real execution is seen (Q103).
 - **Portraits are pixel art:** 40×40, always scaled by whole multiples (2×, 3×) with pixelated rendering, never smoothed; in the same family as the pixel Solrock and Lunatone of the theme switch (D113).
-- **Image treatment (Proposal DP-4):** official artwork in **original color** by default. A duotone or "statue" treatment of presenters is ruled out (D91): they will speak for the assistant, so they look alive.
+- **Image treatment (Proposal DP-4):** official artwork in **original color** by default. A duotone or "statue" treatment of presenters is ruled out (D91): they will speak for the assistant, so they look alive. **One exception: Noctowl is shown shiny** (D166), the only shiny presenter and the only shiny Pokémon the academy features; its gold is the shiny's own colouring, never a statue.
 
 ### Cast (D84)
 
@@ -210,7 +210,7 @@ Four rules (D82, D84, D91, D94): a presenter's **lore or a clear symbol must tel
 | BIBLIOTHECA | **Mew** | Said to carry the DNA of every Pokémon: the natural keeper of a book about all of them |
 | LEGIO | **Falinks** | Designed after a military formation, and literally a group of six |
 | ABACUS | **Metagross** | Its Pokédex entries describe four brains that solve complex calculations faster than a supercomputer and analyze opponents precisely |
-| ATHENAEUM | **Noctowl** | The owl of Athena, symbol of wisdom (our association, not Game Freak's); turns its head to think, and in lore sees several futures and chooses one after weighing them. The real Athenaeum, founded by Hadrian in Rome, was a school, so the owl presides over a hall that teaches (D106) |
+| ATHENAEUM | **Noctowl** (shiny, D166) | The owl of Athena, symbol of wisdom (our association, not Game Freak's); turns its head to think, and in lore sees several futures and chooses one after weighing them. The real Athenaeum, founded by Hadrian in Rome, was a school, so the owl presides over a hall that teaches (D106). Shown **shiny**, the only shiny presenter: the golden plumage marks it as rare and makes it memorable, and it is the Noctowl players remember, Ash's (the first Shiny in the anime, small and unusually intelligent). Its introduction or a «¿Sabías que…?» from Mew may mention the rare golden owl of Ilex Forest, never retelling the anime |
 | CIRCUS | **Rillaboom** | The herald of the games, like the Roman *praeco*: a drummer whose troop is led by whoever wins a drumming battle, and a face competitive players know (the most used Pokémon on the Champions VGC ladder in Regulation M-C) |
 | COLOSSEUM | **Incineroar** | A wrestler for the arena, and a face of competitive play |
 | FORUM | **Braviary** (Unova form) | The Roman *aquila*, the eagle that carried **SPQR**, "the Senate and People of Rome": the emblem of the people who met in the forum. Its lore calls it a motif for emblems, and the "soldiers of the sky" that fight tirelessly to protect their friends. Jupiter's eagle carried his will, and any bird links to messages |
@@ -625,6 +625,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D160, D161 | «Tu Pokémon» in Settings and the user's PMD portrait as pixel art (sections 3, 7); Delphox's reading as a conversation in AENIGMA (section 9). |
 | D162 | The laurel on the entry's left page and on the winning form's tab, and the World Champion page after the spread (section 8). |
 | D163 | A battle-only form and the form it comes from both carry the laurel (section 8). |
+| D166 | Noctowl is shown shiny, the only shiny presenter and featured Pokémon; alive, never a statue (section 7). Amends D91 and DP-4's default. |
 
 ### Proposals awaiting approval
 
@@ -635,7 +636,7 @@ Each proposal is decided on a real page at a fixed review point in the roadmap (
 | DP-1 | Navigation: top bar on desktop, "Salas" full-screen menu on phones, hall header and breadcrumb | 3 |
 | DP-2 | Typography: Cinzel for inscriptions and names, Alegreya Sans for everything else; scale and rules | 5 |
 | DP-3 | Presenter frame: the presenter, shown alive, under a Roman arch on an inscribed plinth, same in every hall | 7 |
-| DP-4 | Official artwork shown in original color by default | 7 |
+| DP-4 | Official artwork shown in original color by default (Noctowl shiny, D166) | 7 |
 | DP-5 | Page turn: on the spine (desktop), slide (phone), crossfade (reduced motion) | 8 |
 | DP-6 | Layout: 12-column grid, spacing scale, 2 px corners, breakpoints, page templates | 9 |
 | DP-7 | Motion: ceremonial character, durations and easing | 11 |

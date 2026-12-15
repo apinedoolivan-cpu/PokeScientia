@@ -136,7 +136,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   never plays for the trainer or makes them win; its main use is the turn advisor. Code calculates, the AI explains and never
   invents numbers; a predictable tutor, not a perfect opponent. The rival and the advisor share one action scoring.
   Its voice is each hall's presenter, peers that can hand questions to each other (D82; details Q82).
-- Presenters (D84): Arcanine (ATRIUM), Mew (BIBLIOTHECA), Falinks (LEGIO), Metagross (ABACUS), Noctowl (ATHENAEUM),
+- Presenters (D84): Arcanine (ATRIUM), Mew (BIBLIOTHECA), Falinks (LEGIO), Metagross (ABACUS), Noctowl (ATHENAEUM,
+  shiny, D166: the only shiny presenter or featured Pokémon),
   Incineroar (COLOSSEUM), Delphox (AENIGMA), Braviary (FORUM, D89: the *aquila* of SPQR, a guardian with moderation as
   its role), Rillaboom (CIRCUS, D105: the herald). Presenters need not be Roman; each fits through lore, personality
   and role. Each has a vivid personality of its own matching its hall, and is shown alive, never as a statue (D91,

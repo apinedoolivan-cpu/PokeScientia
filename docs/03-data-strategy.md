@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.26 — approved 2026-12-14** · Owner: @Alex
+**Version 1.27 — approved 2026-12-16** · Owner: @Alex
 
 ## Document status
 
-Version 1.26, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.27, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -172,7 +172,7 @@ Package versions and the PokéAPI commit are pinned, so the same inputs always g
 
 | Image set (PokéAPI sprites repository) | Looks like | Used for |
 | --- | --- | --- |
-| Official artwork (about 1,540, including forms) | Large, high-quality illustrations | Pokédex entry header, presenters, academy entrance |
+| Official artwork (about 1,540, including forms) | Large, high-quality illustrations | Pokédex entry header, presenters, academy entrance; Noctowl from the shiny set (`official-artwork/shiny/164.png`, D166) |
 | Default sprites | Small 96×96 in-game sprites | Lists, search results, team slots: light and fast |
 | Animated battle sprites, **front and back** (about 1,470 each) | Animated images | Battle stage, COLOSSEUM (Phase 4): front for the opponent, back for your side |
 | HOME renders | 3D-style renders, with shiny and female variants | Optional alternative to artwork |
@@ -372,6 +372,8 @@ The users' avatars come from **PMDCollab's SpriteCollab repository** on GitHub, 
 - **Credits:** `tracker.json` gives each species' and form's portrait credit (an artist ID), and `credit_names.txt` turns IDs into names and links. The pipeline builds the portrait index (DAT-F23) and the credits list from them; About credits every artist whose portrait can be chosen, and the picker shows the chosen portrait's artist.
 
 **Linking, not storing** (as D40): images are linked through `raw.githubusercontent.com`, pinned to a commit, and served through the `ImageService` with the original fallback (X-15). Only the index is committed. The same risk as section 7 applies: GitHub's raw service is not a CDN; if the site is deployed publicly and grows, mirror the few files in use.
+
+**Shiny Noctowl (D166, Q103):** if presenters speak through PMD portraits, Noctowl uses its shiny portrait (`portrait/0164/0000/0001/`), which has all 16 standard expressions (checked on 2026-12-16).
 
 **Mapping forms:** SpriteCollab numbers forms inside each species' folder (`0001`, `0002`…, named in `tracker.json`); a small hand-written map in `pipeline/manual/` ties them to our form IDs (`ninetales-alola`), and the build reports any form left unmapped.
 
