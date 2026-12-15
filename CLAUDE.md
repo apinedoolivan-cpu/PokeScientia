@@ -117,6 +117,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - Competitive section (D83): every entry shows Smogon data only, VGC first (current usage, best usage ever in any
   VGC format, common sets; Phase 3), then Smogon Doubles and singles tiers (Phase 1), each with the best tier ever
   reached and its generation (D164). No hand-made Pokémon ranking, and no tier pools or formats of our own (P10).
+  How a Pokémon is played (D165, Phase 6): Noctowl explains it on its ATHENAEUM usage page from the most common
+  set, labelled as assembled; code gives the facts; no hand-written analyses. Link from the entry open (Q106).
 - Persistence (D3, D4): local-first in the browser; accounts and sync later via the Go backend.
 - Architecture (D45–D54): `pipeline/` (own package; manual files in `pipeline/manual/`) writes committed JSON
   to `frontend/public/data/`. Every page prerendered (`outputMode: static`), Spanish source under `/es/`, English

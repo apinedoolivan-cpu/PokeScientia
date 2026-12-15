@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-15 · How a Pokémon is played (D165)
+
+- **Done:**
+  - Owner's question: when a trainer looks at a Pokémon in the BIBLIOTHECA and wonders how it is played (Azumarill: Belly Drum, Sitrus Berry, Aqua Jet), where does the project answer it? Not LEGIO, which works on the trainer's own team. The ATHENAEUM's common sets (CMP-F02) show the pieces but not how they fit, and Smogon's usage statistics count each field on its own, so the data can't tell which pieces go together.
+  - Considered: Smogon's written analyses (copyrighted, D41); grouping complete sets from CIRCUS team lists (few events, no spreads); a hand-written file of combos detected in the common sets (too many strategies to keep).
+  - D165: from Phase 6, Noctowl explains how a Pokémon is played on its ATHENAEUM usage page, from the most common set; code gives the facts and effect texts, the set is labelled as assembled, split usage is stated, and an unused Pokémon gets no invented plan (Noctowl may explain from its facts why none stands out). New AIA-F10.
+  - Q106 opened: a «¿Cómo se juega?» link from the BIBLIOTHECA entry to the usage page, for the ATHENAEUM's specification.
+  - Docs updated: vision v1.67, modules v1.54, design v1.47, decision map, CLAUDE.md.
+- **Next:** the names review. M0.1 when the owner is ready.
+
+---
+
 ## 2026-12-14 · The best Smogon tier ever (D164)
 
 - **Done:**

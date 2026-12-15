@@ -1,6 +1,6 @@
 # Pokescientia — Decision Map
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 Every product and technical decision, grouped by when it must be made. This file is the only place open questions are tracked. When a question is decided, its approved text goes into [`01-vision-and-requirements.md`](01-vision-and-requirements.md) (or the relevant doc) as a `D` entry, and its row here changes to **Decided**.
 
@@ -14,7 +14,7 @@ Every product and technical decision, grouped by when it must be made. This file
 | B. Architecture (before `ng new`) | 19 | 0 |
 | C. Data strategy | 8 | 0 |
 | D. Design spec | 8 | 3 |
-| E. Later phases | 7 | 23 |
+| E. Later phases | 8 | 24 |
 | F. Working process | 5 | 0 |
 
 Parked ideas (section G) are not counted: they are out of scope until the owner reopens them.
@@ -140,6 +140,8 @@ Parked ideas (section G) are not counted: they are out of scope until the owner 
 | Q102 | **Personal mute in the FORUM** (D87, from Q101). **Leaning, not decided:** a **personal mute** (hide a user's posts and replies for yourself only; the only data is the list of IDs you chose, stored with your account); no **blocking** (complex in public threads, little to protect without private messages, D87); no **softban or shadowban** (deceptive by design, and restricting visibility is the kind of decision users are expected to be told about under the Digital Services Act, Q86; the honest ladder of D87 and the ACTA stay). | Phase 7 specification |
 | Q103 | **Presenters as PMD portraits in conversations** (D160). The owner likes the idea of the assistant as a chat in Pokémon Mystery Dungeon's dialogue style: each presenter's message with that presenter's PMD portrait and an expression that fits what it says, the user's messages with their own avatar; to be judged on a real execution before deciding. Open: whether the PMD portrait is used only in conversations (the hall header keeping the official artwork under the arch, DP-3, DP-4) or everywhere a presenter appears; how the expression is chosen (by code from the kind of reply, from a fixed list, never invented by the model, D76); how it sits with the companion mode and Q82's switch that turns the personas off. | Phase 6 specification |
 | Q104 | **The laurel and forms given by an item or taken in battle** (D162). Decided → **D163**: permanent forms win alone; a battle-only form (Mega Evolution, Primal Reversion, Zacian's Crowned forme) shares its win with the form it comes from, so both carry the laurel. | Decided |
+| Q105 | **How a Pokémon is played** (proposed by the owner on 2026-12-15). In the BIBLIOTHECA a trainer wonders how a Pokémon is played (Azumarill: Belly Drum, Sitrus Berry, Aqua Jet). Common sets (CMP-F02) show the pieces but not how they fit, and Smogon's usage statistics count each field on its own. Considered: Smogon's written analyses (copyrighted, D41); grouping complete sets from CIRCUS team lists (few events, no spreads); a hand-written file of combos detected in the common sets (too many strategies to keep). | Decided → D165 (Noctowl explains it from the most common set, Phase 6) |
+| Q106 | **From the BIBLIOTHECA to the ATHENAEUM** (D165). The entry shows the common sets in place (ARC-F12), but no link from the entry to the Pokémon's usage page is specified, and that page is where a trainer learns how it is played. Proposed, not decided: a «¿Cómo se juega?» / "How is it played?" link in the entry's competitive section, opening the usage page; for a Pokémon not used in the current regulation, the link still opens the page, which says so (and, from Phase 6, Noctowl's explanation, D165 (3)). | ATHENAEUM specification (before Phase 3) |
 | Q8 | AI model source. Options noted, not decided: the owner's own API key entered in settings (never stored or paid by the site), a provider's free tier, or a small model running in the browser. Must respect R7 (free resources); the turn advisor's steps 1–3 work without any model (D76). | Phase 6 |
 | Q74 | AI assistant presenter. Magearna (the leaning) and Rotom were considered on 2026-11-09; neither fitted both the academy and an AI. | Decided → D82 (each hall's presenter is the assistant's voice) |
 | Q82 | **AI assistant voices** (D82). Open, options noted: **hand-offs** between presenters (what passes along: a short structured summary of team, turn and question, not the whole conversation); **different models per presenter**, possible because only the voice depends on the model (tied to Q8); a **plain label** on every assistant panel saying it is an AI speaking through the character; a **switch that turns personas off** for a neutral academy voice, like D79's image fallback; **one shared core prompt** plus a short style card per presenter, in both languages; **how much character** the voice may show against D76's predictable tutor (numbers, evidence and assumptions drawn by code in neutral UI, never in character); each voice is an **original academy role**, not an imitation of the Pokémon's official personality; the companion mode (design §7) as the way to reach the assistant. If a switch to turn the personas off is adopted, it lives in Settings (D112). | Phase 6 |
