@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-16 · A Smogon tier filter in LEGIO (D167)
+
+- **Done:**
+  - Checked that `main` is at `9546f78` (D166) and built from it; D164 was checked earlier against `d1b929d`.
+  - Owner's question: how to build an NU team. Before this, a Free team imported from Showdown and tagged was the only way; nothing helped find the Pokémon. D167 adds a fifth competitive filter: a Smogon tier list (Generation 9 singles or Doubles, Champions singles, National Dex) and a tier, read as "allowed in" it, as Smogon's formats work (checked against Showdown's `config/formats.ts`: NU is RU's rules plus a ban on RU and NUBL). A search aid only: not saved on the team, no warnings, Pokémon only; legality stays Showdown's (P10 unchanged).
+  - Docs updated: vision v1.69, modules v1.55, data strategy v1.28, architecture v1.39, design v1.49, roadmap v1.49, decision map, CLAUDE.md.
+- **Open:** CIR-F05 says a CIRCUS team opens as «Free format with warnings for teams from earlier games», but STR-F17 says Free has no legality warnings; one needs rewording.
+- **Next:** the names review. M0.1 when the owner is ready.
+
+---
+
 ## 2026-12-16 · Shiny Noctowl (D166)
 
 - **Done:**

@@ -1,15 +1,15 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.48 — approved 2026-12-13** · Owner: @Alex
+**Version 1.49 — approved 2026-12-16** · Owner: @Alex
 
 ## Document status
 
-Version 1.48, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.49, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
 - Changes are recorded in the vision's decision log. Later phases are added as new versions of this document.
-- New decisions from this document: **D65–D67** (section 12). Version 1.1 adds the active team and team-centered calculation (D68, D69); version 1.2 adds type tiers and the member coverage view (D71, D72); version 1.3 redefines Phase 4 (D73–D75); version 1.4 adds the action scoring and the turn advisor (D76, D77); version 1.5 adds low-cost accessibility checks (D78); version 1.6 adds the image fallback switch and music (D79, D80); version 1.7 adds Smogon tiers (D81); version 1.8 adds the presenters as the assistant's voice to Phase 6 (D82); version 1.9 adds the competitive section and the VGC usage history (D83); version 1.10 adds the FORUM as Phase 6 and moves the quiz and the AI assistant to Phase 7 (D85–D87); version 1.11 casts Braviary for the FORUM (D89); version 1.12 makes Braviary the voice of moderation in Phase 7 (D90, D91); version 1.13 adds the `/commit-message` skill to M0.1 (D93); version 1.14 adds the presenters' responsibilities to Phase 7 (D94); version 1.15 adds PokéPaste links and the team sheet to Phase 2 (D95); version 1.17 adds low-cost security checks (D98); version 1.18 adds the ARMAMENTARIUM and every item (D99–D101); version 1.19 adds the CIRCUS to Phase 3 (D102–D105); version 1.44 makes the AI assistant and AENIGMA Phase 6 and the FORUM Phase 7, last and optional (D157, D158).
+- New decisions from this document: **D65–D67** (section 12). Version 1.1 adds the active team and team-centered calculation (D68, D69); version 1.2 adds type tiers and the member coverage view (D71, D72); version 1.3 redefines Phase 4 (D73–D75); version 1.4 adds the action scoring and the turn advisor (D76, D77); version 1.5 adds low-cost accessibility checks (D78); version 1.6 adds the image fallback switch and music (D79, D80); version 1.7 adds Smogon tiers (D81); version 1.8 adds the presenters as the assistant's voice to Phase 6 (D82); version 1.9 adds the competitive section and the VGC usage history (D83); version 1.10 adds the FORUM as Phase 6 and moves the quiz and the AI assistant to Phase 7 (D85–D87); version 1.11 casts Braviary for the FORUM (D89); version 1.12 makes Braviary the voice of moderation in Phase 7 (D90, D91); version 1.13 adds the `/commit-message` skill to M0.1 (D93); version 1.14 adds the presenters' responsibilities to Phase 7 (D94); version 1.15 adds PokéPaste links and the team sheet to Phase 2 (D95); version 1.17 adds low-cost security checks (D98); version 1.18 adds the ARMAMENTARIUM and every item (D99–D101); version 1.19 adds the CIRCUS to Phase 3 (D102–D105); version 1.44 makes the AI assistant and AENIGMA Phase 6 and the FORUM Phase 7, last and optional (D157, D158); version 1.49 adds the Smogon tier filter to M2.7b (D167).
 
 ## 1. Planning principles
 
@@ -351,7 +351,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 ### M2.7b — Competitive filters · ~5–8 h
 
-- The filter panel in the Pokémon picker (STR-F34, D150): base Speed, learns a move, type and resistance, provides a doubles role, as pure functions in `domain/`; the finer groups of the doubles categories (DAT-F11); opening the picker from the defensive analysis, the doubles essentials and the speed tiers with the filter set. Comes after M2.6 and M2.7, whose analyses open it. Q100 is reviewed here, once the analyses are working.
+- The filter panel in the Pokémon picker (STR-F34, D150): base Speed, learns a move, type and resistance, provides a doubles role, Smogon tier (D167), as pure functions in `domain/`; the finer groups of the doubles categories (DAT-F11); opening the picker from the defensive analysis, the doubles essentials and the speed tiers with the filter set. Comes after M2.6 and M2.7, whose analyses open it. Q100 is reviewed here, once the analyses are working.
 
 **Done when:** STR-F34 acceptance criteria pass in both languages, with keyboard and on a phone.
 
@@ -527,6 +527,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D151, D152 | The way back is built with the active team (M2.9, about 1–2 h more); tags, filters, search and sort in their own milestone after versions and variants (M2.12b, about 6–9 h); the formation filter joins in Phase 3 with formations (M3.5). |
 | D153 | The field panel is built with the calculator in M3.1 (about 2–3 h more). |
 | D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
+| D167 | The Smogon tier filter is built with the others in M2.7b, adding about an hour. |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

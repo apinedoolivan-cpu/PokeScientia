@@ -90,7 +90,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   analysis differences); a formation chosen by the trainer with a checklist of plain premises, never recognized by code
   (Phase 3); the game plan: openings (four chosen by the trainer, described by code) and matchup notes; private.
   Competitive filters (D150): in the slot's Pokémon picker, also opened from the analyses: base Speed (base stat only),
-  learns a move, type and resistance, provides a doubles role; the trainer filters, the code never ranks or picks.
+  learns a move, type and resistance, provides a doubles role, Smogon tier («allowed in» a tier, D167: a search aid,
+  never saved on the team or warned about); the trainer filters, the code never ranks or picks.
   One team at a time (D151): «Volver a» the previous team in the strip. Library (D152): personal tags with no behaviour
   («En construcción» ready-made), filters by tag, Pokémon, format and warnings, search, sort, warning count per team.
 - ABACUS (D127–D129): the spread optimizer works on one Pokémon against benchmarks, each with its own opponent;

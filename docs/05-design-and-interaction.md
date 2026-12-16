@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.48 — approved 2026-12-16** · Owner: @Alex
+**Version 1.49 — approved 2026-12-16** · Owner: @Alex
 
 ## Document status
 
-Version 1.48, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.49, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -430,7 +430,7 @@ The editor keeps its Tool layout; three panels join the analysis:
 
 ### LEGIO: the competitive filters (D150)
 
-The Pokémon picker of a slot opens as a panel: the name search on top, «Filtros» / "Filters" below it, folded on phones. Four groups: «Velocidad base» / "Base Speed" (more or less than, and a number, a member or a Pokémon), «Aprende» / "Learns" (moves), «Tipo y resistencia» / "Type and resistance", «Aporta» / "Provides" (Viento Afín / Tailwind, Espacio Raro / Trick Room, Frena al rival / Slows the opponent, Sorpresa / Fake Out, Intimidación / Intimidate, Redirección / Redirection, Ataque múltiple / Spread move, Prioridad / Priority; Spanish names checked against the official ones when built). Active filters show as removable chips above the results, with the count. Pokémon with the same base Speed sit under a line «Misma velocidad base» / "Same base Speed". Each row of the defensive analysis, each missing essential and each member of the speed tiers carries a small «Buscar» / "Find" that opens the picker with its filter set, on the first empty slot, or asking which member to replace when the team is full. No scores, stars or "recommended" marks.
+The Pokémon picker of a slot opens as a panel: the name search on top, «Filtros» / "Filters" below it, folded on phones. Five groups: «Velocidad base» / "Base Speed" (more or less than, and a number, a member or a Pokémon), «Aprende» / "Learns" (moves), «Tipo y resistencia» / "Type and resistance", «Aporta» / "Provides" (Viento Afín / Tailwind, Espacio Raro / Trick Room, Frena al rival / Slows the opponent, Sorpresa / Fake Out, Intimidación / Intimidate, Redirección / Redirection, Ataque múltiple / Spread move, Prioridad / Priority; Spanish names checked against the official ones when built), «Tier de Smogon» / "Smogon tier" (a list and a tier, read «Permitido en NU» / "Allowed in NU"; each result shows its tier as a small plain label; one line of help says tiers come from Smogon's formats, whose rules differ from Champions). Active filters show as removable chips above the results, with the count. Pokémon with the same base Speed sit under a line «Misma velocidad base» / "Same base Speed". Each row of the defensive analysis, each missing essential and each member of the speed tiers carries a small «Buscar» / "Find" that opens the picker with its filter set, on the first empty slot, or asking which member to replace when the team is full. No scores, stars or "recommended" marks.
 
 ## 10. Components (`ui/`, D49)
 
@@ -626,6 +626,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D162 | The laurel on the entry's left page and on the winning form's tab, and the World Champion page after the spread (section 8). |
 | D163 | A battle-only form and the form it comes from both carry the laurel (section 8). |
 | D166 | Noctowl is shown shiny, the only shiny presenter and featured Pokémon; alive, never a statue (section 7). Amends D91 and DP-4's default. |
+| D167 | The «Tier de Smogon» group in LEGIO's filter panel, each result labelled with its tier (section 9). |
 
 ### Proposals awaiting approval
 
