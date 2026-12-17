@@ -134,7 +134,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - COLOSSEUM (D73–D75): turn-by-turn battle testing in doubles. Turns are resolved by Showdown's engine (`@pkmn/sim`);
   never write battle rules ourselves. Analysis, not recreating the game. Joined to LEGIO (D137): "Test in the
   Colosseum", version or variant choice, restart with the current team, replay the same turns with another variant.
-  "Play this match" from ABACUS's board (D138). Battle summary: result and key moments by fixed rules (D139).
+  "Play this match" from ABACUS's board (D138). Battle summary: result and key moments by fixed rules (D139);
+  keys of the battle (D170): the opposing Pokémon that decided it, facts only, each opening its ATHENAEUM usage page.
   Practice, not matches (D147): testing mode is the hall; you choose both sides' four; real match mode is Phase 6.
 - AI assistant (D76, D77, D158, Phase 6, right after accounts): the project's distinguishing feature, a coach that
   never plays for the trainer or makes them win; its main use is the turn advisor. Code calculates, the AI explains and never

@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.51 — approved 2026-12-17** · Owner: @Alex
+**Version 1.52 — approved 2026-12-18** · Owner: @Alex
 
 ## Document status
 
-Version 1.51, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.52, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -429,7 +429,7 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 **Phase 4 — COLOSSEUM (`v0.5.0`).** The largest phase, on purpose (D73). Specify it fully first (LAB features, Q63), then three parts:
 
 1. **Battle engine spike** (Q75): check `@pkmn/sim` for Champions support, Free teams with Pokémon outside Champions (D154), forced outcomes, saving and restoring states, and simulation speed.
-2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), including "Test this opening" (D126), "Test in the Colosseum" from LEGIO, the version or variant choice, "Restart with the current team" and "Play this match" (STR-F33, LAB-F16, D137, D138), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12), replaying with another variant (LAB-F17) and the battle summary (LAB-F18, D139). Usable as text alone.
+2. **Testing mode, without animation:** battle setup from the active team (LAB-F07), including "Test this opening" (D126), "Test in the Colosseum" from LEGIO, the version or variant choice, "Restart with the current team" and "Play this match" (STR-F33, LAB-F16, D137, D138), the turn matrix (LAB-F08), playing turns with the engine (LAB-F09), chosen or real chance (LAB-F10), the turn history (LAB-F11) and branching (LAB-F12), replaying with another variant (LAB-F17) and the battle summary (LAB-F18, D139) with the keys of the battle (LAB-F19, D170). Usable as text alone.
 3. **The animated stage:** PixiJS setup, doubles stage, effect library, animated turns and playback controls with a reduced-motion version (LAB-F01, F02, F04–F06); the optional Three.js exploration (Q63).
 4. **The action scoring** (LAB-F15, D77) as a study aid in testing mode. Shape the standing luck rules (Q99) in the specification.
 
@@ -530,6 +530,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
 | D167 | The Smogon tier filter is built with the others in M2.7b, adding about an hour. |
 | D169 | The finals' data joins M3.8 (about 3–5 h more, once Q107 settles the sources) and the playlist joins M3.9 (about 1–2 h); «Sin vídeo oficial» joins the laurel's «Ver la final» in M3.9. |
+| D170 | The keys of the battle join the battle summary in Phase 4's testing mode (about 2–3 h more); Incineroar's reading of them comes with its review in Phase 6. |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

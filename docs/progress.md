@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-18 · The keys of a matchup (D170)
+
+- **Done:**
+  - Checked that `main` is at `aa1c62b` (Free-format wording) and built from it.
+  - Settled the sketch's last new link, COLOSSEUM → ATHENAEUM. D170: in Phase 4, «Claves del combate» names by code the opposing Pokémon that decided a battle, facts only, each opening its ATHENAEUM usage page, which shows how often it is met (usage, teammates) and how it fares against the active team; in Phase 6 Incineroar recommends how to prepare and offers the ATHENAEUM, where Noctowl weighs how often the matchup happens. No hand-written counters (D165); variant comparison (D124) unchanged. LAB-F19, AIA-F07.
+  - All the sketch's new links are now settled (D168, D169, D170); the hall explorer updated.
+  - Docs updated: vision v1.73, modules v1.59, design v1.51, roadmap v1.52, CLAUDE.md.
+- **Open:** Q82 (how presenters hand a conversation on): D168 and D170 follow the same shape, a presenter recommends within its hall and offers the ATHENAEUM. Q107 (team sources) before M1.14b.
+- **Next:** the names review, or Q82 when the owner wants it.
+
+---
+
 ## 2026-12-17 · The World Championship finals playlist (D169)
 
 - **Done:**

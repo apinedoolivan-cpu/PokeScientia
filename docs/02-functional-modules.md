@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.58 — approved 2026-12-17** · Owner: @Alex
+**Version 1.59 — approved 2026-12-18** · Owner: @Alex
 
 ## Document status
 
-Version 1.58, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.59, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -552,6 +552,7 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 | LAB-F16 | **Restart with the current team** (D137): starts the battle again with the team as it is now in LEGIO, keeping the rival and the opening. | 4 |
 | LAB-F17 | **Replay with another variant** (D137): the same turns (rival, opening, actions, forced outcomes) replayed with another variant or version of the family, as a new branch; stops at the first action the other variant cannot take and names it. | 4 |
 | LAB-F18 | **Battle summary** (D139): the result (won, lost or unfinished; tested results labelled, forced outcomes noted) and at most five key moments found by fixed rules from the history, ordered by turn. Facts only. | 4 |
+| LAB-F19 | **Keys of the battle** (D170): after the summary, «Claves del combate» / "Keys of the battle", under Incineroar's frame with fixed texts: the opposing Pokémon that decided the battle (at most two, by fixed rules: knockouts made, then damage dealt), each with facts only (its knockouts, whether any member outsped it, the most damage the team dealt to it and the most it dealt) and «Ver en el Ateneo» opening its usage page (CMP-F02, CMP-F15). No advice. | 4 |
 
 ### Rules
 
@@ -561,7 +562,7 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 - **The code never chooses four** (D147): at team preview the trainer chooses both sides' four and leads.
 - Every turn can be read as text in the history; the animation is optional and has a reduced-motion version (X-06).
 - A battle lives in the page while it is open. Saving and sharing battles is not part of the first version.
-- **The battle summary states facts, never a judgment** (D139): its key moments come from fixed rules over the history; why they happened is Incineroar's review in Phase 6 (AIA-F07).
+- **The battle summary states facts, never a judgment** (D139): its key moments come from fixed rules over the history; why they happened is Incineroar's review in Phase 6 (AIA-F07). The keys of the battle (LAB-F19, D170) are facts too; how often that matchup happens is the ATHENAEUM's.
 - The rival and the turn advisor share one action scoring (LAB-F15, D77). Anything that simulates the rival must **not** assume it always plays the top-scored action; simulations include other reasonable choices.
 - Pokémon images come only from the chosen sources; all effects, fields and UI are original work.
 
@@ -582,6 +583,7 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 - **STR-F33/LAB-F16** *Given* a battle started from LEGIO, *when* I change a move in LEGIO and choose "Restart with the current team", *then* the battle restarts with the new move, the same rival and the same opening.
 - **LAB-F17** *Given* three turns played with variant A, *when* I replay with variant B, *then* a new branch plays the same actions and forced outcomes with B and can be compared with A's turn by turn; *given* B lacks a move A used on turn 2, *then* the replay stops before turn 2 and names the move.
 - **LAB-F18** *Given* a finished battle where my Urshifu was knocked out on turn 2 before moving, *then* the summary shows the result and "Urshifu was outsped and knocked out on turn 2 before acting" among at most five key moments; *given* a forced critical hit decided a knockout, *then* that moment says so.
+- **LAB-F19** *Given* a finished battle where one opposing Pokémon knocked out two of my members and none of them outsped it, *then* «Claves del combate» names it with those two knockouts, «ningún miembro lo superó en velocidad» and the most damage each side dealt, with no suggested change; *when* I choose «Ver en el Ateneo», *then* its usage page opens.
 - **LAB-F13** (Phase 6) *Given* real match mode, *then* the rival's actions are chosen automatically, no outcome can be forced, and the rival's spreads and natures are not shown.
 
 **Testing approach:** unit tests for the setup, the rival's rules and the history and branching logic; tests that compare forced outcomes with the calculator's numbers; end-to-end tests for a full test battle (and, in Phase 6, a real match); the animated stage checked visually and in reduced motion.
@@ -666,7 +668,7 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 6, Delpho
 | AIA-F04 | **Moderation through Braviary** (D90). In the FORUM, users report a post by talking to Braviary. It reads the post against the public rules, says what it will do and why, may hide the post at once while it is reviewed, and proposes the penalty. A moderator confirms every penalty; appeals go to a person (D87). Acting alone on clear cases is open (Q88). | 7 |
 | AIA-F05 | **Inspection and fixes by Falinks** (D94). After a critique, Falinks proposes concrete fixes (a move or item swap, an illegal set, a spread conversion with STR-F19); the trainer accepts or rejects each one, and only accepted fixes change the team. It offers an inspection when a team enters the COLOSSEUM (LAB-F07) or is attached to a FORUM post (FOR-F03). It warns and proposes, never blocks (D27). | 6 |
 | AIA-F06 | **Metagame report by Noctowl** (D94). Noctowl writes a briefing in the ATHENAEUM when a new regulation arrives: what changed, what rose and fell, what to watch; with the FORUM (Phase 7, D157), also the weekly "metagame of the week" thread (FOR-F13), from ATHENAEUM's data. Every figure comes from the usage data; Noctowl explains it. | 6 (thread: 7) |
-| AIA-F07 | **Battle review by Incineroar** (D94). After a battle, Incineroar goes through the turn history (LAB-F11) and points out the two or three turns that decided it. The turns are found by code, where the estimated win chance (AIA-F03 step 3) swung most; Incineroar explains why. | 6 |
+| AIA-F07 | **Battle review by Incineroar** (D94). After a battle, Incineroar goes through the turn history (LAB-F11) and points out the two or three turns that decided it. The turns are found by code, where the estimated win chance (AIA-F03 step 3) swung most; Incineroar explains why. From the keys of the battle (LAB-F19) it also gives its reading of the matchup and recommendations to prepare, every fact checked by code, says what one battle can't show (luck, the choices made for the opponent), and offers to go further in the ATHENAEUM, where Noctowl weighs how often the matchup happens (D170; hand-offs: Q82). Recommendations only (D158). | 6 |
 | AIA-F08 | **Delphox hosts the games** (D94, D143). It words the riddles (QUZ-F04) and the ladder of hints (QUZ-F03), hosts the Grand Quiz (QUZ-F08) and its lifelines, accepts answers written in the player's own words and keeps the score; it may word the reading (QUZ-F11), never changing its result. The correct answer always comes from the data. | 6 |
 | AIA-F09 | **Matchup briefing by Noctowl** (D159). In the ATHENAEUM, from the matchup summary (CMP-F27) and the match board: possible leads on each side, what has to be protected, each side's win condition and the dangerous turns, each point opening its calculation in ABACUS (AIA-F02). Options with their reasons, never which four to bring (D158); it states what it assumes (assumed values; four of six brought). Battles already played against that opponent in the COLOSSEUM are optional extra evidence. Written for the rival when it is made rival, kept with it, marked out of date when either team changes and rewritten when next opened; for any other opponent on request («Informe de Noctowl» on the board). Any point can be copied into the team's matchup notes or game plan (STR-F29, D126) once the trainer confirms. | 6 |
 | AIA-F10 | **How a Pokémon is played, by Noctowl** (D165). On each Pokémon's usage page in the ATHENAEUM (and reached from its BIBLIOTHECA entry, Q106), Noctowl explains how it is played from its most common set: code gives the most common ability, item and moves with their percentages (CMP-F02) and each one's effect text; Noctowl explains how they work together, never relying on its own memory for mechanics or numbers (D76). The set is labelled as assembled from the statistics; where usage is split, Noctowl sets out the options. A Pokémon not used in the current regulation: Noctowl says so and may explain from its facts why no plan stands out, never inventing one. | 6 |
