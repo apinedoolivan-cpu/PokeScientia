@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.50 — approved 2026-12-17** · Owner: @Alex
+**Version 1.51 — approved 2026-12-17** · Owner: @Alex
 
 ## Document status
 
-Version 1.50, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.51, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -419,8 +419,8 @@ The phase starts with the calculator and the owner's own team (R20, D69), which 
 - [ ] **M3.5 — Fundamentals, formations and the learning path** (CMP-F16 to CMP-F18, CMP-F23, CMP-F24, DAT-F18, DAT-F21, STR-F30, D106, D107, D125, D131, D132) · ~22–35 h: the beginner pages and the path with its read marks; the formation pages with their live part by premise; the formation definitions and LEGIO's formation label and checklist, linked to their fundamentals pages; matchups against a formation (STR-F29); the ten fundamentals texts in both languages and their validation; the fundamentals pages with their live part; roles on usage pages; the glossary page, and tooltips linked to the fundamentals pages. Design review of the ATHENAEUM's two sides (design §14).
 - [ ] **M3.6 — Threat list** (STR-F21): the most-used threats against the active team, with "Calcular" on each row and the team's matchup note on its threat's row (STR-F29, D126).
 - [ ] **M3.7 — Teams meet the metagame** (CMP-F05, CMP-F12, CMP-F15, STR-F15, STR-F16): benchmarks, one against many, your team in the metagame, fill from common set; benchmarks from a threat's common set in the optimizer (CMP-F19).
-- [ ] **M3.8 — CIRCUS data** (DAT-F16, D104) · ~6–10 h: the tournaments file in `pipeline/manual/` and its validation; the current season's Internationals and Worlds, with the top cut replays and both team lists for each, and the top players; check how a live broadcast is embedded (the live video's ID by hand, or a channel-level live address).
-- [ ] **M3.9 — CIRCUS** (CIR-F01 to CIR-F09, SHL-F14, D102, D103, D105, D120, D134–D136) · ~13–18 h: watched marks and the "Champion" label after a watched final; the season calendar from the official calendar; the page with the player (privacy-enhanced, loaded on click), the event panel, the replay row, both teams beside each replay with "open in LEGIO", the season's top players; Rillaboom in the hall header and its event notices at the ATRIUM and in every hall; the draft of a team left unsaved and the wax tablet at the ATRIUM (SHL-F14, D120). Design review of the page (design §14).
+- [ ] **M3.8 — CIRCUS data** (DAT-F16, D104) · ~6–10 h: the tournaments file in `pipeline/manual/` and its validation; the current season's Internationals and Worlds, with the top cut replays and both team lists for each, and the top players; every World Championships Masters final from 2011 with an official video and the runner-up's team (D169, about 3–5 h more, after Q107); check how a live broadcast is embedded (the live video's ID by hand, or a channel-level live address).
+- [ ] **M3.9 — CIRCUS** (CIR-F01 to CIR-F10, D169, SHL-F14, D102, D103, D105, D120, D134–D136) · ~13–18 h: watched marks and the "Champion" label after a watched final; the season calendar from the official calendar; the page with the player (privacy-enhanced, loaded on click), the event panel, the replay row, both teams beside each replay with "open in LEGIO", the season's top players; Rillaboom in the hall header and its event notices at the ATRIUM and in every hall; the draft of a team left unsaved and the wax tablet at the ATRIUM (SHL-F14, D120). Design review of the page (design §14).
 - [ ] **M3.10 — Stretch** (CMP-F06, CMP-F13): trends and the formula explainer.
 - [ ] **M3.11 — Close Phase 3** and tag `v0.4.0`.
 
@@ -529,6 +529,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D153 | The field panel is built with the calculator in M3.1 (about 2–3 h more). |
 | D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
 | D167 | The Smogon tier filter is built with the others in M2.7b, adding about an hour. |
+| D169 | The finals' data joins M3.8 (about 3–5 h more, once Q107 settles the sources) and the playlist joins M3.9 (about 1–2 h); «Sin vídeo oficial» joins the laurel's «Ver la final» in M3.9. |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

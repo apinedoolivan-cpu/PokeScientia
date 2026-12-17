@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.56 — approved 2026-12-17** · Owner: @Alex
+**Version 1.57 — approved 2026-12-17** · Owner: @Alex
 
 ## Document status
 
-Version 1.56, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.57, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -177,7 +177,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F13 | **Type combination tiers** (D71): the owner's hand-made ranking of all 171 type combinations (18 single types, 153 pairs) in six tiers, S, A, B, C, D and F, kept in `pipeline/manual/type-tiers.csv`. | 0 |
 | DAT-F14 | **Smogon tiers** (D81, D83): for every Pokémon and form, read from Showdown's data: the Champions singles tier, the National Dex tier, and the Doubles tier from the most recent generation in which it was legal, with that generation; the **Generation 9 singles tier**, for LEGIO's tier filter (D167); and the **best tier ever** (D164), doubles and singles, each with its generation (highest tier, most recent generation on a tie; bracketed values, LC, NFE, CAP, Illegal and pre-Generation 5 doubles values are not records). Nothing is maintained by hand; values change only when the `@pkmn` packages are updated. | 0 |
 | DAT-F15 | **VGC usage history** (D83): for every Pokémon and form, its best usage rank in any VGC format in Smogon's statistics archive, with the format and month, condensed by the pipeline into one small file. | 3 |
-| DAT-F16 | **Official tournaments** (D104): the hand-curated tournaments file for the CIRCUS (events, video IDs, the two players and their open team lists for each replay, the season's top players, the upcoming covered events with the date each was checked against the official calendar (D136), the winner of each final, used only after it is watched (D134), a source link for every fact), validated like the other manual files: every Pokémon, ability, item and move resolves to our IDs, and a replay without both team lists stops the build. | 3 |
+| DAT-F16 | **Official tournaments** (D104): the hand-curated tournaments file for the CIRCUS (events, video IDs, the two players and their open team lists for each replay, each World Championships Masters final with its video and the runner-up's team (D169), the season's top players, the upcoming covered events with the date each was checked against the official calendar (D136), the winner of each final, used only after it is watched (D134), a source link for every fact), validated like the other manual files: every Pokémon, ability, item and move resolves to our IDs, and a replay without both team lists stops the build. | 3 |
 | DAT-F17 | **Glossary** (D107): competitive terms with a short definition in Spanish and English, hand-written in `pipeline/manual/`, each with a stable ID and, from Phase 3, the fundamentals page it links to. | 1 |
 | DAT-F18 | **Fundamentals texts** (D107, D131): one written explanation per concept in both languages, including the beginner pages of the learning path, hand-written in `pipeline/manual/`, with the doubles category (DAT-F11) its live part reads. Mechanics only: no usage or regulation-specific claims. | 3 |
 | DAT-F19 | **Pokémon categories** (D109): each Pokémon's category and sublabel from Showdown's tags, written into the Pokédex data; the PANTHEON's group texts in both languages and the notes where lore differs, hand-written in `pipeline/manual/`. | 1 |
@@ -253,7 +253,7 @@ Live querying of external APIs from the browser (A4); data for spin-off games; a
 | ARC-F19 | **Your marks** (D121): mark any page of any book (a Pokémon or form, a move, an ability, an item, a berry), with an optional note of up to 200 characters; the mark shows as the ribbon sewn into the book's spine; "My marks" is a filter of the List view across every book, showing each note. Stored in the browser; in the full backup from Phase 2. | 1 |
 | ARC-F20 | **Navigation bar** (D122): on every page of the *Historia Naturalis*, previous and next in National Pokédex order (ARC-F05) with number and name, a search box that jumps to a Pokémon of the book by name or number, and the List view's filters (type, generation, category), which open the List view already filtered. One row on phones. | 1 |
 | ARC-F21 | **Two books open** (D123): "Compare" on an entry, then a second Pokémon; each is condensed into one page, side by side: header, base stats with each difference marked, type effectiveness with the differences marked, abilities; a form selector on each side; stacked on phones. "Compare in battle" opens ABACUS's matchup grid (CMP-F07) with both, from Phase 3. | 2 |
-| ARC-F22 | **The laurel** (D162): on the entry's left page, a laurel for each form that won the VGC World Championships (Masters division), one wreath per win, each naming its year, also shown on that form's tab; never on a form that didn't win. A battle-only form that won (Mega Evolution, Primal Reversion, Zacian's Crowned forme) shares the win with the form it comes from, so both carry the laurel (D163). Choosing it turns to the World Champion page: per win, newest first, year, place, game and regulation, the champion and country, the team of six linking to their entries with this form highlighted, its set where published, and the source; from Phase 3 «Abrir en LEGIO» and «Ver la final» when the CIRCUS covers the event. The List view gains the «Campeones del mundo» filter (ARC-F02). | 1 |
+| ARC-F22 | **The laurel** (D162): on the entry's left page, a laurel for each form that won the VGC World Championships (Masters division), one wreath per win, each naming its year, also shown on that form's tab; never on a form that didn't win. A battle-only form that won (Mega Evolution, Primal Reversion, Zacian's Crowned forme) shares the win with the form it comes from, so both carry the laurel (D163). Choosing it turns to the World Champion page: per win, newest first, year, place, game and regulation, the champion and country, the team of six linking to their entries with this form highlighted, its set where published, and the source; from Phase 3 «Abrir en LEGIO» and «Ver la final», which opens that final in the CIRCUS's finals playlist (CIR-F10), or «Sin vídeo oficial» / "No official video" as plain text when the final has none (D169). The List view gains the «Campeones del mundo» filter (ARC-F02). | 1 |
 
 ### Entry sections (ARC-F03)
 
@@ -760,11 +760,12 @@ Private messages, image uploads, avatars other than the PMD portraits (D160), re
 | CIR-F07 | **The herald's notices** (D105). Rillaboom announces the big events, from the dates in the data: before and during an event, the CIRCUS door at the ATRIUM shows the event and when it airs; while it is live, a small notice that can be dismissed appears in every hall and leads to the CIRCUS. | 3 |
 | CIR-F08 | **Watched marks** (D135): a replay is marked as watched once played; the mark can be undone by hand; stored in the browser and in the full backup. | 3 |
 | CIR-F09 | **Season calendar** (D136): the upcoming International and World Championships with name, dates, place and regulation, each "from the official calendar, checked on [date]", and a link to the official calendar. | 3 |
+| CIR-F10 | **World Championship finals** (D169): «Finales del Mundial» / "World Championship finals", a playlist of the VGC Masters final of every World Championships from 2011 that has an official video, one per year, newest first, each with year, place and the two finalists; choosing one loads it in the player with both teams beside it (CIR-F04), watched marks and the "Champion" label after watching as for any replay. A final is covered on its own, even when its event isn't; the winner's team comes from the World Champions file (DAT-F25). | 3 |
 
 ### Rules (D102–D104)
 
 - **VGC only, Masters only,** and only the big events of the official circuit: the International Championships and the World Championships. Other tournaments wait for Q95, under the same coverage rule.
-- **Coverage rule:** an event is shown only when its data is complete and the teams of every replay shown are public (open team lists). In practice the archive starts at the 2023 season at most.
+- **Coverage rule:** an event is shown only when its data is complete and the teams of every replay shown are public (open team lists). In practice the archive starts at the 2023 season at most. One exception (D169): every World Championships Masters final with an official video, covered on its own when both finalists' teams come from a source (CIR-F10).
 - **Embed only:** videos come from Pokémon's official channel and are never downloaded, re-uploaded or restreamed. Nothing is drawn over the player. If a video is removed or can't be embedded, the panel offers a link to watch it on YouTube.
 - **Facts with sources:** every event, team and ranking shows where it comes from; nothing is copied from articles or reports. Event dates come only from the official Play! Pokémon calendar (D136).
 - **No result before the match** (D134): the hall never shows who won an event; a final's winner appears only on its teams, after that final is watched. The official results are linked.
@@ -773,11 +774,11 @@ Private messages, image uploads, avatars other than the PMD portraits (D160), re
 
 ### Data
 
-Reads the tournaments file (DAT-F16). Stores a dismissed herald notice, the watched marks (D135) and, through LEGIO, the latest team left unsaved as a draft (D120), all in the browser.
+Reads the tournaments file (DAT-F16) and, for the finals playlist's winners, the World Champions file (DAT-F25). Stores a dismissed herald notice, the watched marks (D135) and, through LEGIO, the latest team left unsaved as a draft (D120), all in the browser.
 
 ### Connections
 
-Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. Once the FORUM exists (Phase 7), each event links to its FORUM thread, with a "contains results" warning (D142). A team left unsaved is remembered on the ATRIUM's wax tablet (SHL-F14, D120). From Phase 6 Rillaboom is also the assistant's voice here (M8, D82).
+Teams open in LEGIO (M3) through the same import as Showdown text. The BIBLIOTHECA's World Champion page opens its final in the finals playlist (D169). Each Pokémon in a team list links to the BIBLIOTHECA (M2). The herald's notices appear in the shell (M0), on the CIRCUS door at the ATRIUM and in every hall. Once the FORUM exists (Phase 7), each event links to its FORUM thread, with a "contains results" warning (D142). A team left unsaved is remembered on the ATRIUM's wax tablet (SHL-F14, D120). From Phase 6 Rillaboom is also the assistant's voice here (M8, D82).
 
 ### Acceptance criteria (outline)
 
@@ -789,6 +790,7 @@ Teams open in LEGIO (M3) through the same import as Showdown text. Each Pokémon
 - **CIR-F08** *Given* I play a replay and reload, *then* it is marked as watched; *when* I undo the mark, *then* it is unwatched; *when* I export a full backup and import it elsewhere, *then* the marks come with it.
 - **CIR-F09** *Given* the tournaments file lists an upcoming International with its checked date, *then* the calendar shows it with dates, place, regulation and "checked on", and links to the official calendar; *given* an event's dates have passed, *then* it leaves the calendar.
 - **CIR-F07** *Given* an event's broadcast times include now, *when* I open any hall, *then* I see the herald's notice, and once dismissed it stays dismissed for that event.
+- **CIR-F10** *Given* a World Championships final with an official video and both finalists' teams in the data, *then* it appears in «Finales del Mundial» with its year, place and finalists, and plays with both teams beside it; *given* a year whose final has no official video, *then* it is not in the playlist, and that year's World Champion page in the BIBLIOTHECA shows «Sin vídeo oficial» instead of «Ver la final».
 
 **Testing approach:** pipeline validation tests on the tournaments file; end-to-end tests of loading on click, opening a team in LEGIO and the herald's notice.
 

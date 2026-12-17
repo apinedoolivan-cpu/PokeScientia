@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.28 — approved 2026-12-16** · Owner: @Alex
+**Version 1.29 — approved 2026-12-17** · Owner: @Alex
 
 ## Document status
 
-Version 1.28, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.29, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.28, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.29 adds, in sections 15 and 21, the World Championship finals covered on their own for the CIRCUS's playlist (D169), and removes a wrong 2022 example (`calyrex-shadow`).
 - Version 1.28 adds, in section 3, the Generation 9 singles tier, read for LEGIO's Smogon tier filter (D167).
 - Version 1.26 adds, in section 3, each Pokémon's best Smogon tier in any generation (D164), read from the same per-generation tier data.
 - Version 1.25 adds, in section 21, how battle-only forms share a win with the form they come from (D163).
@@ -332,7 +333,7 @@ The CIRCUS (M10) shows the big official VGC events. No source offers them as ope
 | Top players | The official Championship Points standings, Masters division | The top of the standings, by hand after each big event, with its date and a link |
 | Videos | Pokémon's official YouTube channel (`@Pokemon`), which broadcasts VGC at every big event | Only the video ID is stored; the video plays in YouTube's embedded player |
 
-**Open team lists set the coverage.** TPCi events have used open team lists since the 2023 season, and the 2026 handbook keeps them for Pokémon Champions. A list shows each Pokémon's species, ability, item and moves (plus Tera Type in Scarlet and Violet), never its stats. Because an event is covered only when every replay can show both teams (D104), the archive starts at the 2023 season at most; earlier events come in only if their teams can be found complete (Q95).
+**Open team lists set the coverage.** TPCi events have used open team lists since the 2023 season, and the 2026 handbook keeps them for Pokémon Champions. A list shows each Pokémon's species, ability, item and moves (plus Tera Type in Scarlet and Violet), never its stats. Because an event is covered only when every replay can show both teams (D104), the archive starts at the 2023 season at most; earlier events come in only if their teams can be found complete (Q95). **One exception, the World Championship finals (D169):** each VGC Masters final from 2011 that has an official video is covered on its own, with the runner-up's team and its source in this file and the winner's read from the World Champions file (section 21); teams only as far as a source shows them. Which sources are reliable for older finals is open (Q107).
 
 **Embedding.** YouTube's embedded player is governed by the YouTube API Services Terms. It is used in privacy-enhanced mode (`youtube-nocookie.com`), where views don't personalize the viewer's YouTube experience, and it loads only when the user presses play. YouTube requires the page to send its address (an HTTP Referer), or embedded videos refuse to play, and its minimum functionality rules forbid covering the player. The videos stay on Pokémon's channel: nothing is downloaded, re-uploaded or restreamed.
 
@@ -386,9 +387,9 @@ The laurel (ARC-F22) needs, for each VGC World Championships, the Masters champi
 
 - **Coverage:** the Masters division only, from 2011, the first World Championships with a VGC Masters division (2009 and 2010 had Juniors and Seniors only); 2020 and 2021 were not held. Fourteen finals by 2026.
 - **Sources:** Pokémon's official World Championships pages, which publish the Masters results and top teams for recent years; for older years, community records (Bulbapedia, Victory Road), each cross-checked with a second source. Open team lists, from the 2023 season, add each Pokémon's ability, item and moves; earlier teams are recorded only as far as a source shows them, never completed by guesswork.
-- **Forms:** each Pokémon is stored as the form that played (`marowak-alola`, `calyrex-shadow`), mapped to our form IDs; forms the Pokédex does not separate (Gastrodon's East Sea) are stored as the form it shows. **Battle-only forms** (D163) are not typed by hand: the file records each Pokémon with its item, as the team list shows it, and the pipeline reads Showdown's data (`battleOnly`, `requiredItem`) to give the win to the battle-only form as well (Dragonite with its Mega Stone: Dragonite and Mega Dragonite; Eternal Flower Floette with its Mega Stone: both, never plain Floette; Zacian with the Rusted Sword: Zacian and Crowned Zacian). Masked Ogerpon is a permanent form there, so it wins alone. Where an older source names a Mega Evolution without its item, the Mega and its base form are recorded.
+- **Forms:** each Pokémon is stored as the form that played (`marowak-alola`), mapped to our form IDs; forms the Pokédex does not separate (Gastrodon's East Sea) are stored as the form it shows. **Battle-only forms** (D163) are not typed by hand: the file records each Pokémon with its item, as the team list shows it, and the pipeline reads Showdown's data (`battleOnly`, `requiredItem`) to give the win to the battle-only form as well (Dragonite with its Mega Stone: Dragonite and Mega Dragonite; Eternal Flower Floette with its Mega Stone: both, never plain Floette; Zacian with the Rusted Sword: Zacian and Crowned Zacian). Masked Ogerpon is a permanent form there, so it wins alone. Where an older source names a Mega Evolution without its item, the Mega and its base form are recorded.
 - **Upkeep:** one entry a year, after the World Championships in August, once the official results are out (section 13: wait for them, then cross-check).
-- **One source for winners:** from Phase 3, the CIRCUS's «Campeón» label (D134) reads a World Championships' winner from this file, so a winner is written once; the tournaments file keeps the replays and every other team list.
+- **One source for winners:** from Phase 3, the CIRCUS's «Campeón» label (D134) reads a World Championships' winner from this file, so a winner is written once; the tournaments file keeps the replays and every other team list, including each Worlds final's runner-up (D169).
 - **People:** as in section 15: adults of the Masters division, name and country only, removed on request.
 
 ## Sources

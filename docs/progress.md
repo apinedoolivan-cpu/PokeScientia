@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-17 · The World Championship finals playlist (D169)
+
+- **Done:**
+  - Checked that `main` is at `e674cd0` (D168) and built from it.
+  - Settled the sketch's BIBLIOTHECA → CIRCUS link. D169: a «Finales del Mundial» playlist in the CIRCUS with every VGC Masters final from 2011 that has an official video, each covered on its own (an exception to D104's coverage rule); the World Champion page shows «Ver la final» or plain «Sin vídeo oficial». CIR-F10.
+  - Checked a community list of World Champions (Abyssal Ruins) against official results: names right, but the 2022 finalists' teams are swapped, and the 2009 and 2010 Senior Division champions are counted as World Champions. Our own D162 and D163 repeated the 2022 error (Calyrex's Shadow Rider); corrected. Opened Q107: reliable sources for finalists' teams.
+  - Docs updated: vision v1.71, modules v1.57, data strategy v1.29, design v1.50, roadmap v1.51, decision map, CLAUDE.md. The hall explorer's BIBLIOTHECA → CIRCUS link marked as settled.
+- **Open:** Q107 (team sources) before M1.14b. The sketch's last new link, COLOSSEUM → ATHENAEUM. From 2026-12-16: CIR-F05 and STR-F17 disagree on warnings for Free teams.
+- **Next:** COLOSSEUM → ATHENAEUM, then the names review.
+
+---
+
 ## 2026-12-17 · The cost of a benchmark (D168)
 
 - **Done:**

@@ -78,6 +78,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   The laurel (D162, Phase 1): a form that won the VGC World Championships (Masters, from 2011) carries a laurel on
   its entry and form tab, never the species; it opens the World Champion page (year, place, champion, team of six,
   source); a «Campeones del mundo» List filter; one hand-curated file, the CIRCUS's winner source from Phase 3.
+  «Ver la final» opens the CIRCUS's finals playlist, or «Sin vídeo oficial» when there is none (D169).
   A battle-only form (Mega, Primal, Crowned Zacian) shares its win with the form it comes from (D163).
 - Items (D99–D101): the ARMAMENTARIUM, a book of the BIBLIOTHECA (no menu entry, Mew presents it), shows every
   item from PokéAPI; battle items (those in Showdown's data) get the full page, with availability in the current game
@@ -160,7 +161,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   downloaded or re-hosted, nothing over the player), event panel, past replays, both players' open team lists
   beside each replay opening in LEGIO, the season's top players by Championship Points. Hand-curated file in
   `pipeline/manual/`, a source for every fact; an event is covered only if every replay's teams are public. No
-  hosting, standings, brackets, player pages or live game data.
+  hosting, standings, brackets, player pages or live game data. Finals playlist (D169): every Worlds Masters final from
+  2011 with an official video, each covered on its own; sources for older teams open (Q107).
   No winner shown: "Champion" only on a watched final's team (D134); replays by round and players; watched marks,
   undoable (D135); season calendar from the official calendar only, each date with when it was checked (D136).
 - FORUM (D85–D87, D157, Phase 7, the last phase): optional, it may stay a design; nothing else depends on it.
