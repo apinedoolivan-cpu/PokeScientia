@@ -103,7 +103,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   a saved team), assumed values labelled, 6×6 board under one second, one field bar, optional match state. Matchup
   summary (D159, CMP-F27): speed order of both teams, quick knockouts, each side's tools, what the team can't answer;
   facts only, by code. One rival (D148): at most one team, loaded by default in the match board and the COLOSSEUM; a
-  fixed copy, no versions or variants.
+  fixed copy, no versions or variants. A benchmark's cost (D168, CMP-F28): the optimizer again without it, both spreads
+  side by side, and its opponent's facts against the member and the loaded team, by code; the metagame stays the
+  ATHENAEUM's. From Phase 6 Metagross recommends which benchmarks seem worth their cost (AIA-F11), never decides.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup

@@ -1,6 +1,6 @@
 # Pokescientia — Decision Map
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Every product and technical decision, grouped by when it must be made. This file is the only place open questions are tracked. When a question is decided, its approved text goes into [`01-vision-and-requirements.md`](01-vision-and-requirements.md) (or the relevant doc) as a `D` entry, and its row here changes to **Decided**.
 
@@ -14,7 +14,7 @@ Every product and technical decision, grouped by when it must be made. This file
 | B. Architecture (before `ng new`) | 19 | 0 |
 | C. Data strategy | 8 | 0 |
 | D. Design spec | 8 | 3 |
-| E. Later phases | 8 | 24 |
+| E. Later phases | 9 | 23 |
 | F. Working process | 5 | 0 |
 
 Parked ideas (section G) are not counted: they are out of scope until the owner reopens them.
@@ -132,7 +132,7 @@ Parked ideas (section G) are not counted: they are out of scope until the owner 
 | Q94 | **A hall for official VGC competition**, proposed by the owner on 2026-11-22 and explored until 2026-11-24: first a hall of four rooms (PULVINAR, SPINA, AURIGAE, FASTI), then one simple page for watching. Names considered: LUDI, CIRCUS, FASTI. Presenters reviewed: Rapidash and the other horses, Meowscarada and other showmen, Victini, Charizard, Greninja and meta Pokémon. Live game data (picks, HP) looked at and set aside: none is published, and reading it from video needs the video downloaded. | Decided → D102–D105 (the CIRCUS, Phase 3; Rillaboom) |
 | Q95 | **Other tournaments** (research, D104). Regionals, Special Events, big online events, and official events before the 2023 season, enter the CIRCUS only if their data is complete and every replay's teams are public. Check, when wanted, which ones meet that rule and where their team lists are published. | Open, no deadline |
 | Q96 | **The upcoming-generation page** (D118, D119). Open: its **name** (AUGURIUM, after the augurs, and ACTA DIURNA, the Roman gazette, were suggested; neither is chosen); its **phase** (Gen 10 is due in 2027, late in the year by leaks, not confirmed; if development isn't there by then, the page can open with Gen 11); **where revealed data comes from**, since Showdown and PokéAPI add a generation only around its release (likely a hand-written file in `pipeline/manual/` with a source for every fact, as for the CIRCUS, D104); what the page shows **between generations** (a plain "no new generation announced" or an archive of past reveals); Gothitelle's **personality** (draft in design §7) and whether it is the page's assistant voice in Phase 6 (D82). | Before the page's phase |
-| Q97 | **Weighing benchmarks with the assistant** (D127). The optimizer meets the benchmarks it is given; whether a benchmark is worth its cost (bulk or Speed bought at the price of damage) is a judgment. Proposed, not decided: in Phase 6, the assistant compares a few benchmark sets for a member, using the optimizer's exact results, and explains the trade-off in Metagross's voice. | Phase 6 |
+| Q97 | **Weighing benchmarks with the assistant** (D127). The optimizer meets the benchmarks it is given; whether a benchmark is worth its cost (bulk or Speed bought at the price of damage) is a judgment. Proposed, not decided: in Phase 6, the assistant compares a few benchmark sets for a member, using the optimizer's exact results, and explains the trade-off in Metagross's voice. | Decided → D168 (the cost by code in ABACUS, Phase 3; Metagross's reading in Phase 6, the metagame view in the ATHENAEUM) |
 | Q98 | **Tournament teams on formation pages** (D132). Decided → **D149**: two or three fixed sample games per formation instead of labelling every tournament team. | Decided |
 | Q99 | **Standing luck rules in the COLOSSEUM** (D147). Battle-wide rules set once in the setup (never critical hits, secondary effects always or never, every move hits, a fixed damage roll), each overridable per turn by LAB-F10. Proposed, to be shaped in the COLOSSEUM's specification. | Phase 4 specification |
 | Q100 | **A filter for offensive gaps** (D150). The offensive coverage analysis (STR-F09) shows types nothing in the team hits super-effectively; a filter "learns a damaging move of type X" (a move type instead of a named move, an extension of STR-F34's move filter) would let that analysis open the picker too, as the other analyses do. The owner wants to see the analyses working first. | After LEGIO's analyses are built (Phase 2) |

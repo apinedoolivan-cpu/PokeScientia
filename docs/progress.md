@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-17 · The cost of a benchmark (D168)
+
+- **Done:**
+  - Checked that `main` is at `326ca4f` (D167) and built from it.
+  - Built the hall relationship explorer, a standalone artifact outside the repository (Cytoscape.js): every hall-to-hall link from the docs and the owner's sketch, by status (sketch and repo, new in the sketch, repo only, idea), with filters, layouts, editing and PNG, SVG and JSON export. 52 links; the data is kept apart from the drawing.
+  - Settled the sketch's ABACUS → ATHENAEUM link («Values of the benchmarks tested»). D168: a benchmark's cost and its worth are different questions. Phase 3: ABACUS shows the cost by code (the optimizer again without it, both spreads side by side) and the opponent's facts against the member and the loaded team, with a link to its ATHENAEUM usage page (CMP-F28, M3.2c). Phase 6: Metagross recommends which benchmarks seem worth their cost and offers the ATHENAEUM for the metagame view (AIA-F11). Closes Q97.
+  - Docs updated: vision v1.70, modules v1.56, roadmap v1.50, decision map, CLAUDE.md.
+- **Open:** how a conversation passes from one presenter to another (Q82), left for another session. The sketch's other two new links (BIBLIOTHECA → CIRCUS, COLOSSEUM → ATHENAEUM) are still to settle. From 2026-12-16: CIR-F05 and STR-F17 disagree on warnings for Free teams.
+- **Next:** the remaining sketch links, then the names review. M0.1 when the owner is ready.
+
+---
+
 ## 2026-12-16 · A Smogon tier filter in LEGIO (D167)
 
 - **Done:**
