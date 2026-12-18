@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.29 — approved 2026-12-17** · Owner: @Alex
+**Version 1.30 — approved 2026-12-19** · Owner: @Alex
 
 ## Document status
 
-Version 1.29, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.30, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.29, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.30 adds, in section 15, that no spreads are recorded for CIRCUS teams (D171).
 - Version 1.29 adds, in sections 15 and 21, the World Championship finals covered on their own for the CIRCUS's playlist (D169), and removes a wrong 2022 example (`calyrex-shadow`).
 - Version 1.28 adds, in section 3, the Generation 9 singles tier, read for LEGIO's Smogon tier filter (D167).
 - Version 1.26 adds, in section 3, each Pokémon's best Smogon tier in any generation (D164), read from the same per-generation tier data.
@@ -329,7 +330,7 @@ The CIRCUS (M10) shows the big official VGC events. No source offers them as ope
 | Data | Comes from | How it is used |
 | --- | --- | --- |
 | Event facts: name, dates, place, regulation, winner | Pokémon's official event pages, cross-checked with Victory Road or Liquipedia | Typed by hand, with a link to the source |
-| Team lists | RK9, the official registration and pairings system, which publishes the open team lists during the event | Copied by hand for the two players of each replay, with a link |
+| Team lists | RK9, the official registration and pairings system, which publishes the open team lists during the event | Copied by hand for the two players of each replay, with a link. Only what the list shows: no spreads or natures are recorded; LEGIO assumes them when a team is opened (D171) |
 | Top players | The official Championship Points standings, Masters division | The top of the standings, by hand after each big event, with its date and a link |
 | Videos | Pokémon's official YouTube channel (`@Pokemon`), which broadcasts VGC at every big event | Only the video ID is stored; the video plays in YouTube's embedded player |
 

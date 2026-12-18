@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-19 · CIRCUS teams carry no spreads (D171)
+
+- **Done:**
+  - Checked that `main` is at `581f9c6` (D170) and built from it.
+  - Reviewed the explorer's CIRCUS → ABACUS idea. Researched where real spreads come from: Pokémon Champions' Replica Team codes give exact spreads; measured coverage (2026 Worlds: both finalists and 5 of the top 8 shared codes; 2027 Louisville Regional: 2 of the top 8). The owner set the link aside: it would build a team outside LEGIO, and recording spreads would pull the CIRCUS towards managing teams.
+  - D171: the CIRCUS keeps only the open team list; a team opened in LEGIO gets assumed spreads from usage data, labelled, as on the match board (D130), replacing CIR-F05's unspecified defaults. Teams reach ABACUS and the COLOSSEUM only through LEGIO. The explorer's CIRCUS → ABACUS and CIRCUS → COLOSSEUM ideas removed.
+  - Docs updated: vision v1.74, modules v1.60, data strategy v1.30, CLAUDE.md.
+- **Open:** the explorer's two remaining ideas (AENIGMA → BIBLIOTHECA, COLOSSEUM → LEGIO). Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the remaining ideas, then the names review.
+
+---
+
 ## 2026-12-18 · The keys of a matchup (D170)
 
 - **Done:**

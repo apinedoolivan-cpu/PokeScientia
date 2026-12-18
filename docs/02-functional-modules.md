@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.59 — approved 2026-12-18** · Owner: @Alex
+**Version 1.60 — approved 2026-12-19** · Owner: @Alex
 
 ## Document status
 
-Version 1.59, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.60, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -757,7 +757,7 @@ Private messages, image uploads, avatars other than the PMD portraits (D160), re
 | CIR-F02 | **The event panel.** Beside the player: the event's name, dates, place, game, regulation and division, and links to the official results and to community sources for the full standings. | 3 |
 | CIR-F03 | **Past replays.** A row of recorded matches to choose from, mainly the top cut and finals of past Internationals and Worlds, grouped by season, each labelled with its round and the two players' names; choosing one loads it in the player and updates the panel. A watched final shows "Champion" beside its winning team (D134). | 3 |
 | CIR-F04 | **Both teams beside the replay** (D103). The two players' open team lists, shown beside the video and never over it: species, ability, item and moves, plus Tera Type in Scarlet and Violet events. Each Pokémon links to its Pokédex entry. Source linked. | 3 |
-| CIR-F05 | **Open in LEGIO.** Each team opens in LEGIO with one click as a new, unsaved team in the Free format, with no legality warnings (STR-F17); what Champions handles differently, such as a Tera Type or earlier games' data, is labelled (D154); spreads, missing from the lists, get defaults marked as such. Nothing goes into the team library until I save it; until then it is kept as a draft for one week, only the latest, and the ATRIUM's wax tablet reminds me of it (SHL-F14, D120). | 3 |
+| CIR-F05 | **Open in LEGIO.** Each team opens in LEGIO with one click as a new, unsaved team in the Free format, with no legality warnings (STR-F17); what Champions handles differently, such as a Tera Type or earlier games' data, is labelled (D154); spreads and natures, which the lists don't carry, are filled from the Pokémon's most common usage set and labelled as assumed, as on the match board (D130, D171). Nothing goes into the team library until I save it; until then it is kept as a draft for one week, only the latest, and the ATRIUM's wax tablet reminds me of it (SHL-F14, D120). | 3 |
 | CIR-F06 | **The season's top players.** A short list, about the top ten of the Masters Championship Points standings: name, country and points, with the date of the standings and a link to the official standings. | 3 |
 | CIR-F07 | **The herald's notices** (D105). Rillaboom announces the big events, from the dates in the data: before and during an event, the CIRCUS door at the ATRIUM shows the event and when it airs; while it is live, a small notice that can be dismissed appears in every hall and leads to the CIRCUS. | 3 |
 | CIR-F08 | **Watched marks** (D135): a replay is marked as watched once played; the mark can be undone by hand; stored in the browser and in the full backup. | 3 |
@@ -786,7 +786,7 @@ Teams open in LEGIO (M3) through the same import as Showdown text. The BIBLIOTHE
 
 - **CIR-F01** *Given* I open the CIRCUS, *then* no request goes to YouTube until I press play, and the video then plays in the embedded player.
 - **CIR-F04** *Given* a replay, *then* both players' teams are shown beside the video, and no element covers the player.
-- **CIR-F05** *Given* a team from a Scarlet and Violet event, *when* I open it in LEGIO, *then* it opens unsaved in the Free format with no legality warnings, its Tera Types kept and labelled as having no effect under Champions rules (D154), and its spreads marked as defaults; *if* I leave without saving, *then* it is kept as the draft shown on the ATRIUM's wax tablet (SHL-F14).
+- **CIR-F05** *Given* a team from a Scarlet and Violet event, *when* I open it in LEGIO, *then* it opens unsaved in the Free format with no legality warnings, its Tera Types kept and labelled as having no effect under Champions rules (D154), and its spreads and natures labelled as assumed (D171); *if* I leave without saving, *then* it is kept as the draft shown on the ATRIUM's wax tablet (SHL-F14).
 - **DAT-F16** *Given* a replay in the tournaments file with only one team list, *then* the pipeline stops and names the replay.
 - **CIR-F02/D134** *Given* a past event, *then* the panel names no winner and the replay row labels each replay with its round and players; *when* I watch its final, *then* "Champion" appears beside the winning team; *when* I undo the watched mark, *then* the label disappears.
 - **CIR-F08** *Given* I play a replay and reload, *then* it is marked as watched; *when* I undo the mark, *then* it is unwatched; *when* I export a full backup and import it elsewhere, *then* the marks come with it.

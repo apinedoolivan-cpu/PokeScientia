@@ -163,7 +163,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   beside each replay opening in LEGIO, the season's top players by Championship Points. Hand-curated file in
   `pipeline/manual/`, a source for every fact; an event is covered only if every replay's teams are public. No
   hosting, standings, brackets, player pages or live game data. Finals playlist (D169): every Worlds Masters final from
-  2011 with an official video, each covered on its own; sources for older teams open (Q107).
+  2011 with an official video, each covered on its own; sources for older teams open (Q107). No spreads in the
+  CIRCUS (D171): a team opened in LEGIO gets assumed spreads, labelled; teams reach ABACUS only through LEGIO.
   No winner shown: "Champion" only on a watched final's team (D134); replays by round and players; watched marks,
   undoable (D135); season calendar from the official calendar only, each date with when it was checked (D136).
 - FORUM (D85–D87, D157, Phase 7, the last phase): optional, it may stay a design; nothing else depends on it.
