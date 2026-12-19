@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-19 · What a test battle teaches goes back to the team (D172)
+
+- **Done:**
+  - Checked that `main` is at `4b23db6` (D171) and built from it.
+  - Reviewed the explorer's COLOSSEUM → LEGIO idea. A plain way back to LEGIO was dropped (switching between halls is for another session). D172: in Phase 4, a key of the battle can be saved to the team's matchup notes, pre-filled, dated, marked as one test battle, saved only on confirmation (LAB-F20); in Phase 6, Incineroar's conclusions can be saved the same way, and Falinks reads the notes to propose fixes, applied to the team or made into a variant to test against the same rival (AIA-F05, AIA-F07).
+  - Docs updated: vision v1.75, modules v1.61, design v1.52, roadmap v1.53, CLAUDE.md. The explorer's COLOSSEUM → LEGIO link marked as settled.
+- **Open:** the explorer's last idea, AENIGMA → BIBLIOTHECA. Switching between halls and Q82 (hand-offs) for a later session. Q107 (team sources) before M1.14b.
+- **Next:** AENIGMA → BIBLIOTHECA, then switching between halls or the names review.
+
+---
+
 ## 2026-12-19 · CIRCUS teams carry no spreads (D171)
 
 - **Done:**

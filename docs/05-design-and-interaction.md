@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.51 — approved 2026-12-18** · Owner: @Alex
+**Version 1.52 — approved 2026-12-19** · Owner: @Alex
 
 ## Document status
 
-Version 1.51, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.52, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -506,7 +506,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | ARMAMENTARIUM design (D99) | M1.7 | Its chapters and the item page as a book page (spread or single page) |
 | PANTHEON design (D108) | M1.12 | Its four chapters, the allowed mark, the frontispiece, the category bookmark on the entry |
 | HERBARIUM design (D111) | M1.13 | Its chapters, the berry spread, the bookmarks, the botanical line drawings |
-| COLOSSEUM design | Phase 4 specification | Includes Three.js exploration (Q63); the setup's version or variant choice and "Restart with the current team" (D137); comparing two variants' branches turn by turn (D137); the battle summary at the end, result first, then the key moments as plain lines (D139), then «Claves del combate» under Incineroar's frame with «Ver en el Ateneo» on each deciding Pokémon (D170) |
+| COLOSSEUM design | Phase 4 specification | Includes Three.js exploration (Q63); the setup's version or variant choice and "Restart with the current team" (D137); comparing two variants' branches turn by turn (D137); the battle summary at the end, result first, then the key moments as plain lines (D139), then «Claves del combate» under Incineroar's frame with «Ver en el Ateneo» and «Guardar en las notas del equipo» on each deciding Pokémon (D170, D172) |
 | CIRCUS design | M3.9 | The player area, the team lists beside it, the replay row with round, players and watched marks, the «Finales del Mundial» playlist (D169) («Visto» / "Watched", undoable), the "Champion" label after a watched final (D134), the season calendar with «comprobado el [fecha]» (D136), Rillaboom's frame and the herald's notice; the racetrack imagery |
 | ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page; the learning path's start, lesson navigation and read marks (D131); formation pages (D132); the past-regulations selector (D133). The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
 | FORUM design | Phase 7 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
@@ -629,6 +629,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D167 | The «Tier de Smogon» group in LEGIO's filter panel, each result labelled with its tier (section 9). |
 | D169 | The World Champion page's «Ver la final» or plain «Sin vídeo oficial» (section 8); the CIRCUS's «Finales del Mundial» playlist joins the CIRCUS design review (M3.9). |
 | D170 | «Claves del combate» after the battle summary, under Incineroar's frame, facts only, with «Ver en el Ateneo» (COLOSSEUM design, Phase 4 specification). |
+| D172 | «Guardar en las notas del equipo» beside «Ver en el Ateneo» on each key of the battle; the note opens pre-filled for confirmation (COLOSSEUM design, Phase 4 specification). |
 
 ### Proposals awaiting approval
 
