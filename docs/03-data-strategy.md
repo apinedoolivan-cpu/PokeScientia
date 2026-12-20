@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.30 — approved 2026-12-19** · Owner: @Alex
+**Version 1.31 — approved 2026-12-20** · Owner: @Alex
 
 ## Document status
 
-Version 1.30, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.31, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -18,7 +18,8 @@ Version 1.30, approved. Defines where every piece of data comes from, under whic
 - Version 1.15 adds the match board's current match (D130) to browser storage, in section 10.
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
-- Version 1.18 adds the Grand Quiz's question bank (DAT-F22, D144) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.18 adds the curiosities and the Grand Quiz's questions written on them (DAT-F22, D144, D173) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.31 turns the Grand Quiz bank into the curiosities file, which also feeds the BIBLIOTHECA's book of curiosities (DAT-F22, D173).
 - Version 1.30 adds, in section 15, that no spreads are recorded for CIRCUS teams (D171).
 - Version 1.29 adds, in sections 15 and 21, the World Championship finals covered on their own for the CIRCUS's playlist (D169), and removes a wrong 2022 example (`calyrex-shadow`).
 - Version 1.28 adds, in section 3, the Generation 9 singles tier, read for LEGIO's Smogon tier filter (D167).
@@ -346,7 +347,7 @@ The CIRCUS (M10) shows the big official VGC events. No source offers them as ope
 
 ## 16. Our own texts (Phases 1 and 3, D107)
 
-The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125, with the written part of their ATHENAEUM pages, D132), plus the learning path's beginner pages (D131) the Grand Quiz's question bank (DAT-F22, D144) and Delphox's questions for the reading (DAT-F24, D161), are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
+The glossary (DAT-F17), the fundamentals texts (DAT-F18), the PANTHEON's group texts (DAT-F19) and the formation definitions (DAT-F21, D125, with the written part of their ATHENAEUM pages, D132), plus the learning path's beginner pages (D131) the curiosities and the Grand Quiz's questions written on them (DAT-F22, D144, D173) and Delphox's questions for the reading (DAT-F24, D161), are not data from a source: the owner writes them, in Spanish and English, as hand-maintained files in `pipeline/manual/`. They belong to the project, so no license or credit is needed beyond the site's own.
 
 - **No translation from sources** (D2 is about game data): both languages are written, and the pipeline rejects a term or text missing either.
 - **What they may say:** mechanics only. Anything that changes with the regulation (who is popular, what is legal) is read from the usage and regulation data at build time, never written into the text, so a new regulation needs no rewriting.

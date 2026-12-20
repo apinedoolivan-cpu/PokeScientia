@@ -118,6 +118,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
 - PANTHEON (D108, D109, Phase 1): a book of the BIBLIOTHECA (route `/legendaries`, Mew presents it). Labels from
   Showdown's tags, one per Pokémon: Legendary (Sub-legendary or Restricted), Mythical (never a kind of Legendary),
   Ultra Beast, Paradox; each group's legality read from the regulation data.
+- Book of curiosities (D173, Phase 6): facts about the games, anime and franchise, owner-written with sources; the
+  same file holds the Grand Quiz's hand-written questions. Mew's lifeline: a letter, then a call via Delphox's fire.
 - Competitive section (D83): every entry shows Smogon data only, VGC first (current usage, best usage ever in any
   VGC format, common sets; Phase 3), then Smogon Doubles and singles tiers (Phase 1), each with the best tier ever
   reached and its generation (D164). No hand-made Pokémon ranking, and no tier pools or formats of our own (P10).

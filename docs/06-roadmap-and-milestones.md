@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.53 — approved 2026-12-19** · Owner: @Alex
+**Version 1.54 — approved 2026-12-20** · Owner: @Alex
 
 ## Document status
 
-Version 1.53, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.54, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -439,7 +439,7 @@ Real match mode and the rival that plays by itself (LAB-F13, LAB-F14) wait for P
 
 **Phase 6 — The AI assistant and AENIGMA (`v0.7.0`+).** The project's distinguishing feature (D158), right after accounts: the assistant does not need them, since a user's own AI key stays in their browser (Q8). Specify the assistant first (AIA features, Q8, Q82). Each hall's presenter is the assistant's voice there (D82): a coach that explains and never plays for the trainer. The assistant's primary feature is the turn advisor (AIA-F03, D76), built in its four steps: facts, ranking and win estimates first (no language model needed), explanations last. The presenters' responsibilities come with it (D94): Falinks's inspection and fixes (AIA-F05), Noctowl's regulation briefing and matchup briefing in the ATHENAEUM (AIA-F06, AIA-F09, D159), Incineroar's battle review (AIA-F07), Metagross's reading of the benchmarks in ABACUS (AIA-F11, D168; an answer, not a responsibility), Incineroar's conclusions savable to the team's notes and Falinks's fixes from them, applied or as a variant (D172), and Delphox hosting the games (AIA-F08) with its ladder of hints (QUZ-F03), which works without a language model. Real match mode and the rival played by the assistant (LAB-F13, LAB-F14, D147) join the COLOSSEUM. Decide the hint mode (Q90) in the specification. Braviary's moderation waits for the FORUM (Phase 7). Then AENIGMA, specified on its own (QUZ features).
 
-**AENIGMA's games** (D143–D145) are built one at a time, after the assistant, each one or two small milestones, in this order: Delphox's reading (D161, with the hall; its question pool DAT-F24 and the test that every Pokémon is reachable), Voltorb Flip (D146, with the scores), Wordle (with the shared daily seed, streaks and share grid), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz with its question bank (DAT-F22). The hall opens when the first games are ready. The games depend only on the Phase 1 data, so the owner may build them earlier if wanted.
+**AENIGMA's games** (D143–D145) are built one at a time, after the assistant, each one or two small milestones, in this order: Delphox's reading (D161, with the hall; its question pool DAT-F24 and the test that every Pokémon is reachable), Voltorb Flip (D146, with the scores), Wordle (with the shared daily seed, streaks and share grid), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz with the curiosities file (DAT-F22), the book of curiosities, the end-of-run review and Mew's lifeline (D173; the call, AIA-F12, once the assistant exists). The hall opens when the first games are ready. The games depend only on the Phase 1 data, so the owner may build them earlier if wanted.
 
 **Phase 7 — FORUM (`v0.8.0`).** The last phase, and optional: it may stay a design, and nothing in the earlier phases depends on it (D157). Needs a public deployment. Specify it fully first (FOR features): build or adopt (Q84), the legal requirements and minimum age (Q86), free CAPTCHA and filter tools (Q87), and personal mute (Q102). The presenter is Braviary (D89). Then:
 
@@ -532,6 +532,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D169 | The finals' data joins M3.8 (about 3–5 h more, once Q107 settles the sources) and the playlist joins M3.9 (about 1–2 h); «Sin vídeo oficial» joins the laurel's «Ver la final» in M3.9. |
 | D170 | The keys of the battle join the battle summary in Phase 4's testing mode (about 2–3 h more); Incineroar's reading of them comes with its review in Phase 6. |
 | D172 | Saving a key to the team's notes joins Phase 4's testing mode (about 1–2 h); Incineroar's conclusions in the notes and Falinks's fixes from them come with Phase 6. |
+| D173 | The book of curiosities, the review and Mew's lifeline join the Grand Quiz's milestones in Phase 6 (about 4–6 h more, plus the owner's writing); «Ver en la Biblioteca» joins each of the other games (minutes each). |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

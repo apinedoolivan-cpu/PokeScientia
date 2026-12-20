@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.52 — approved 2026-12-19** · Owner: @Alex
+**Version 1.53 — approved 2026-12-20** · Owner: @Alex
 
 ## Document status
 
-Version 1.52, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.53, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -277,7 +277,7 @@ The daily riddle is now one of AENIGMA's daily puzzles (D143). Idea kept open: a
 
 - The **BIBLIOTHECA** keeps one work, the ***Historia Naturalis***, divided into **nine books (*libri*)**, one per region: LIBER I · KANTO … LIBER IX · PALDEA.
 - **Appendix books** hold moves, abilities, types and an A–Z index (D26 detail pages).
-- **The other books** (D110): the **ARMAMENTARIUM** (items), the **HERBARIUM** (berries) and the **PANTHEON** (Legendary, Mythical, Ultra Beast and Paradox Pokémon), below.
+- **The other books** (D110): the **ARMAMENTARIUM** (items), the **HERBARIUM** (berries), the **PANTHEON** (Legendary, Mythical, Ultra Beast and Paradox Pokémon), below, and from Phase 6 the **book of curiosities** (D173; Latin title at the names review): short pages of facts about the games, the anime and the franchise, each with its source at the foot.
 - **One bookcase, three shelves** (D110): the *Historia Naturalis* on the top shelf, the appendices below it, the other books on the third. Every section is a book, opened the same way: codex, chapters, thumb index, page turns, and the List view always available. There are no rooms or doors in the library.
 - **The bookend (D117):** at the end of the third shelf, **Aegislash** in Shield Forme holds up the ARMAMENTARIUM. When the book is taken, it switches to Blade Forme for a moment, as if standing guard, then back (a swap without movement with reduced motion). Decorative only: no text, empty alt text. No other book has a bookend.
 - **Bookmarks** are the labels, in every book: ribbons on the page edge with a short word ("Restringido", "Resistencia"…), never color alone. Which bookmarks each book carries is settled when it is built.
@@ -630,6 +630,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D169 | The World Champion page's «Ver la final» or plain «Sin vídeo oficial» (section 8); the CIRCUS's «Finales del Mundial» playlist joins the CIRCUS design review (M3.9). |
 | D170 | «Claves del combate» after the battle summary, under Incineroar's frame, facts only, with «Ver en el Ateneo» (COLOSSEUM design, Phase 4 specification). |
 | D172 | «Guardar en las notas del equipo» beside «Ver en el Ateneo» on each key of the battle; the note opens pre-filled for confirmation (COLOSSEUM design, Phase 4 specification). |
+| D173 | The book of curiosities on the shelf of other books; Mew's lifeline as a sealed letter, then from Phase 6 a call through Delphox's fire with a visible timer; «Repasar respuestas» at the end of a Grand Quiz run (AENIGMA design, Phase 6 specification). |
 
 ### Proposals awaiting approval
 

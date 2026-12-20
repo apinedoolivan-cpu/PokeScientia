@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-20 · The book of curiosities and Mew's call (D173)
+
+- **Done:**
+  - Checked that `main` is at `3195ade` (D172) and built from it.
+  - Settled the explorer's last idea, AENIGMA → BIBLIOTHECA. D173: a book of curiosities in the BIBLIOTHECA (facts about the games, the anime and the franchise, owner-written with sources), sharing one file with the Grand Quiz's hand-written questions; «Repasar respuestas» at the end of a run links every answer to its record or curiosity; «Ver en la Biblioteca» after the other games; a lifeline that calls Mew, always right: a letter before the AI, a timed chat through Delphox's fire from Phase 6, the one exception to one presenter per hall. ARC-F23, QUZ-F12, AIA-F12; DAT-F22 and QUZ-F08 updated.
+  - Every link and idea in the hall explorer is now settled.
+  - Docs updated: vision v1.76, modules v1.62, data strategy v1.31, design v1.53, roadmap v1.54, CLAUDE.md.
+- **Open:** switching between halls and Q82 (hand-offs); the book's Latin title at the names review; Q107 (team sources) before M1.14b.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-19 · What a test battle teaches goes back to the team (D172)
 
 - **Done:**
