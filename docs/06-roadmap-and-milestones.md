@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.54 — approved 2026-12-20** · Owner: @Alex
+**Version 1.55 — approved 2026-12-20** · Owner: @Alex
 
 ## Document status
 
-Version 1.54, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.55, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -445,7 +445,7 @@ Real match mode and the rival that plays by itself (LAB-F13, LAB-F14) wait for P
 
 1. **Reading:** categories, post lists and threads from the API (FOR-F01, FOR-F06, FOR-F07).
 2. **Writing:** posts, nested replies, editing and deleting (FOR-F02, FOR-F04, FOR-F08), with entrance and rate limits from the first day (D87).
-3. **Attachments** from the other halls, CIRCUS replays included, and importing teams from posts (FOR-F03, D142).
+3. **Attachments** from the other halls, CIRCUS replays included, and importing teams from posts (FOR-F03, D142); AENIGMA's games and reading cards and the daily games thread (QUZ-F13, FOR-F19, D174).
 4. **Votes, trust levels and reply notices** (FOR-F05, FOR-F10, FOR-F14), with replies sorted by votes (D140) and polls (FOR-F17, D141). Trust levels stay internal (D97). Event threads (FOR-F18, D142) join the seeded threads.
 5. **Moderation:** reports, filters, review queue, penalty ladder, appeals, the LEX FORI and the public ACTA (FOR-F09, FOR-F11, FOR-F12, FOR-F15, FOR-F16; D96). Complete **before** the forum opens to the public. In the FORUM the assistant speaks as Braviary and becomes the main way to report and moderate (AIA-F04, D90): it handles reports and proposes actions, a moderator confirms penalties. Whether it may act alone on clear cases is decided once it has run (Q88).
 6. **Launch content:** the first categories and seeded threads (FOR-F13), with Noctowl's metagame thread (AIA-F06) if a model can write it (Q8).
@@ -533,6 +533,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D170 | The keys of the battle join the battle summary in Phase 4's testing mode (about 2–3 h more); Incineroar's reading of them comes with its review in Phase 6. |
 | D172 | Saving a key to the team's notes joins Phase 4's testing mode (about 1–2 h); Incineroar's conclusions in the notes and Falinks's fixes from them come with Phase 6. |
 | D173 | The book of curiosities, the review and Mew's lifeline join the Grand Quiz's milestones in Phase 6 (about 4–6 h more, plus the owner's writing); «Ver en la Biblioteca» joins each of the other games (minutes each). |
+| D174 | AENIGMA's cards and the daily games thread join Phase 7's attachments (about 3–4 h); World Championship questions join the Grand Quiz's milestone in Phase 6 (about 1–2 h, once Q107 settles the sources). |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

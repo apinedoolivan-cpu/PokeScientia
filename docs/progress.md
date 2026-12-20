@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-20 · AENIGMA's results in the FORUM (D174)
+
+- **Done:**
+  - Checked that `main` is at `20604b7` (D173) and built from it.
+  - Exported the hall explorer's 50 links as JSON for the owner to read (not committed).
+  - Reviewed AENIGMA's few connections. D174: a games card (dailies' spoiler-free grids, streaks, best Unlimited results) and a reading card (the suggested Pokémon and its nature) can be shared in the FORUM, as attachments and in an automatic daily thread; never a ranking; no profile page, the FORUM stays Reddit-style (D112 stands). World Championship history joins the Grand Quiz from the checked records (D143's rule clarified). The timer rule names Mew's call as its only exception; AENIGMA's data line names the curiosities. QUZ-F13, FOR-F19; QUZ-F08 and FOR-F03 updated.
+  - The explorer gains AENIGMA → FORUM and CIRCUS → AENIGMA (decided) and ATHENAEUM → AENIGMA (idea: a type-effectiveness game the owner will think about).
+  - Docs updated: vision v1.77, modules v1.63, data strategy v1.32, design v1.54, roadmap v1.55, CLAUDE.md.
+- **Open:** the type-effectiveness game (idea in the explorer). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-20 · The book of curiosities and Mew's call (D173)
 
 - **Done:**

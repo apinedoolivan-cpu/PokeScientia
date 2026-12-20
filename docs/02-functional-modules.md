@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.62 — approved 2026-12-20** · Owner: @Alex
+**Version 1.63 — approved 2026-12-20** · Owner: @Alex
 
 ## Document status
 
-Version 1.62, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.63, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -621,26 +621,27 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F05 | **Pokémon Deduction** (D144): guess a hidden Pokémon; each guess shows, for types, generation, colour, evolution stage, height and weight, whether it matches, partly matches or is higher or lower; daily and unlimited. | 6 |
 | QUZ-F06 | **Pokémon Wordle** (D144): guess a Pokémon's name from letter-position clues; length shown; only Pokémon names accepted; daily and unlimited. | 6 |
 | QUZ-F07 | **Who's That Pokémon?** (D144): recognise a Pokémon from its silhouette or a progressively revealed image; daily and unlimited. Cries parked (P9). | 6 |
-| QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines, one of them Mew's (QUZ-F12); questions built from data with rule-based difficulty plus the hand-written questions of the curiosities (DAT-F22); unlimited only. At the end of a run, «Repasar respuestas» / "Review answers" lists each question, its correct answer and a link to the BIBLIOTHECA's record or the curiosity's page (D173). | 6 |
+| QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines, one of them Mew's (QUZ-F12); questions built from data with rule-based difficulty, World Championship history included (DAT-F25, D174), plus the hand-written questions of the curiosities (DAT-F22); unlimited only. At the end of a run, «Repasar respuestas» / "Review answers" lists each question, its correct answer and a link to the BIBLIOTHECA's record or the curiosity's page (D173). | 6 |
 | QUZ-F09 | **Share and streaks** (D145): a spoiler-free grid of symbols to share after a daily; the days in a row each daily is solved, kept in the browser. | 6 |
 | QUZ-F10 | **Voltorb Flip** (D146): the HeartGold and SoulSilver minigame recreated in its rules: 5×5 hidden tiles (1, 2, 3 or Voltorb), row and column clues (points and Voltorbs), coins multiplied per flip, eight levels with the original's progression and drops, memo marks, quitting keeps the coins, leaving resets to level 1. Unlimited only. Coins are a score. Delphox explains the rules and reasoning, never the current board. Hisuian Voltorb on a Roman wooden board. | 6 |
 | QUZ-F11 | **Delphox's reading** (D161): Delphox reads the trainer's aura in a conversation of about eight questions drawn from a pool (DAT-F24); the answers' hidden points rank every Pokémon by nature (stat shape), type, colour and shape; the result names the nature and its battle effect and suggests the best match and two alternatives with short reasons, «Usar como mi Pokémon» or the picker for any other (SHL-F15). Retaken at any time; no score; the answers are never stored. | 6 |
 | QUZ-F12 | **Mew's lifeline** (D173): once per Grand Quiz run, a letter from the BIBLIOTHECA under Mew's seal gives the correct answer and the entry or curiosity it comes from; from Phase 6, a timed call with Mew instead (AIA-F12). The other games, once solved, offer «Ver en la Biblioteca» on their Pokémon. | 6 |
+| QUZ-F13 | **Cards to share** (D174): «Compartir en el Foro» / "Share in the Forum" builds a **games card** from what the trainer ticks (today's dailies as spoiler-free grids, current streaks, best Unlimited results) or a **reading card** (the suggested Pokémon's portrait and the nature named, never the answers); posted as a FORUM attachment (FOR-F03) or in the daily thread (FOR-F19). A snapshot; nothing else is stored. | 7 |
 
 ### Rules
 
-- **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game.
+- **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game. World Championship history (who won, with which Pokémon) is the franchise's history, not competitive data, and may be asked (D174).
 - **Answers come from the data**, so every game is fair; the Grand Quiz's hand-written questions are reviewed like the other manual texts (DAT-F22).
 - **Original games on known formats:** no code, art, levels, names or branding copied from existing games or shows. An official Pokémon minigame may be recreated in its rules (Voltorb Flip, D146); its code, art, sounds and music never. Pokémon images only from the chosen sources (D29).
 - **The reading suggests, never decides** (D161): a game, never presented as a personality assessment; the user may ignore the result and choose any portrait; only the chosen portrait is kept. Every Pokémon must be reachable in some top three, checked by a test.
 - **Coins are a score** (D146): never bought, spent or exchanged.
 - **Help explains, never solves** (D146): in Voltorb Flip, Delphox explains rules and reasoning, never which tiles are safe on the board in play.
 - **Personal, never a ranking** (D97, D145): scores and streaks stay in the browser; no public leaderboards.
-- **Calm and accessible:** no timers by default; every game playable by keyboard; clues never by colour alone (each has a symbol); a reduced-motion version (X-06).
+- **Calm and accessible:** no timers by default, with one exception, Mew's call in the Grand Quiz (D173, D174); every game playable by keyboard; clues never by colour alone (each has a symbol); a reduced-motion version (X-06).
 
 ### Data
 
-Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the Grand Quiz's question bank (DAT-F22); Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
+Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
 ### Build order (D144)
 
@@ -648,7 +649,7 @@ Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it s
 
 ### Connections
 
-Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 6, Delphox hosts the games as the assistant's voice here (AIA-F08, D82).
+Reads data from M1 and images as the BIBLIOTHECA does (M2). Links to the BIBLIOTHECA after each game (D173); from Phase 7, results and the reading's Pokémon can be shared in the FORUM as cards (QUZ-F13, D174). From Phase 6, Delphox hosts the games as the assistant's voice here (AIA-F08, D82).
 
 ---
 
@@ -708,7 +709,7 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 6, Delpho
 | --- | --- | --- |
 | FOR-F01 | **Read** without an account: categories, post lists and threads. | 7 |
 | FOR-F02 | **Open a topic:** a post with a title, text and a category. Needs an account (M6). | 7 |
-| FOR-F03 | **Attachments:** a post can carry one item from another hall: a team (LEGIO, with its analysis), a Pokémon (BIBLIOTHECA), a calculation (ABACUS) or a battle (COLOSSEUM). It is shown as a card that opens the item in its hall. A **CIRCUS replay** can also be attached, as a card with both teams (D142). Every team in a post, attached or in a replay, has "Import into my teams" and "Copy as Showdown text"; a team's game plan is never included (D126). | 7 |
+| FOR-F03 | **Attachments:** a post can carry one item from another hall: a team (LEGIO, with its analysis), a Pokémon (BIBLIOTHECA), a calculation (ABACUS) or a battle (COLOSSEUM), or, from AENIGMA, a games card or a reading card (QUZ-F13, D174). It is shown as a card that opens the item in its hall. A **CIRCUS replay** can also be attached, as a card with both teams (D142). Every team in a post, attached or in a replay, has "Import into my teams" and "Copy as Showdown text"; a team's game plan is never included (D126). | 7 |
 | FOR-F04 | **Replies**, nested up to 3–4 levels, readable on a phone. | 7 |
 | FOR-F05 | **Votes** up and down on posts and replies. | 7 |
 | FOR-F06 | **Sorting:** topics by Hot, New and Top; replies within a thread by votes ("Best") by default, or New, at each level of nesting (D140). | 7 |
@@ -724,6 +725,7 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). From Phase 6, Delpho
 | FOR-F16 | **ACTA** (D96): the public log of moderation actions, each with the date, the tablet it applies and the reason. Whether it names the user is decided with Q86. | 7 |
 | FOR-F17 | **Polls** (D141): one poll per post, 2–6 options, one choice per account, optional closing date; anonymous totals; results after voting, or at close if the author chooses. | 7 |
 | FOR-F18 | **Event threads** (D142): opened automatically in Competitive when a covered event starts, one per event, in Rillaboom's name, linking to the CIRCUS; a "contains results" warning in the thread and on the CIRCUS's link to it. | 7 |
+| FOR-F19 | **The daily games thread** (D174): opened automatically each day for AENIGMA's dailies, where trainers post their games cards and comment; results are spoiler-free grids. Never a ranking (D145). Its category is settled in the FORUM's specification. | 7 |
 
 ### Rules (D87)
 
@@ -799,6 +801,7 @@ Teams open in LEGIO (M3) through the same import as Showdown text. The BIBLIOTHE
 - **CIR-F07** *Given* an event's broadcast times include now, *when* I open any hall, *then* I see the herald's notice, and once dismissed it stays dismissed for that event.
 - **CIR-F10** *Given* a World Championships final with an official video and both finalists' teams in the data, *then* it appears in «Finales del Mundial» with its year, place and finalists, and plays with both teams beside it; *given* a year whose final has no official video, *then* it is not in the playlist, and that year's World Champion page in the BIBLIOTHECA shows «Sin vídeo oficial» instead of «Ver la final».
 - **QUZ-F12** *Given* a Grand Quiz question built from data, *when* I use Mew's lifeline, *then* a letter under Mew's seal gives the correct answer and links its BIBLIOTHECA page, and the lifeline is spent for the run; *given* the run ends, *then* «Repasar respuestas» lists every question with its correct answer and a link to its record or curiosity.
+- **QUZ-F13** *Given* I solved today's Wordle and Deduction, *when* I choose «Compartir en el Foro» and tick both and my streaks, *then* a card with their spoiler-free grids and my streaks is ready to post in today's games thread or any post; *then* no answer, guess or other score appears on it, and no list or ranking of cards exists anywhere.
 
 **Testing approach:** pipeline validation tests on the tournaments file; end-to-end tests of loading on click, opening a team in LEGIO and the herald's notice.
 

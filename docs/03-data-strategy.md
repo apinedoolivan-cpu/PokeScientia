@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.31 — approved 2026-12-20** · Owner: @Alex
+**Version 1.32 — approved 2026-12-20** · Owner: @Alex
 
 ## Document status
 
-Version 1.31, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.32, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.31, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the curiosities and the Grand Quiz's questions written on them (DAT-F22, D144, D173) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.32 adds, in section 21, that the Grand Quiz reads the World Champions file for its World Championship questions (D174).
 - Version 1.31 turns the Grand Quiz bank into the curiosities file, which also feeds the BIBLIOTHECA's book of curiosities (DAT-F22, D173).
 - Version 1.30 adds, in section 15, that no spreads are recorded for CIRCUS teams (D171).
 - Version 1.29 adds, in sections 15 and 21, the World Championship finals covered on their own for the CIRCUS's playlist (D169), and removes a wrong 2022 example (`calyrex-shadow`).
@@ -393,6 +394,8 @@ The laurel (ARC-F22) needs, for each VGC World Championships, the Masters champi
 - **Upkeep:** one entry a year, after the World Championships in August, once the official results are out (section 13: wait for them, then cross-check).
 - **One source for winners:** from Phase 3, the CIRCUS's «Campeón» label (D134) reads a World Championships' winner from this file, so a winner is written once; the tournaments file keeps the replays and every other team list, including each Worlds final's runner-up (D169).
 - **People:** as in section 15: adults of the Masters division, name and country only, removed on request.
+
+The Grand Quiz also reads this file for its World Championship questions (D174): only checked records are used, so a question is never asked about a year whose record is incomplete.
 
 ## Sources
 
