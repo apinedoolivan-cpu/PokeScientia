@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.58 — approved 2026-12-21** · Owner: @Alex
+**Version 1.59 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.58, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.59, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -43,7 +43,7 @@ A milestone is done when all of these hold:
 
 | Phase | Hall(s) | Goal | Milestones | Rough effort | Tag |
 | --- | --- | --- | --- | --- | --- |
-| 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 60–90 h | `v0.1.0` |
+| 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 61–92 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
 | 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library | 16 | 99–153 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 16 | 141–218 h | `v0.4.0` |
@@ -137,9 +137,10 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 **Done when:** the report shows no unmatched entities; two runs produce identical output (DAT criteria).
 
-### M0.9 — Pipeline content · ~8–12 h
+### M0.9 — Pipeline content · ~9–14 h
 
 - Output files for DAT-F01 to DAT-F07: Pokémon index and entries with forms, moves, abilities, items, learnsets, type chart.
+- The files LEGIO's filters will read (architecture §5): abilities in the Pokémon index and the compact `learnsets/index.json`, about 1–2 h; written here because the same code produces them, used from M2.7b.
 - Spanish overrides (D44), the middle-evolutions list (D33) and the type tiers file with its checks (DAT-F13); Smogon tiers from Showdown's data (DAT-F14); fallback report.
 
 **Done when:** DAT-F01, DAT-F05, DAT-F09, DAT-F13 and DAT-F14 acceptance criteria pass; the measured data size is recorded in architecture §5; generated data is committed (D46).

@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-21 · Data files for LEGIO's filters
+
+- **Done:**
+  - Checked that `main` is at `e7f985a` (D177), identical to the files sent, and built from it.
+  - Costed the rest of the filters (Q108) with a throwaway test outside the repository, and found a gap: learnsets were planned only as one file per Pokémon, which the "learns" filter can't use, and the Pokémon index didn't list abilities. Architecture §5 now has a compact `learnsets/index.json` and abilities in `pokemon/index.json`, written in M0.9 (about 1–2 h more) and read from M2.7b. No new decision.
+  - Docs updated: architecture v1.42, roadmap v1.59, decision map (Q108).
+- **Open:** Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-21 · Abilities and several resistances in LEGIO's filters (D177)
 
 - **Done:**

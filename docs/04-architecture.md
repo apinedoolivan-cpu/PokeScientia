@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.41 — approved 2026-12-21** · Owner: @Alex
+**Version 1.42 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.41, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.42, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -172,8 +172,9 @@ Running it twice with the same inputs gives identical files.
 ```
 frontend/public/data/
 ├── meta.json                  data version: build date, sources, game (DAT-F09)
-├── pokemon/index.json         list data: ID, number, names, types, stats, flags
+├── pokemon/index.json         list data: ID, number, names, types, stats, abilities, flags
 ├── pokemon/<id>.json          one entry with all its forms (D11)
+├── learnsets/index.json       every Pokémon and form: the moves it can learn, compact, for LEGIO's filters (STR-F34)
 ├── learnsets/<id>.json        per Pokémon: moves by generation and method (D39)
 ├── moves/index.json  moves/<id>.json
 ├── abilities/index.json  abilities/<id>.json
@@ -187,6 +188,8 @@ frontend/public/data/
 Both languages live in the same files; every name and description has `es` and `en`.
 
 **Estimated size:** learnsets are the largest part (about 3 MB as compact JSON, measured from Showdown's data); everything together should be roughly 5–10 MB, split into small files. Each refresh only commits what changed.
+
+**Files for the filters** (STR-F34, D150, D177): LEGIO's picker filters every Pokémon at once, so it can't open one learnset file per Pokémon (over a thousand). `learnsets/index.json` lists, for each Pokémon and form, the moves it can learn, as positions in one shared list of move IDs, each marked when available in the current game (D32); generations and methods stay in the per-Pokémon files. It is loaded once, when the picker's filters are first used. Abilities, hidden and Mega ones included, are in `pokemon/index.json`. Measured on 2026-12-21 with `@pkmn/dex`, outside the repository: 1,416 Pokémon and forms and 840 moves take about 76 KB compressed (without the current-game mark), and a search by four moves and three stats takes well under a millisecond.
 
 ### Running it
 
