@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.32 — approved 2026-12-20** · Owner: @Alex
+**Version 1.33 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.32, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.33, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.32, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the curiosities and the Grand Quiz's questions written on them (DAT-F22, D144, D173) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.33 adds, in section 8, how LEGIO's «Sugerir equipo» uses the teammates statistics (D176).
 - Version 1.32 adds, in section 21, that the Grand Quiz reads the World Champions file for its World Championship questions (D174).
 - Version 1.31 turns the Grand Quiz bank into the curiosities file, which also feeds the BIBLIOTHECA's book of curiosities (DAT-F22, D173).
 - Version 1.30 adds, in section 15, that no spreads are recorded for CIRCUS teams (D171).
@@ -208,6 +209,7 @@ Limits to state in the interface (CMP rules):
 
 - The data comes from Showdown's ladder, not from the in-game ranked mode or official tournaments. Sites like MunchStats read in-game data but publish no license, so they are not used.
 - Statistics appear monthly, about a month behind.
+- **Teammates are counted in pairs** (D176): the statistics say how often two Pokémon are used together, never how often a group of three or more is. LEGIO's «Sugerir equipo» (STR-F38) shows the figure for each member separately and never combines them. Rarely used Pokémon have little or no teammate data, and the list says so. A Free team uses the same statistics, labelled with their regulation.
 - This session's network could not reach Smogon's servers, so the exact file format will be confirmed when Phase 3 starts.
 
 **VGC usage history (D83, DAT-F15).** The same archive keeps past months for earlier VGC formats. The pipeline reads one rating cut-off for every VGC format, keeps each Pokémon's best rank with its format and month, maps old names to our IDs (D37), and writes one small file; the site never loads the archive. *Assumption:* the archive covers VGC formats from several generations; its real extent, the cut-off and the download size are confirmed in M3.3.

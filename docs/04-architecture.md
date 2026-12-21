@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.39 — approved 2026-12-16** · Owner: @Alex
+**Version 1.40 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.39, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.40, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -135,6 +135,7 @@ In practice, the rule for us is simple: **anything that changes on screen is hel
 | Converter | `EVs = 8 × SP − 4` and the reverse, with warnings | STR-F19 |
 | Team analysis | Defensive, offensive, speed tiers, doubles essentials, rule warnings | STR-F04, STR-F08–F11 |
 | Competitive filters | Pure predicates over Pokémon data and the team's format: base Speed, learns a move, type and resistance (on the type-effectiveness functions), provides a doubles role (on DAT-F11), Smogon tier "allowed in" (on DAT-F14, by Smogon's tier order, D167); combined with AND; never rank | STR-F34 |
+| Partner facts (Phase 3) | For a team of one to five and a candidate: open weaknesses answered and repeated (on the type-effectiveness functions), missing doubles essentials provided (on DAT-F11), and use together with each member (usage data); each fact returned on its own, never a combined score | STR-F38, AIA-F13 |
 | Showdown text | Parse and write team texts; recognize a PokéPaste link; report what was assumed for missing lines | STR-F05, STR-F06, STR-F23 |
 | Damage (Phase 3) | Wrappers around `@smogon/calc`, always in its Champions mode, filling missing Pokémon, moves, abilities and items from its generation 9 data and reporting which were filled (D154); combined and accuracy-adjusted probabilities; benchmarks and the spread optimizer (exhaustive search, run in a Web Worker by ABACUS), and the result line from `@smogon/calc`'s description (D127, D129) | CMP-F03, CMP-F07–F13, CMP-F19, CMP-F20 |
 | Team against the metagame (Phase 3) | Threat list and one-against-the-team: every member against a list of sets, built on the damage wrappers and speed formulas | STR-F21, CMP-F14, CMP-F15 |
@@ -528,6 +529,7 @@ Approved in review on 2026-11-04.
 | — | D157, D158 | Phase 6 is the AI assistant and AENIGMA, Phase 7 the FORUM (last, optional); nothing in the structure changes: `halls/forum/` stays reserved, and the assistant still calls analyses, calculations and the action scoring without the user interface |
 | — | D150 | Competitive filters as pure functions in `domain/`, used by LEGIO's picker; an analysis opens the picker with a filter value, never a computed suggestion |
 | — | D167 | The Smogon tier filter is one more predicate beside D150's, with Smogon's tier order kept in `domain/`; nothing about it is stored with the team |
+| — | D176 | «Sugerir equipo» as pure functions in `domain/` that return separate facts per candidate; the picker sorts by one of them; Falinks (Phase 6) calls the same functions without the user interface |
 | — | D147–D149 | Real match mode and the rule-based rival leave Phase 4's code; the action scoring stays in `domain/` for testing mode; one rival like the active team (`isRival`, a fixed copy when the team had versions); formation pages read a hand-written list of sample games per formation |
 | — | D162 | The World Champions file in `pipeline/manual/`, validated and written to a small `champions.json`; the entry reads it for the laurel, and the World Champion page is one more extra `ps-book-page` of the entry, like the competitive page; the List view's filter reads the same file; from Phase 3 the CIRCUS reads its World Championships winners from it |
 

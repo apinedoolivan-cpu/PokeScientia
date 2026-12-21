@@ -93,6 +93,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   Competitive filters (D150): in the slot's Pokémon picker, also opened from the analyses: base Speed (base stat only),
   learns a move, type and resistance, provides a doubles role, Smogon tier («allowed in» a tier, D167: a search aid,
   never saved on the team or warned about); the trainer filters, the code never ranks or picks.
+  «Sugerir equipo» (D176, STR-F38, Phase 3): from one to five members, partners for one empty slot at a time, with facts
+  (open weaknesses covered or repeated, essentials provided, used with each member), one named sort, never a score or an
+  automatic pick; from Phase 6 Falinks sets out two or three directions, partners accepted one by one (AIA-F13).
   One team at a time (D151): «Volver a» the previous team in the strip. Library (D152): personal tags with no behaviour
   («En construcción» ready-made), filters by tag, Pokémon, format and warnings, search, sort, warning count per team.
 - ABACUS (D127–D129): the spread optimizer works on one Pokémon against benchmarks, each with its own opponent;

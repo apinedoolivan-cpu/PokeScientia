@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-21 · «Sugerir equipo» (D176)
+
+- **Done:**
+  - Checked that `main` is at `392e7cc` (D175) and built from it.
+  - Reviewed the owner's idea of completing a team around one or more Pokémon they like. The docs covered it only in part: analyses and filters (D150), teammates per Pokémon (CMP-F02), Falinks's fixes (AIA-F05). D176, in two steps: in Phase 3 «Sugerir equipo» lists partners for one empty slot at a time with facts by code, never scored, never picked (STR-F38); in Phase 6 Falinks sets out two or three directions, partners accepted one by one (AIA-F13). The rule that the code never picks (D150) stands. U34, M3.7b.
+  - Docs updated: vision v1.79, modules v1.65, data strategy v1.33, architecture v1.40, design v1.56, roadmap v1.57, decision map (Q100), CLAUDE.md.
+- **Open:** Q100 (offensive gaps), which could add a fact to «Sugerir equipo». Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-21 · The type laboratory (D175)
 
 - **Done:**
