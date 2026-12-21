@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.54 — approved 2026-12-20** · Owner: @Alex
+**Version 1.55 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.54, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.55, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -632,6 +632,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D172 | «Guardar en las notas del equipo» beside «Ver en el Ateneo» on each key of the battle; the note opens pre-filled for confirmation (COLOSSEUM design, Phase 4 specification). |
 | D173 | The book of curiosities on the shelf of other books; Mew's lifeline as a sealed letter, then from Phase 6 a call through Delphox's fire with a visible timer; «Repasar respuestas» at the end of a Grand Quiz run (AENIGMA design, Phase 6 specification). |
 | D174 | The games card and the reading card (AENIGMA and FORUM designs, Phase 7 specification): spoiler-free grids, streaks and best results, or a PMD portrait and its nature; designed with the FORUM's attachment cards. |
+| D175 | The type laboratory (AENIGMA design, Phase 6 specification): type icons with names, never colour alone; guesses as rows of per-type marks like Deduction; the explanation as a short multiplication under each answer. |
 
 ### Proposals awaiting approval
 

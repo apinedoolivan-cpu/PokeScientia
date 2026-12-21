@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-21 · The type laboratory (D175)
+
+- **Done:**
+  - Checked that `main` is at `ce6f9eb` (D174) and built from it.
+  - Reviewed the owner's proposal for a type relationship minigame. Checked all 171 typings of the current chart: weaknesses and resistances with multipliers name every typing uniquely; weaknesses alone leave up to six candidates. D175: one AENIGMA game with a daily detective (deduce a hidden typing from its profile, guesses compared type by type) and Unlimited architect and wall puzzles, every answer explained by its multiplication; type effectiveness is game knowledge (D143 clarified); «Practicar en el Aenigma» from the ATHENAEUM's type matchups page (CMP-F16); an offensive puzzle later; a timed mode and a type chain dropped. QUZ-F14.
+  - The explorer's ATHENAEUM → AENIGMA idea is now decided.
+  - Docs updated: vision v1.78, modules v1.64, design v1.55, roadmap v1.56, CLAUDE.md.
+- **Open:** the game's name at the names review. Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-20 · AENIGMA's results in the FORUM (D174)
 
 - **Done:**

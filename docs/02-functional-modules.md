@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.63 — approved 2026-12-20** · Owner: @Alex
+**Version 1.64 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.63, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.64, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -466,7 +466,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | CMP-F13 | **Formula explainer.** A step-by-step page showing how stats and damage are calculated for a chosen example. | 3 (stretch) |
 | CMP-F14 | **One against the team.** A chosen Pokémon's attacks against each of the active team's six, with damage range and KO chance; and the reverse, each member's best attack against it. | 3 |
 | CMP-F15 | **Your team in the metagame.** On each Pokémon's usage page, a short summary of how it fares against the active team, from the same calculation as the threat list (STR-F21). | 3 |
-| CMP-F16 | **Fundamentals pages** (D107): one page per concept, starting with speed control, Trick Room, Protect, Fake Out, Intimidate, redirection, spread moves, weather and terrain, type matchups, and team structure. Each has the written explanation (DAT-F18) and a live part from usage data, such as the most used Pokémon providing that role in the current regulation, each opening its entry. | 3 |
+| CMP-F16 | **Fundamentals pages** (D107): one page per concept, starting with speed control, Trick Room, Protect, Fake Out, Intimidate, redirection, spread moves, weather and terrain, type matchups, and team structure. Each has the written explanation (DAT-F18) and a live part from usage data, such as the most used Pokémon providing that role in the current regulation, each opening its entry. From Phase 6, the type matchups page links to the type laboratory: «Practicar en el Aenigma» (QUZ-F14, D175). | 3 |
 | CMP-F17 | **Roles on usage pages** (D107): what each Pokémon does in doubles (speed control, Fake Out, Intimidate, redirection…), from the doubles categories (DAT-F11) and its common sets, each role linking to its fundamentals page. From Phase 6 the usage page also has Noctowl's explanation of how the Pokémon is played (AIA-F10, D165). | 3 |
 | CMP-F18 | **Glossary page** (D107): every term of the glossary (DAT-F17), searchable, each linking to its fundamentals page when there is one. | 3 |
 | CMP-F19 | **Spread optimizer** (D127): one Pokémon against a list of benchmarks (survive, KO, outspeed, move after under Trick Room), each with its opponent and field, added from any result ("Add as benchmark") or, with usage data, from a threat's common set; finds the smallest spread meeting all of them, and the nature unless fixed; leftover points to a chosen stat; each benchmark's exact result and every assumption shown; when not all can be met, what the best spread meets and what each missing one needs; one benchmark is the reverse calculation; "Apply to member" after confirmation. | 3 |
@@ -627,10 +627,11 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F11 | **Delphox's reading** (D161): Delphox reads the trainer's aura in a conversation of about eight questions drawn from a pool (DAT-F24); the answers' hidden points rank every Pokémon by nature (stat shape), type, colour and shape; the result names the nature and its battle effect and suggests the best match and two alternatives with short reasons, «Usar como mi Pokémon» or the picker for any other (SHL-F15). Retaken at any time; no score; the answers are never stored. | 6 |
 | QUZ-F12 | **Mew's lifeline** (D173): once per Grand Quiz run, a letter from the BIBLIOTHECA under Mew's seal gives the correct answer and the entry or curiosity it comes from; from Phase 6, a timed call with Mew instead (AIA-F12). The other games, once solved, offer «Ver en la Biblioteca» on their Pokémon. | 6 |
 | QUZ-F13 | **Cards to share** (D174): «Compartir en el Foro» / "Share in the Forum" builds a **games card** from what the trainer ticks (today's dailies as spoiler-free grids, current streaks, best Unlimited results) or a **reading card** (the suggested Pokémon's portrait and the nature named, never the answers); posted as a FORUM attachment (FOR-F03) or in the daily thread (FOR-F19). A snapshot; nothing else is stored. | 7 |
+| QUZ-F14 | **The type laboratory** (D175; name to the names review): one engine over the 171 typings of the current chart (DAT-F06). **Daily, the detective:** deduce a hidden typing from part of its defensive profile; each guess shows how its profile differs, attacking type by attacking type; share grid (QUZ-F09). **Unlimited, the architect:** find every typing that meets a set of requirements, points for each extra valid answer. **Unlimited, the wall:** pick the best defender among a few Pokémon against a set of attacking types, by multipliers only. Every answer shows its multiplication and links the type chart (ARC-F10); hints from QUZ-F03; typing only, abilities ignored and said so; an option for typings some Pokémon has. Later: an offensive puzzle (attacking types that hit a set of typings super-effectively). | 6 |
 
 ### Rules
 
-- **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game. World Championship history (who won, with which Pokémon) is the franchise's history, not competitive data, and may be asked (D174).
+- **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game. World Championship history (who won, with which Pokémon) is the franchise's history, not competitive data, and may be asked (D174); type effectiveness is game knowledge, and the type laboratory is built on it (D175).
 - **Answers come from the data**, so every game is fair; the Grand Quiz's hand-written questions are reviewed like the other manual texts (DAT-F22).
 - **Original games on known formats:** no code, art, levels, names or branding copied from existing games or shows. An official Pokémon minigame may be recreated in its rules (Voltorb Flip, D146); its code, art, sounds and music never. Pokémon images only from the chosen sources (D29).
 - **The reading suggests, never decides** (D161): a game, never presented as a personality assessment; the user may ignore the result and choose any portrait; only the chosen portrait is kept. Every Pokémon must be reachable in some top three, checked by a test.
@@ -641,11 +642,11 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 ### Data
 
-Reads Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
+Reads the type chart (DAT-F06) for the type laboratory; Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
 ### Build order (D144)
 
-Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Wordle (the daily seed and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz. The hall opens when the first games are ready and grows one game at a time.
+Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Wordle (the daily seed and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz, the type laboratory (D175). The hall opens when the first games are ready and grows one game at a time.
 
 ### Connections
 
@@ -802,6 +803,7 @@ Teams open in LEGIO (M3) through the same import as Showdown text. The BIBLIOTHE
 - **CIR-F10** *Given* a World Championships final with an official video and both finalists' teams in the data, *then* it appears in «Finales del Mundial» with its year, place and finalists, and plays with both teams beside it; *given* a year whose final has no official video, *then* it is not in the playlist, and that year's World Champion page in the BIBLIOTHECA shows «Sin vídeo oficial» instead of «Ver la final».
 - **QUZ-F12** *Given* a Grand Quiz question built from data, *when* I use Mew's lifeline, *then* a letter under Mew's seal gives the correct answer and links its BIBLIOTHECA page, and the lifeline is spent for the run; *given* the run ends, *then* «Repasar respuestas» lists every question with its correct answer and a link to its record or curiosity.
 - **QUZ-F13** *Given* I solved today's Wordle and Deduction, *when* I choose «Compartir en el Foro» and tick both and my streaks, *then* a card with their spoiler-free grids and my streaks is ready to post in today's games thread or any post; *then* no answer, guess or other score appears on it, and no list or ranking of cards exists anywhere.
+- **QUZ-F14** *Given* today's detective hides Dragon/Flying, *when* I guess Dragon/Ground, *then* each attacking type shows whether my guess's multiplier matches the hidden one (Ice: ×4 for both; Electric: immune for my guess, ×1 for the hidden one) without naming the answer; *when* I find it, *then* the explanation shows Ice ×2 × ×2 = ×4 and links the type chart; *given* an architect puzzle with three valid typings, *then* each one I find scores and the rest are shown at the end.
 
 **Testing approach:** pipeline validation tests on the tournaments file; end-to-end tests of loading on click, opening a team in LEGIO and the herald's notice.
 
