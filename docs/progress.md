@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-21 · Abilities and several resistances in LEGIO's filters (D177)
+
+- **Done:**
+  - Checked that `main` is at `ff07a17` (D176), identical to the files sent, and built from it.
+  - Reviewed how far LEGIO's competitive filters go. D177: a filter by ability (any of those chosen) and several resistances at once (all required, met with a single ability); either/or between filters dropped. STR-F34, M2.7b.
+  - Opened Q108: searching by movesets and other base stats, for after the common sets exist.
+  - Docs updated: vision v1.80, modules v1.66, architecture v1.41, design v1.57, roadmap v1.58, decision map, CLAUDE.md.
+- **Open:** Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-21 · «Sugerir equipo» (D176)
 
 - **Done:**

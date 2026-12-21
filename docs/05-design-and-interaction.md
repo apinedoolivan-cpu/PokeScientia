@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.56 — approved 2026-12-21** · Owner: @Alex
+**Version 1.57 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.56, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.57, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -430,7 +430,7 @@ The editor keeps its Tool layout; three panels join the analysis:
 
 ### LEGIO: the competitive filters (D150)
 
-The Pokémon picker of a slot opens as a panel: the name search on top, «Filtros» / "Filters" below it, folded on phones. Five groups: «Velocidad base» / "Base Speed" (more or less than, and a number, a member or a Pokémon), «Aprende» / "Learns" (moves), «Tipo y resistencia» / "Type and resistance", «Aporta» / "Provides" (Viento Afín / Tailwind, Espacio Raro / Trick Room, Frena al rival / Slows the opponent, Sorpresa / Fake Out, Intimidación / Intimidate, Redirección / Redirection, Ataque múltiple / Spread move, Prioridad / Priority; Spanish names checked against the official ones when built), «Tier de Smogon» / "Smogon tier" (a list and a tier, read «Permitido en NU» / "Allowed in NU"; each result shows its tier as a small plain label; one line of help says tiers come from Smogon's formats, whose rules differ from Champions). Active filters show as removable chips above the results, with the count. Pokémon with the same base Speed sit under a line «Misma velocidad base» / "Same base Speed". Each row of the defensive analysis, each missing essential and each member of the speed tiers carries a small «Buscar» / "Find" that opens the picker with its filter set, on the first empty slot, or asking which member to replace when the team is full. No scores, stars or "recommended" marks.
+The Pokémon picker of a slot opens as a panel: the name search on top, «Filtros» / "Filters" below it, folded on phones. Six groups: «Velocidad base» / "Base Speed" (more or less than, and a number, a member or a Pokémon), «Aprende» / "Learns" (moves), «Habilidad» / "Ability" (one or more, with «cualquiera de estas» / "any of these" when there are several), «Tipo y resistencia» / "Type and resistance" (several types, each its own chip; a result that relies on an ability names it, D177), «Aporta» / "Provides" (Viento Afín / Tailwind, Espacio Raro / Trick Room, Frena al rival / Slows the opponent, Sorpresa / Fake Out, Intimidación / Intimidate, Redirección / Redirection, Ataque múltiple / Spread move, Prioridad / Priority; Spanish names checked against the official ones when built), «Tier de Smogon» / "Smogon tier" (a list and a tier, read «Permitido en NU» / "Allowed in NU"; each result shows its tier as a small plain label; one line of help says tiers come from Smogon's formats, whose rules differ from Champions). Active filters show as removable chips above the results, with the count. Pokémon with the same base Speed sit under a line «Misma velocidad base» / "Same base Speed". Each row of the defensive analysis, each missing essential and each member of the speed tiers carries a small «Buscar» / "Find" that opens the picker with its filter set, on the first empty slot, or asking which member to replace when the team is full. No scores, stars or "recommended" marks.
 
 ### LEGIO: «Sugerir equipo» (D176, Phase 3)
 
@@ -638,6 +638,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D174 | The games card and the reading card (AENIGMA and FORUM designs, Phase 7 specification): spoiler-free grids, streaks and best results, or a PMD portrait and its nature; designed with the FORUM's attachment cards. |
 | D175 | The type laboratory (AENIGMA design, Phase 6 specification): type icons with names, never colour alone; guesses as rows of per-type marks like Deduction; the explanation as a short multiplication under each answer. |
 | D176 | «Sugerir equipo» in LEGIO's picker: partners with their facts in rows, one named sort, no score (section 9); Falinks's directions above it from Phase 6 (section 7). |
+| D177 | The «Habilidad» group and several resistances in LEGIO's filter panel; the ability a result relies on is named (section 9). |
 
 ### Proposals awaiting approval
 

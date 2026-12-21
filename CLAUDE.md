@@ -91,8 +91,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   analysis differences); a formation chosen by the trainer with a checklist of plain premises, never recognized by code
   (Phase 3); the game plan: openings (four chosen by the trainer, described by code) and matchup notes; private.
   Competitive filters (D150): in the slot's Pokémon picker, also opened from the analyses: base Speed (base stat only),
-  learns a move, type and resistance, provides a doubles role, Smogon tier («allowed in» a tier, D167: a search aid,
-  never saved on the team or warned about); the trainer filters, the code never ranks or picks.
+  learns a move, ability (any of those chosen) and several resistances (all required, D177), type, provides a doubles
+  role, Smogon tier («allowed in» a tier, D167: a search aid, never saved on the team or warned about); all apply at
+  the same time, no either/or between filters; the trainer filters, the code never ranks or picks.
   «Sugerir equipo» (D176, STR-F38, Phase 3): from one to five members, partners for one empty slot at a time, with facts
   (open weaknesses covered or repeated, essentials provided, used with each member), one named sort, never a score or an
   automatic pick; from Phase 6 Falinks sets out two or three directions, partners accepted one by one (AIA-F13).

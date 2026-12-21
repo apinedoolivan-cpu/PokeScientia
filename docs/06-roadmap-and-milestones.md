@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.57 — approved 2026-12-21** · Owner: @Alex
+**Version 1.58 — approved 2026-12-21** · Owner: @Alex
 
 ## Document status
 
-Version 1.57, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.58, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -45,7 +45,7 @@ A milestone is done when all of these hold:
 | --- | --- | --- | --- | --- | --- |
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 60–90 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
-| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library | 16 | 98–151 h | `v0.3.0` |
+| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library | 16 | 99–153 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 16 | 141–218 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing and the animated stage | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
@@ -349,9 +349,9 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 **Done when:** STR-F10 and STR-F11 acceptance criteria pass.
 
-### M2.7b — Competitive filters · ~5–8 h
+### M2.7b — Competitive filters · ~6–10 h
 
-- The filter panel in the Pokémon picker (STR-F34, D150): base Speed, learns a move, type and resistance, provides a doubles role, Smogon tier (D167), as pure functions in `domain/`; the finer groups of the doubles categories (DAT-F11); opening the picker from the defensive analysis, the doubles essentials and the speed tiers with the filter set. Comes after M2.6 and M2.7, whose analyses open it. Q100 is reviewed here, once the analyses are working.
+- The filter panel in the Pokémon picker (STR-F34, D150): base Speed, learns a move, ability and several resistances at once (D177), type, provides a doubles role, Smogon tier (D167), as pure functions in `domain/`; the finer groups of the doubles categories (DAT-F11); opening the picker from the defensive analysis, the doubles essentials and the speed tiers with the filter set. Comes after M2.6 and M2.7, whose analyses open it. Q100 is reviewed here, once the analyses are working.
 
 **Done when:** STR-F34 acceptance criteria pass in both languages, with keyboard and on a phone.
 
@@ -530,6 +530,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D153 | The field panel is built with the calculator in M3.1 (about 2–3 h more). |
 | D150 | The competitive filters are built in Phase 2 (M2.7b, about 5–8 h), after the type analysis and the speed and essentials milestones that open them. |
 | D167 | The Smogon tier filter is built with the others in M2.7b, adding about an hour. |
+| D177 | The ability filter and several resistances join M2.7b (about 1–2 h more). |
 | D169 | The finals' data joins M3.8 (about 3–5 h more, once Q107 settles the sources) and the playlist joins M3.9 (about 1–2 h); «Sin vídeo oficial» joins the laurel's «Ver la final» in M3.9. |
 | D170 | The keys of the battle join the battle summary in Phase 4's testing mode (about 2–3 h more); Incineroar's reading of them comes with its review in Phase 6. |
 | D172 | Saving a key to the team's notes joins Phase 4's testing mode (about 1–2 h); Incineroar's conclusions in the notes and Falinks's fixes from them come with Phase 6. |
