@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-22 · AENIGMA's build order and the detective (D178)
+
+- **Done:**
+  - Checked that `main` is at `937e00a` and built from it.
+  - Reviewed AENIGMA's games by section, Daily and Unlimited, and found one mismatch: D175 listed the type laboratory's detective only as a daily, against D143's rule.
+  - Decided D178: the detective is daily and unlimited; new build order: Delphox's reading, Voltorb Flip, Deduction, Who's That Pokémon?, Wordle, the Grand Quiz, the riddles, the type laboratory. Deduction now sets up the daily seed, guessing input, streaks and share grid. Revises D144, D146, D161 and D175.
+  - Docs updated: vision v1.81, modules v1.67, design v1.58, roadmap v1.60, decision map (date), CLAUDE.md.
+- **Open:** Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-21 · Data files for LEGIO's filters
 
 - **Done:**

@@ -186,14 +186,15 @@ when they choose. Small throwaway experiments outside the repository are welcome
   replays as attachments, every team in a post importable or copyable as Showdown text (D142).
 - AENIGMA (D143–D145, Phase 6, after the assistant): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
   date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, Pokémon Wordle, Who's That Pokémon?,
-  Grand Quiz, the type laboratory (D175: deduce or build typings, type chart only). Data is material, never
+  Grand Quiz, the type laboratory (D175: deduce or build typings, type chart only). Every daily is also in Unlimited (D178). Data is material, never
   competitive; original games on known formats; scores and streaks local only.
   World Championship history may be asked (D174). From Phase 7, games and reading cards shared in the FORUM, in posts
   and a daily thread, never a ranking; no profile page (D112).
   Delphox's reading (D161) is built first: about eight questions in her voice, scored by code over every Pokémon
   (nature by stat shape, type, colour, shape), three suggestions, never imposed, answers never stored. Then Voltorb
   Flip (D146): the HGSS minigame recreated in its rules only, Unlimited, reset on leaving, coins only a score, Delphox
-  explains but never solves, Hisuian Voltorb on a Roman wooden board.
+  explains but never solves, Hisuian Voltorb on a Roman wooden board. Then, in order (D178): Deduction, Who's That
+  Pokémon?, Wordle, the Grand Quiz, the riddles, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
   shiny and expression, chosen freely in Settings, never earned (D97); shown in the account menu (Phase 5), beside
   the user's messages to presenters (Phase 6) and posts (Phase 7). Presenters as PMD portraits in chat: open (Q103).

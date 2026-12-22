@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.66 — approved 2026-12-21** · Owner: @Alex
+**Version 1.67 — approved 2026-12-22** · Owner: @Alex
 
 ## Document status
 
-Version 1.66, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.67, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -630,7 +630,7 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F11 | **Delphox's reading** (D161): Delphox reads the trainer's aura in a conversation of about eight questions drawn from a pool (DAT-F24); the answers' hidden points rank every Pokémon by nature (stat shape), type, colour and shape; the result names the nature and its battle effect and suggests the best match and two alternatives with short reasons, «Usar como mi Pokémon» or the picker for any other (SHL-F15). Retaken at any time; no score; the answers are never stored. | 6 |
 | QUZ-F12 | **Mew's lifeline** (D173): once per Grand Quiz run, a letter from the BIBLIOTHECA under Mew's seal gives the correct answer and the entry or curiosity it comes from; from Phase 6, a timed call with Mew instead (AIA-F12). The other games, once solved, offer «Ver en la Biblioteca» on their Pokémon. | 6 |
 | QUZ-F13 | **Cards to share** (D174): «Compartir en el Foro» / "Share in the Forum" builds a **games card** from what the trainer ticks (today's dailies as spoiler-free grids, current streaks, best Unlimited results) or a **reading card** (the suggested Pokémon's portrait and the nature named, never the answers); posted as a FORUM attachment (FOR-F03) or in the daily thread (FOR-F19). A snapshot; nothing else is stored. | 7 |
-| QUZ-F14 | **The type laboratory** (D175; name to the names review): one engine over the 171 typings of the current chart (DAT-F06). **Daily, the detective:** deduce a hidden typing from part of its defensive profile; each guess shows how its profile differs, attacking type by attacking type; share grid (QUZ-F09). **Unlimited, the architect:** find every typing that meets a set of requirements, points for each extra valid answer. **Unlimited, the wall:** pick the best defender among a few Pokémon against a set of attacking types, by multipliers only. Every answer shows its multiplication and links the type chart (ARC-F10); hints from QUZ-F03; typing only, abilities ignored and said so; an option for typings some Pokémon has. Later: an offensive puzzle (attacking types that hit a set of typings super-effectively). | 6 |
+| QUZ-F14 | **The type laboratory** (D175; name to the names review): one engine over the 171 typings of the current chart (DAT-F06). **Daily and unlimited, the detective** (D178): deduce a hidden typing from part of its defensive profile; each guess shows how its profile differs, attacking type by attacking type; the daily has a share grid (QUZ-F09). **Unlimited, the architect:** find every typing that meets a set of requirements, points for each extra valid answer. **Unlimited, the wall:** pick the best defender among a few Pokémon against a set of attacking types, by multipliers only. Every answer shows its multiplication and links the type chart (ARC-F10); hints from QUZ-F03; typing only, abilities ignored and said so; an option for typings some Pokémon has. Later: an offensive puzzle (attacking types that hit a set of typings super-effectively). | 6 |
 
 ### Rules
 
@@ -647,9 +647,9 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 Reads the type chart (DAT-F06) for the type laboratory; Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
-### Build order (D144)
+### Build order (D178)
 
-Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Wordle (the daily seed and guessing input), Deduction, Who's That Pokémon?, the riddles, the Grand Quiz, the type laboratory (D175). The hall opens when the first games are ready and grows one game at a time.
+Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Deduction (it sets up the daily seed, the guessing input, the streaks and the share grid), Who's That Pokémon?, Wordle, the Grand Quiz, the riddles, the type laboratory (D175). The hall opens when the first games are ready and grows one game at a time.
 
 ### Connections
 
