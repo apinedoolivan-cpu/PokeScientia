@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-23 · Delphox's reading and Voltorb Flip in detail (D180)
+
+- **Done:**
+  - Checked that `main` is at `8fbc667` (D179), identical to the files sent, and built from it.
+  - Started detailing AENIGMA's games one by one (Q109), with the first two.
+  - Decided D180: the reading gives one Pokémon and is made to be repeated, coverage a goal; Voltorb Flip's mouse scheme, with no mark for 1 and marks that never block. Wrote down the rule against modern technology for featured Pokémon (extends D116) and corrected why Voltorb Flip uses Hisuian Voltorb; every Pokémon appears in data; the Roman theme is never forced on a game. Revises D146 and D161.
+  - Simulated the reading outside the repository, with invented questions: 1,023 of 1,025 Pokémon came out as the single result.
+  - Docs updated: vision v1.83, modules v1.69, architecture v1.43, design v1.60, roadmap v1.62, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next games of Q109: Deduction, then Who's That Pokémon? and Higher or Lower (the owner has an idea for it).
+
+---
+
 ## 2026-12-23 · Three more games and the riddles from the Pokédex (D179)
 
 - **Done:**

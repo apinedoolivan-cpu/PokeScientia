@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.59 — approved 2026-12-23** · Owner: @Alex
+**Version 1.60 — approved 2026-12-23** · Owner: @Alex
 
 ## Document status
 
-Version 1.59, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.60, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -202,7 +202,7 @@ Four rules (D82, D84, D91, D94): a presenter's **lore or a clear symbol must tel
 
 **Presenters are not meant to be Roman** (D105): no Pokémon is. Each fits through its lore, personality and role in the hall; a Roman link (Arcanine's *cave canem*, Braviary's *aquila*, Rillaboom's *praeco*) is a bonus, never a requirement.
 
-**Which Pokémon the academy features (D116).** Beyond the Pokédex, any Pokémon shown in a role or as a touch meets three conditions: it **doesn't clearly belong to another culture**; it **connects with an aspect of the academy through its role**, not its origin; and **there is a place for it**. Presenters also meet the stricter rule above. Featured so far beyond the presenters: Conkeldurr and his Timburrs (D115), Solrock and Lunatone (D113), Aegislash (D117). Waiting for a place: Smeargle (P5), Milotic (P6).
+**Which Pokémon the academy features (D116).** A Pokémon is featured when it does something in the project: a presenter, a duty, a game piece or an aesthetic touch (D180). It then meets four conditions: it **doesn't clearly belong to another culture**; it **isn't based on modern technology** (which rules out Rotom, Porygon and Kanto's Voltorb); it **connects with an aspect of the academy through its role**, not its origin; and **there is a place for it**. In data (every hall's pages, teams, games' answers, quizzes and users' portraits) every Pokémon appears and can be chosen. Presenters also meet the stricter rule above. Featured so far beyond the presenters: Conkeldurr and his Timburrs (D115), Solrock and Lunatone (D113), Aegislash (D117), Hisuian Voltorb (D146). Waiting for a place: Smeargle (P5), Milotic (P6).
 
 | Hall | Presenter | Why |
 | --- | --- | --- |
@@ -406,9 +406,11 @@ The path's start shows its lessons in order and «Saltar a los fundamentos» / "
 
 The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards (Deduction, Who's That Pokémon?, Wordle, the mosaic, the riddle and the type laboratory's detective, as each game opens), each marked solved or not, with the streak; then **«Sin límite» / "Unlimited"**: the endless versions of the dailies, plus the Grand Quiz, Voltorb Flip, Higher or Lower, Pokédex Memory and the type laboratory's other two puzzles (D178, D179). Each game is one calm screen: the board, the guessing input (keyboard first, with suggestions of Pokémon names), and the result with «Compartir» / "Share". Clues use a symbol and a colour (✓ match, ~ partial, ↑ ↓ higher or lower, · miss), never colour alone. The Grand Quiz is the only staged game: Delphox as host, the question, four answers, the ladder of rising difficulty and the three lifelines. No TV-show look-alikes.
 
-**Voltorb Flip (D146)** has its own board: **a Roman wooden table**, the 5×5 tiles carved in wood, the row and column clues engraved at the edges (points above, Voltorbs below, in numerals large enough to read at a glance), classical ornament on the frame. Flipped tiles show 1, 2 or 3 carved, or Hisuian Voltorb by its official artwork. Memo marks are small engraved symbols in a tile's corners. Level, round coins and total coins sit above the board. Keyboard: arrows to move, Enter to flip, M for memo mode, 1–3 and V to mark. With reduced motion the flip is a crossfade. Nothing copies the original's screens.
+**The Roman theme in the games (D180):** used where it comes naturally, as in the mosaic, and never forced; a game with nothing that fits gets a clean, plain screen.
 
-**Delphox's reading (D161)** is a conversation, not a form: Delphox beside her flames, her line in a dialogue box, the answers as three or four buttons below, and a quiet count of the questions (no score, no timer). The flames grow as the reading goes on; with reduced motion they stay still. The result: the nature in Cinzel with its battle effect in plain words, then three portraits (the best match large, two alternatives smaller), each with its one-line reason, «Usar como mi Pokémon» / "Use as my Pokémon", «Elegir otro» / "Choose another" and «Repetir» / "Read again". Keyboard first; the answers are numbered.
+**Voltorb Flip (D146, D180)** has its own board: **a wooden table** that matches Hisuian Voltorb, the 5×5 tiles carved in wood, the row and column clues engraved at the edges (points above, Voltorbs below, in numerals large enough to read at a glance). Flipped tiles show 1, 2 or 3 carved, or Hisuian Voltorb by its official artwork. Marks (Voltorb, 2, 3) are small engraved symbols in a tile's corners; a tile may carry several. Level, round coins and total coins sit above the board. **Mouse:** left click flips, right click marks a Voltorb; with «Marcas» / "Marks" on, left click marks 2 and right click 3, and the board's frame and the cursor change so the mode is never in doubt. Marks are only a guide: a marked tile still flips. **Shortcuts:** 2, 3 or V on the tile under the pointer. **Keyboard alone:** arrows to move, Enter to flip, 2, 3 and V to mark. **Touch:** four buttons (flip, Voltorb, 2, 3) choose what a tap does. With reduced motion the flip is a crossfade. Nothing copies the original's screens.
+
+**Delphox's reading (D161)** is a conversation, not a form: Delphox beside her flames, her line in a dialogue box, the answers as three or four buttons below, and a quiet count of the questions (no score, no timer). The flames grow as the reading goes on; with reduced motion they stay still. The result: the nature in Cinzel with its battle effect in plain words, then one large portrait, the Pokémon the flames show (D180), with its one-line reason, «Usar como mi Pokémon» / "Use as my Pokémon" and «Repetir» / "Read again". Keyboard first; the answers are numbered.
 
 ### ABACUS: the match board (D130)
 
@@ -515,7 +517,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | ATHENAEUM design | M3.4–M3.5 | The two sides, what is used and how it works; the fundamentals page with its written part and live part; roles on usage pages; the glossary page; the learning path's start, lesson navigation and read marks (D131); formation pages (D132); the past-regulations selector (D133). The term tooltip (`ps-term`) is designed earlier, in M1.10 (D106, D107) |
 | FORUM design | Phase 7 specification | Thread list, thread page, attachment cards, votes, report and moderation screens; Braviary's frame and the report conversation (D89, D90); the LEX FORI tablets, the ACTA and the appeal (D96); no visible ranks (D97); reply sorting «Mejores» / «Nuevas» (D140); the poll card with anonymous totals (D141); event threads with «Contiene resultados» / "Contains results", the replay card, and «Importar a mis equipos» / «Copiar como texto de Showdown» on every team (D142) |
 | Your Pokémon (D160) | M1.11 | The picker's layout, the preview's scale, the expression strip, the fallback when official images are off |
-| Delphox's reading (D161) | AENIGMA's specification (Phase 6) | The conversation screen, the flames, the result's three portraits |
+| Delphox's reading (D161) | AENIGMA's specification (Phase 6) | The conversation screen, the flames, the result's portrait |
 | The laurel (D162) | M1.14b | The wreath's drawing and size beside the name and on form tabs; how the wreaths sit: a row beside the name, or a column below it if three are too many for a row; the World Champion page's team row; the page on phones |
 | Presenters as PMD portraits (Q103) | Phase 6 specification | Judged on a real chat; how it sits with the arch and plinth (DP-3) |
 | Companion presenters | After the MVP | Optional; in Phase 6 a way to reach the assistant (D82, Q82) |
@@ -641,6 +643,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D177 | The «Habilidad» group and several resistances in LEGIO's filter panel; the ability a result relies on is named (section 9). |
 | D178 | «Hoy» gains the type laboratory's detective; «Sin límite» holds every daily's endless version plus the games of its own (section 9). |
 | D179 | «Hoy» gains the mosaic; «Sin límite» gains Higher or Lower and Pokédex Memory; the riddle is a Pokédex entry read by Delphox with the names hidden (section 9). Each game's screen is designed when it is detailed (Q109); links in the mosaic never shown by colour alone. |
+| D180 | One portrait in the reading's result; Voltorb Flip's mouse scheme, marks and wooden board; the Roman theme never forced on a game (section 9); featured Pokémon never based on modern technology (section 7). |
 
 ### Proposals awaiting approval
 

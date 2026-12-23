@@ -65,7 +65,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   under it. Default view: fully evolved plus relevant middle evolutions. Entry sections are independent and
   extensible. Learnsets cover every game, marking current-game moves; teams choose a Free or Current
   regulation format (D32). Team rules only warn, never block (D27).
-- Featured Pokémon (D116): no clear other culture, a connection through role, and a place for it. Aegislash is the
+- Featured Pokémon (D116, D180): presenters, duties, game pieces, touches. No clear other culture, not based on modern
+  technology (never Kanto's Voltorb), a connection through role, and a place for it. In data every Pokémon appears. Aegislash is the
   ARMAMENTARIUM's bookend (D117): Shield Forme, Blade Forme for a moment when the book is taken.
 - Upcoming generation (D118, D119): a page shown only before a new generation releases (Gen 10 first), reached through
   Gothitelle's announcement at the ATRIUM; not a hall, no menu entry. Revealed Pokémon are Pokédex records with the status
@@ -193,9 +194,10 @@ when they choose. Small throwaway experiments outside the repository are welcome
   World Championship history may be asked (D174). From Phase 7, games and reading cards shared in the FORUM, in posts
   and a daily thread, never a ranking; no profile page (D112).
   Delphox's reading (D161) is built first: about eight questions in her voice, scored by code over every Pokémon
-  (nature by stat shape, type, colour, shape), three suggestions, never imposed, answers never stored. Then Voltorb
+  (nature by stat shape, type, colour, shape), one Pokémon as the result (D180), repeatable, never imposed, answers never stored. Then Voltorb
   Flip (D146): the HGSS minigame recreated in its rules only, Unlimited, reset on leaving, coins only a score, Delphox
-  explains but never solves, Hisuian Voltorb on a Roman wooden board. Then, in order (D179): Deduction, Who's That
+  explains but never solves, Hisuian Voltorb on a wooden board; mouse first (D180): left flips,
+  right marks Voltorb, number marks 2 and 3, marks never block. The Roman theme is never forced on a game. Then, in order (D179): Deduction, Who's That
   Pokémon?, Higher or Lower, Wordle, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
   shiny and expression, chosen freely in Settings, never earned (D97); shown in the account menu (Phase 5), beside
