@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.58 — approved 2026-12-22** · Owner: @Alex
+**Version 1.59 — approved 2026-12-23** · Owner: @Alex
 
 ## Document status
 
-Version 1.58, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.59, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -404,7 +404,7 @@ The path's start shows its lessons in order and «Saltar a los fundamentos» / "
 
 ### AENIGMA: the games room (D143–D145)
 
-The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards (Deduction, Who's That Pokémon?, Wordle, the riddle and the type laboratory's detective, as each game opens), each marked solved or not, with the streak; then **«Sin límite» / "Unlimited"**: the endless versions of the dailies, plus the Grand Quiz, Voltorb Flip and the type laboratory's other two puzzles (D178). Each game is one calm screen: the board, the guessing input (keyboard first, with suggestions of Pokémon names), and the result with «Compartir» / "Share". Clues use a symbol and a colour (✓ match, ~ partial, ↑ ↓ higher or lower, · miss), never colour alone. The Grand Quiz is the only staged game: Delphox as host, the question, four answers, the ladder of rising difficulty and the three lifelines. No TV-show look-alikes.
+The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards (Deduction, Who's That Pokémon?, Wordle, the mosaic, the riddle and the type laboratory's detective, as each game opens), each marked solved or not, with the streak; then **«Sin límite» / "Unlimited"**: the endless versions of the dailies, plus the Grand Quiz, Voltorb Flip, Higher or Lower, Pokédex Memory and the type laboratory's other two puzzles (D178, D179). Each game is one calm screen: the board, the guessing input (keyboard first, with suggestions of Pokémon names), and the result with «Compartir» / "Share". Clues use a symbol and a colour (✓ match, ~ partial, ↑ ↓ higher or lower, · miss), never colour alone. The Grand Quiz is the only staged game: Delphox as host, the question, four answers, the ladder of rising difficulty and the three lifelines. No TV-show look-alikes.
 
 **Voltorb Flip (D146)** has its own board: **a Roman wooden table**, the 5×5 tiles carved in wood, the row and column clues engraved at the edges (points above, Voltorbs below, in numerals large enough to read at a glance), classical ornament on the frame. Flipped tiles show 1, 2 or 3 carved, or Hisuian Voltorb by its official artwork. Memo marks are small engraved symbols in a tile's corners. Level, round coins and total coins sit above the board. Keyboard: arrows to move, Enter to flip, M for memo mode, 1–3 and V to mark. With reduced motion the flip is a crossfade. Nothing copies the original's screens.
 
@@ -640,6 +640,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D176 | «Sugerir equipo» in LEGIO's picker: partners with their facts in rows, one named sort, no score (section 9); Falinks's directions above it from Phase 6 (section 7). |
 | D177 | The «Habilidad» group and several resistances in LEGIO's filter panel; the ability a result relies on is named (section 9). |
 | D178 | «Hoy» gains the type laboratory's detective; «Sin límite» holds every daily's endless version plus the games of its own (section 9). |
+| D179 | «Hoy» gains the mosaic; «Sin límite» gains Higher or Lower and Pokédex Memory; the riddle is a Pokédex entry read by Delphox with the names hidden (section 9). Each game's screen is designed when it is detailed (Q109); links in the mosaic never shown by colour alone. |
 
 ### Proposals awaiting approval
 

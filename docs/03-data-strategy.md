@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.33 — approved 2026-12-21** · Owner: @Alex
+**Version 1.34 — approved 2026-12-23** · Owner: @Alex
 
 ## Document status
 
-Version 1.33, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.34, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.33, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the curiosities and the Grand Quiz's questions written on them (DAT-F22, D144, D173) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.34 adds the Pokédex entries for AENIGMA's riddles (DAT-F26, D179), in sections 1 and 20.
 - Version 1.33 adds, in section 8, how LEGIO's «Sugerir equipo» uses the teammates statistics (D176).
 - Version 1.32 adds, in section 21, that the Grand Quiz reads the World Champions file for its World Championship questions (D174).
 - Version 1.31 turns the Grand Quiz bank into the curiosities file, which also feeds the BIBLIOTHECA's book of curiosities (DAT-F22, D173).
@@ -49,6 +50,7 @@ Version 1.33, approved. Defines where every piece of data comes from, under whic
 | Browser storage (Phase 2) | localStorage for preferences, IndexedDB through Dexie for teams | Dexie: Apache-2.0 | D43 |
 | Official VGC tournaments (Phase 3): events, team lists, top players, videos | Hand-curated from official results (Play! Pokémon, RK9), cross-checked with community sources; videos embedded from Pokémon's official YouTube channel | Facts, credited; videos under YouTube's terms, never copied | D104 |
 | World Champions (Phase 1): each VGC World Championships' Masters winner and winning team | Hand-curated from official results, cross-checked with community records | Facts; no license published | D162 |
+| Pokédex entries for AENIGMA's riddles (Phase 6) | PokéAPI raw data (`pokemon_species_flavor_text.csv`) | Official game text, © Nintendo, Creatures Inc., GAME FREAK inc. | D179 |
 
 ## 1. The current competitive context (Q22)
 
@@ -385,6 +387,8 @@ The users' avatars come from **PMDCollab's SpriteCollab repository** on GitHub, 
 **Mapping forms:** SpriteCollab numbers forms inside each species' folder (`0001`, `0002`…, named in `tracker.json`); a small hand-written map in `pipeline/manual/` ties them to our form IDs (`ninetales-alola`), and the build reports any form left unmapped.
 
 **Delphox's reading (D161)** needs no new source: it ranks Pokémon by Showdown's base stats and types and PokéAPI's species colour and shape (`pokemon_species.csv`); its question pool is our own text (DAT-F24, section 16).
+
+**Pokédex entries for the riddles (DAT-F26, D179)** come from PokéAPI's `pokemon_species_flavor_text.csv`. Checked on 2026-12-23: all 1,025 Pokémon have entries in Spanish and in English, with a median of 8 different ones in each language; three have only one. The pipeline removes line breaks and duplicates and marks the names to hide. The texts are official game text, © Nintendo, Creatures Inc., GAME FREAK inc. (PokéAPI's license covers its database, not them): fan content under D79, credited in About, read only by the riddles. Unlike images they are stored in our data files, so they live in files of their own that can be removed at once, the riddles then falling back to the ones built from the data.
 
 ## 21. World Champions (Phase 1, D162)
 

@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-23 · Three more games and the riddles from the Pokédex (D179)
+
+- **Done:**
+  - Checked that `main` is at `3eebec4` (D178), identical to the files sent, and built from it.
+  - Looked at PokéRiddle, the owner's model for AENIGMA, and at four of its games.
+  - Decided D179: Higher or Lower, the mosaic and Pokédex Memory join the hall (QUZ-F15 to QUZ-F17); the oracle's riddles become real Pokédex entries with the names hidden (QUZ-F04, DAT-F26); base stats allowed as game knowledge; new build order. Clarifies D143, revises D178.
+  - Checked PokéAPI's Pokédex entries: every Pokémon has them in Spanish and English.
+  - Docs updated: vision v1.82, modules v1.68, data strategy v1.34, design v1.59, roadmap v1.61, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** detail AENIGMA's games one by one (Q109), starting where the owner likes; the owner's idea for Higher or Lower.
+
+---
+
 ## 2026-12-22 · AENIGMA's build order and the detective (D178)
 
 - **Done:**

@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.67 — approved 2026-12-22** · Owner: @Alex
+**Version 1.68 — approved 2026-12-23** · Owner: @Alex
 
 ## Document status
 
-Version 1.67, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.68, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -187,6 +187,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F23 | **Portrait index** (D160): for every Pokémon and form, which Pokémon Mystery Dungeon portraits exist in PMDCollab's SpriteCollab repository (expressions, shiny) with the artist credited for each, read from the repository's tracker and credit files at a pinned commit and mapped to our IDs (forms through a small hand-written map in `pipeline/manual/`). Only the index is written; the images stay linked. | 1 |
 | DAT-F24 | **Delphox's questions** (D161): the reading's question pool, each answer with the points it adds to natures, types, colours and shapes, hand-written in both languages in `pipeline/manual/` and validated by the pipeline. | 6 |
 | DAT-F25 | **World Champions** (D162): for each VGC World Championships from 2011, Masters division: year, place, game and regulation, the champion's name and country, and the six Pokémon of the winning team as form IDs with their items, each with its set where the published list shows it; the pipeline derives each battle-only form from Showdown's data (D163); every fact with a source link; hand-curated in `pipeline/manual/` and validated by the pipeline. From Phase 3 the CIRCUS's «Campeón» label reads its World Championships winners from it. | 1 |
+| DAT-F26 | **Pokédex entries** (D179): for every Pokémon, the distinct Pokédex entries of the games in Spanish and English, with its own name and its evolution family's names marked so they can be hidden. Only for the riddles (QUZ-F04). | 6 |
 
 ### Rules
 
@@ -315,7 +316,7 @@ Global search (M0) links here. ARC-F11 sends a Pokémon to the teams hall, LEGIO
 
 ### Out of scope (for now)
 
-Pokédex flavor text, locations and encounter data (for Pokémon and for items), sprites from every game and cries. Comparing two Pokémon was here until D123 (ARC-F21). Any of them can be added later as a new entry section (R16).
+Pokédex flavor text (used only by AENIGMA's riddles, D179), locations and encounter data (for Pokémon and for items), sprites from every game and cries. Comparing two Pokémon was here until D123 (ARC-F21). Any of them can be added later as a new entry section (R16).
 
 ---
 
@@ -620,7 +621,7 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F01 | **Daily and Unlimited** (D143; formerly question types from data). Daily: today's puzzle of each game, chosen from the date, the same for everyone, no server; the entrance shows today's puzzles and which are solved. Unlimited: every game without limit, the answer chosen at random. Which midnight starts a new day is settled when built. | 6 |
 | QUZ-F02 | **Scores** of every game kept in the browser. | 6 |
 | QUZ-F03 | **Ladder of hints** (D94). A riddle and two clues built by code from the data: the first narrows it down (a type, a generation, a region), the second almost gives it away (a sharper silhouette, the first letter). Each hint used lowers the points. Works as templates without a language model; from Phase 6 Delphox words them (AIA-F08). Used by the riddles and any guessing game. | 6 |
-| QUZ-F04 | **The oracle's riddles** (D144): Delphox's riddle about a Pokémon, with the ladder of hints; daily and unlimited. | 6 |
+| QUZ-F04 | **The oracle's riddles** (D144, D179): Delphox reads a real Pokédex entry (DAT-F26) with the Pokémon's name and its evolution family's names hidden; the trainer types the name, with no options; the ladder of hints (QUZ-F03) gives its type, generation or region, then its first letter or silhouette. Daily and unlimited. Fallback without entries: the riddle built from the data. | 6 |
 | QUZ-F05 | **Pokémon Deduction** (D144): guess a hidden Pokémon; each guess shows, for types, generation, colour, evolution stage, height and weight, whether it matches, partly matches or is higher or lower; daily and unlimited. | 6 |
 | QUZ-F06 | **Pokémon Wordle** (D144): guess a Pokémon's name from letter-position clues; length shown; only Pokémon names accepted; daily and unlimited. | 6 |
 | QUZ-F07 | **Who's That Pokémon?** (D144): recognise a Pokémon from its silhouette or a progressively revealed image; daily and unlimited. Cries parked (P9). | 6 |
@@ -631,10 +632,13 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F12 | **Mew's lifeline** (D173): once per Grand Quiz run, a letter from the BIBLIOTHECA under Mew's seal gives the correct answer and the entry or curiosity it comes from; from Phase 6, a timed call with Mew instead (AIA-F12). The other games, once solved, offer «Ver en la Biblioteca» on their Pokémon. | 6 |
 | QUZ-F13 | **Cards to share** (D174): «Compartir en el Foro» / "Share in the Forum" builds a **games card** from what the trainer ticks (today's dailies as spoiler-free grids, current streaks, best Unlimited results) or a **reading card** (the suggested Pokémon's portrait and the nature named, never the answers); posted as a FORUM attachment (FOR-F03) or in the daily thread (FOR-F19). A snapshot; nothing else is stored. | 7 |
 | QUZ-F14 | **The type laboratory** (D175; name to the names review): one engine over the 171 typings of the current chart (DAT-F06). **Daily and unlimited, the detective** (D178): deduce a hidden typing from part of its defensive profile; each guess shows how its profile differs, attacking type by attacking type; the daily has a share grid (QUZ-F09). **Unlimited, the architect:** find every typing that meets a set of requirements, points for each extra valid answer. **Unlimited, the wall:** pick the best defender among a few Pokémon against a set of attacking types, by multipliers only. Every answer shows its multiplication and links the type chart (ARC-F10); hints from QUZ-F03; typing only, abilities ignored and said so; an option for typings some Pokémon has. Later: an offensive puzzle (attacking types that hit a set of typings super-effectively). | 6 |
+| QUZ-F15 | **Higher or Lower** (D179; working name): two Pokémon and one base stat; choose the higher; a miss ends the run; the best run is kept. No timer. Unlimited only. | 6 |
+| QUZ-F16 | **The mosaic** (D179; working name): a 3×3 board with one Pokémon fixed and eight to place, so that all twelve pairs of neighbours are linked: a shared type at the normal level, mixed links (type, generation, colour) at the harder one. Any arrangement that meets every link is accepted. Daily and unlimited; the daily has a share grid (QUZ-F09). | 6 |
+| QUZ-F17 | **Pokédex Memory** (D179; working name): fill the Pokédex from memory, by generation or whole; each name typed goes to its number; a stricter mode goes in number order and ends at the first mistake. Progress kept in the browser. Unlimited only. | 6 |
 
 ### Rules
 
-- **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game. World Championship history (who won, with which Pokémon) is the franchise's history, not competitive data, and may be asked (D174); type effectiveness is game knowledge, and the type laboratory is built on it (D175).
+- **Fun, not competitive** (D143): no Speed tiers, damage, usage or other competitive data in any game. World Championship history (who won, with which Pokémon) is the franchise's history, not competitive data, and may be asked (D174); type effectiveness is game knowledge, and the type laboratory is built on it (D175); base stats are game knowledge too, used by Higher or Lower (D179).
 - **Answers come from the data**, so every game is fair; the Grand Quiz's hand-written questions are reviewed like the other manual texts (DAT-F22).
 - **Original games on known formats:** no code, art, levels, names or branding copied from existing games or shows. An official Pokémon minigame may be recreated in its rules (Voltorb Flip, D146); its code, art, sounds and music never. Pokémon images only from the chosen sources (D29).
 - **The reading suggests, never decides** (D161): a game, never presented as a personality assessment; the user may ignore the result and choose any portrait; only the chosen portrait is kept. Every Pokémon must be reachable in some top three, checked by a test.
@@ -645,11 +649,11 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 ### Data
 
-Reads the type chart (DAT-F06) for the type laboratory; Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
+Reads the type chart (DAT-F06) for the type laboratory; the Pokédex entries (DAT-F26) for the riddles; base stats for Higher or Lower; National Pokédex numbers for Pokédex Memory; Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
-### Build order (D178)
+### Build order (D179)
 
-Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Deduction (it sets up the daily seed, the guessing input, the streaks and the share grid), Who's That Pokémon?, Wordle, the Grand Quiz, the riddles, the type laboratory (D175). The hall opens when the first games are ready and grows one game at a time.
+Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Deduction (it sets up the daily seed, the guessing input, the streaks and the share grid), Who's That Pokémon?, Higher or Lower, Wordle, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory (D175). Each game is detailed on its own before it is built (Q109). The hall opens when the first games are ready and grows one game at a time.
 
 ### Connections
 
@@ -808,6 +812,8 @@ Teams open in LEGIO (M3) through the same import as Showdown text. The BIBLIOTHE
 - **QUZ-F12** *Given* a Grand Quiz question built from data, *when* I use Mew's lifeline, *then* a letter under Mew's seal gives the correct answer and links its BIBLIOTHECA page, and the lifeline is spent for the run; *given* the run ends, *then* «Repasar respuestas» lists every question with its correct answer and a link to its record or curiosity.
 - **QUZ-F13** *Given* I solved today's Wordle and Deduction, *when* I choose «Compartir en el Foro» and tick both and my streaks, *then* a card with their spoiler-free grids and my streaks is ready to post in today's games thread or any post; *then* no answer, guess or other score appears on it, and no list or ranking of cards exists anywhere.
 - **QUZ-F14** *Given* today's detective hides Dragon/Flying, *when* I guess Dragon/Ground, *then* each attacking type shows whether my guess's multiplier matches the hidden one (Ice: ×4 for both; Electric: immune for my guess, ×1 for the hidden one) without naming the answer; *when* I find it, *then* the explanation shows Ice ×2 × ×2 = ×4 and links the type chart; *given* an architect puzzle with three valid typings, *then* each one I find scores and the rest are shown at the end.
+- **QUZ-F04** *Given* a riddle about Sawsbuck, *then* its Pokédex entry is shown in the active language with neither «Sawsbuck» nor «Deerling» readable; *when* I type Sawsbuck, *then* it is solved and offers «Ver en la Biblioteca».
+- **QUZ-F16** *Given* a mosaic at the normal level, *when* every pair of neighbours shares a type, *then* it is solved, whether or not it is the arrangement the code started from.
 
 **Testing approach:** pipeline validation tests on the tournaments file; end-to-end tests of loading on click, opening a team in LEGIO and the herald's notice.
 
