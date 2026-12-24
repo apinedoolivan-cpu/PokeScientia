@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.43 — approved 2026-12-23** · Owner: @Alex
+**Version 1.44 — approved 2026-12-25** · Owner: @Alex
 
 ## Document status
 
-Version 1.43, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.44, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -526,6 +526,7 @@ Approved in review on 2026-11-04.
 | — | D140–D142 | Replies sorted by votes per nesting level in the API; polls as their own table with per-option totals and a per-account vote record kept only to prevent double voting, never exposed; event threads opened by a scheduled job from the tournaments file's dates; replay attachments by replay ID; team import through the existing Showdown text parser |
 | — | D143–D145 | AENIGMA's games as separate lazy-loaded routes under `halls/quiz/`; the daily answer from a seeded pure function of the date and the game (same for everyone, no server); a shared guessing input and scores service; scores, streaks and progress in localStorage |
 | — | D146 | Voltorb Flip under `halls/quiz/`: board generation from the original level table and the rules as pure, tested functions; the level kept in memory only (leaving resets it); coins in the scores service; marks are display state only and never block a flip, and the browser's context menu is turned off on the board only (D180) |
+| — | D182 | Who's That Pokémon?: the artwork painted black in the browser (a CSS filter for the whole silhouette); in hard mode a canvas reads its transparency, picks a starting spot where silhouette and background are balanced, and grows the window; the choice of spot is a pure, tested function. When official images are switched off (X-15) the game is unavailable and says so. |
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
 | — | D155, D156 | Backup import as a parse-validate-then-replace step in `core/`, one transaction, older formats migrated, sample files per version in the tests; the regulation file gains its end date, compared with today's date in the browser (never at build time); a scheduled GitHub Actions workflow for the weekly regulation check |

@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-25 · Who's That Pokémon? in detail (D182)
+
+- **Done:**
+  - Checked that `main` is at `fd385ef` (D181), identical to the files sent, and built from it.
+  - Tested silhouettes outside the repository with every official artwork: all have a transparent background, the 57 regional forms included; a window in the centre often shows nothing useful, one on the edge always does; Finizen and Palafin share a silhouette.
+  - Decided D182: easy mode with the whole silhouette and unlimited guesses; hard mode with a growing window and six guesses; regional forms as answers here and in Deduction; games open to looking things up, with no real scores or rankings (revises D173 (5)).
+  - Docs updated: vision v1.85, modules v1.71, data strategy v1.35, architecture v1.44, design v1.62, roadmap v1.64, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next game of Q109: Higher or Lower (the owner has an idea for it).
+
+---
+
 ## 2026-12-24 · Pokémon Deduction in detail (D181)
 
 - **Done:**

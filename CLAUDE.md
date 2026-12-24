@@ -199,7 +199,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   explains but never solves, Hisuian Voltorb on a wooden board; mouse first (D180): left flips,
   right marks Voltorb, number marks 2 and 3, marks never block. The Roman theme is never forced on a game. Deduction (D181): types,
   generation (habitat only in Gen 1–3 games), one colour, stage, height, weight; normal, or hard with an opening Pokémon
-  plus five guesses. Then, in order (D179): Deduction, Who's That
+  plus five guesses. Who's That Pokémon? (D182): easy, whole silhouette, no limit; hard, a growing window on its edge,
+  six guesses; painted from the linked artwork. Regional forms are answers in both. Games are open: no anti-cheating, no
+  real scores. Then, in order (D179): Deduction, Who's That
   Pokémon?, Higher or Lower, Wordle, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
   shiny and expression, chosen freely in Settings, never earned (D97); shown in the account menu (Phase 5), beside
