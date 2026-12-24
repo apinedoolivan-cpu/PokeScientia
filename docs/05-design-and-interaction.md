@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.60 — approved 2026-12-23** · Owner: @Alex
+**Version 1.61 — approved 2026-12-24** · Owner: @Alex
 
 ## Document status
 
-Version 1.60, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.61, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -412,6 +412,8 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **Delphox's reading (D161)** is a conversation, not a form: Delphox beside her flames, her line in a dialogue box, the answers as three or four buttons below, and a quiet count of the questions (no score, no timer). The flames grow as the reading goes on; with reduced motion they stay still. The result: the nature in Cinzel with its battle effect in plain words, then one large portrait, the Pokémon the flames show (D180), with its one-line reason, «Usar como mi Pokémon» / "Use as my Pokémon" and «Repetir» / "Read again". Keyboard first; the answers are numbered.
 
+**Pokémon Deduction (D181)** is a table that grows: the guessing input on top, one row per guess with the Pokémon's image and a cell per clue (Type 1, Type 2, Generation, Colour, Evolution stage, Height, Weight; Habitat when it applies), under fixed headings. Each cell shows the guessed Pokémon's value on green (✓), yellow (~) or red (·), with ↑ or ↓ on the numeric ones, so colour is never the only sign. Mode (normal or hard) and, in Unlimited, the generations are chosen before the first guess; hard mode shows the guesses left, normal mode a quiet «Rendirse» / "Give up". On phones the headings stay visible and the row fits by using type icons and short values. Our own look: nothing copies Pokédle's.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" and «Hacer rival» / "Make rival" (D148); «Limpiar» / "Clear" ends the match. «Resumen» / "Summary" (D159) opens as a panel beside the board, or above the list on phones: the speed order of both teams with its Tailwind and Trick Room tabs, the quick knockouts each way, the two sides' doubles tools in two columns, and the unanswered Pokémon; each line highlights its pairs on the board. From Phase 6 the panel ends with «Informe de Noctowl» / "Noctowl's briefing", which opens the briefing in the ATHENAEUM; each point there has a link back to its calculation.
@@ -644,6 +646,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D178 | «Hoy» gains the type laboratory's detective; «Sin límite» holds every daily's endless version plus the games of its own (section 9). |
 | D179 | «Hoy» gains the mosaic; «Sin límite» gains Higher or Lower and Pokédex Memory; the riddle is a Pokédex entry read by Delphox with the names hidden (section 9). Each game's screen is designed when it is detailed (Q109); links in the mosaic never shown by colour alone. |
 | D180 | One portrait in the reading's result; Voltorb Flip's mouse scheme, marks and wooden board; the Roman theme never forced on a game (section 9); featured Pokémon never based on modern technology (section 7). |
+| D181 | Pokémon Deduction as a growing table of clues, green, yellow and red each with a symbol, arrows on the numeric ones (section 9). |
 
 ### Proposals awaiting approval
 

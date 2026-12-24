@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-24 · Pokémon Deduction in detail (D181)
+
+- **Done:**
+  - Checked that `main` is at `29aefed` (D180), identical to the files sent, and built from it.
+  - Looked at Pokédle's classic mode, the owner's model, and found that PokéAPI has habitats only for Generations 1 to 3.
+  - Decided D181: Deduction's clues (generation instead of habitat, except in games of Generations 1 to 3; one official colour), yellow for a type in the other slot, arrows, normal mode, and hard mode with an opening Pokémon plus five guesses. Revises D144.
+  - Simulated hard mode outside the repository: demanding but fair with generation as a clue.
+  - Docs updated: vision v1.84, modules v1.70, design v1.61, roadmap v1.63, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next games of Q109: Who's That Pokémon?, then Higher or Lower (the owner has an idea for it).
+
+---
+
 ## 2026-12-23 · Delphox's reading and Voltorb Flip in detail (D180)
 
 - **Done:**

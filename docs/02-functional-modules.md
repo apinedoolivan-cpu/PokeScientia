@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.69 — approved 2026-12-23** · Owner: @Alex
+**Version 1.70 — approved 2026-12-24** · Owner: @Alex
 
 ## Document status
 
-Version 1.69, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.70, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -622,7 +622,7 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F02 | **Scores** of every game kept in the browser. | 6 |
 | QUZ-F03 | **Ladder of hints** (D94). A riddle and two clues built by code from the data: the first narrows it down (a type, a generation, a region), the second almost gives it away (a sharper silhouette, the first letter). Each hint used lowers the points. Works as templates without a language model; from Phase 6 Delphox words them (AIA-F08). Used by the riddles and any guessing game. | 6 |
 | QUZ-F04 | **The oracle's riddles** (D144, D179): Delphox reads a real Pokédex entry (DAT-F26) with the Pokémon's name and its evolution family's names hidden; the trainer types the name, with no options; the ladder of hints (QUZ-F03) gives its type, generation or region, then its first letter or silhouette. Daily and unlimited. Fallback without entries: the riddle built from the data. | 6 |
-| QUZ-F05 | **Pokémon Deduction** (D144): guess a hidden Pokémon; each guess shows, for types, generation, colour, evolution stage, height and weight, whether it matches, partly matches or is higher or lower; daily and unlimited. | 6 |
+| QUZ-F05 | **Pokémon Deduction** (D144, D181): guess a hidden Pokémon in the fewest guesses; the first guess opens the board and each one adds a row of clues: first type, second type («Ninguno» if none), generation, colour, evolution stage, height and weight, plus habitat when the game uses only Generations 1 to 3. Green right, yellow a type in the other slot, red wrong, arrows for higher or lower. **Normal:** unlimited guesses, with a button to give up. **Hard:** the opening Pokémon plus five guesses. Daily (every generation, mode chosen before the first guess and named in the shared grid) and unlimited (generations chosen by the trainer). | 6 |
 | QUZ-F06 | **Pokémon Wordle** (D144): guess a Pokémon's name from letter-position clues; length shown; only Pokémon names accepted; daily and unlimited. | 6 |
 | QUZ-F07 | **Who's That Pokémon?** (D144): recognise a Pokémon from its silhouette or a progressively revealed image; daily and unlimited. Cries parked (P9). | 6 |
 | QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines, one of them Mew's (QUZ-F12); questions built from data with rule-based difficulty, World Championship history included (DAT-F25, D174), plus the hand-written questions of the curiosities (DAT-F22); unlimited only. At the end of a run, «Repasar respuestas» / "Review answers" lists each question, its correct answer and a link to the BIBLIOTHECA's record or the curiosity's page (D173). | 6 |
@@ -651,7 +651,7 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 ### Data
 
-Reads the type chart (DAT-F06) for the type laboratory; the Pokédex entries (DAT-F26) for the riddles; base stats for Higher or Lower; National Pokédex numbers for Pokédex Memory; Pokémon names, types, generations, colours, evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
+Reads the type chart (DAT-F06) for the type laboratory; the Pokédex entries (DAT-F26) for the riddles; base stats for Higher or Lower; National Pokédex numbers for Pokédex Memory; Pokémon names, types, generations, colours, habitats (Generations 1 to 3, D181), evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
 ### Build order (D179)
 
@@ -815,6 +815,7 @@ Teams open in LEGIO (M3) through the same import as Showdown text. The BIBLIOTHE
 - **QUZ-F13** *Given* I solved today's Wordle and Deduction, *when* I choose «Compartir en el Foro» and tick both and my streaks, *then* a card with their spoiler-free grids and my streaks is ready to post in today's games thread or any post; *then* no answer, guess or other score appears on it, and no list or ranking of cards exists anywhere.
 - **QUZ-F14** *Given* today's detective hides Dragon/Flying, *when* I guess Dragon/Ground, *then* each attacking type shows whether my guess's multiplier matches the hidden one (Ice: ×4 for both; Electric: immune for my guess, ×1 for the hidden one) without naming the answer; *when* I find it, *then* the explanation shows Ice ×2 × ×2 = ×4 and links the type chart; *given* an architect puzzle with three valid typings, *then* each one I find scores and the rest are shown at the end.
 - **QUZ-F04** *Given* a riddle about Sawsbuck, *then* its Pokédex entry is shown in the active language with neither «Sawsbuck» nor «Deerling» readable; *when* I type Sawsbuck, *then* it is solved and offers «Ver en la Biblioteca».
+- **QUZ-F05** *Given* the hidden Pokémon is Arbok (Poison), *when* I guess Gengar (Ghost/Poison), *then* the first type is red, the second yellow, and evolution stage and weight carry arrows (lower and higher). *Given* hard mode, *when* the opening Pokémon and five more guesses miss, *then* the game ends and shows the answer. *Given* a game with a generation after the third, *then* no habitat is shown.
 - **QUZ-F10** *Given* a board in play, *when* I right-click a tile, *then* it shows the Voltorb mark; *when* I left-click it, *then* it flips all the same. *Given* number marks are on, *when* I left-click and right-click a tile, *then* it shows 2 and 3 and nothing is flipped, and the board shows clearly that number marks are on.
 - **QUZ-F11** *Given* I answered every question, *then* Delphox names my nature and one Pokémon; *when* I choose «Repetir», *then* new questions come and the next result is a different Pokémon.
 - **QUZ-F16** *Given* a mosaic at the normal level, *when* every pair of neighbours shares a type, *then* it is solved, whether or not it is the arrangement the code started from.
