@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.62 — approved 2026-12-25** · Owner: @Alex
+**Version 1.63 — approved 2026-12-25** · Owner: @Alex
 
 ## Document status
 
-Version 1.62, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.63, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -416,6 +416,8 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **Who's That Pokémon? (D182)** gives the stage to one image: the black silhouette on a background of our own, the guessing input below. Solving it brings the colours back in one short reveal, the game's best moment (a plain crossfade with reduced motion). In hard mode the hidden part is covered, a window opens on the outline and widens after each miss, with the guesses left beside it. The silhouette stays black on a light panel in both themes, so it is always readable; its text alternative says only that a Pokémon is hidden.
 
+**Higher or Lower (D183)** puts two Pokémon side by side with the question between them, in full words («¿La Defensa de Snorlax es mayor o menor que el Ataque de Gengar?»), and two large buttons, «Mayor» / "Higher" and «Menor» / "Lower" (arrow up and arrow down by keyboard). In Only Speed the words are «Más rápido» / "Faster" and «Más lento» / "Slower". The answer shows both values, then the second Pokémon moves to the first place (a crossfade with reduced motion). The run and the best run sit above; the mode is chosen before starting. Opened from the ATHENAEUM, a line says that only the current regulation's Pokémon appear and leads back to the page.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" and «Hacer rival» / "Make rival" (D148); «Limpiar» / "Clear" ends the match. «Resumen» / "Summary" (D159) opens as a panel beside the board, or above the list on phones: the speed order of both teams with its Tailwind and Trick Room tabs, the quick knockouts each way, the two sides' doubles tools in two columns, and the unanswered Pokémon; each line highlights its pairs on the board. From Phase 6 the panel ends with «Informe de Noctowl» / "Noctowl's briefing", which opens the briefing in the ATHENAEUM; each point there has a link back to its calculation.
@@ -650,6 +652,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D180 | One portrait in the reading's result; Voltorb Flip's mouse scheme, marks and wooden board; the Roman theme never forced on a game (section 9); featured Pokémon never based on modern technology (section 7). |
 | D181 | Pokémon Deduction as a growing table of clues, green, yellow and red each with a symbol, arrows on the numeric ones (section 9). |
 | D182 | Who's That Pokémon?: one silhouette on stage, the reveal in colour, the growing window of hard mode (section 9). |
+| D183 | Higher or Lower: two Pokémon, the question in full words, two buttons; its Only Speed version opened from the ATHENAEUM (section 9). |
 
 ### Proposals awaiting approval
 

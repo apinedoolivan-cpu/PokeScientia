@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-25 · Higher or Lower in detail (D183)
+
+- **Done:**
+  - Checked that `main` is at `8cf19e3` (D182), identical to the files sent, and built from it.
+  - Decided D183: Higher or Lower with All stats (normal and hard, hard comparing different stats) and Only Speed; closer pairs as the run grows; a link from the ATHENAEUM's speed control page, the only version that uses the current regulation's Pokémon.
+  - Docs updated: vision v1.86, modules v1.72, design v1.63, roadmap v1.65, decision map (Q109), CLAUDE.md. The hall relationship explorer, outside the repository, gains the new link.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next game of Q109: Pokémon Wordle.
+
+---
+
 ## 2026-12-25 · Who's That Pokémon? in detail (D182)
 
 - **Done:**
