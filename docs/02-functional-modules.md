@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.72 — approved 2026-12-25** · Owner: @Alex
+**Version 1.73 — approved 2026-12-26** · Owner: @Alex
 
 ## Document status
 
-Version 1.72, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.73, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -189,6 +189,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F25 | **World Champions** (D162): for each VGC World Championships from 2011, Masters division: year, place, game and regulation, the champion's name and country, and the six Pokémon of the winning team as form IDs with their items, each with its set where the published list shows it; the pipeline derives each battle-only form from Showdown's data (D163); every fact with a source link; hand-curated in `pipeline/manual/` and validated by the pipeline. From Phase 3 the CIRCUS's «Campeón» label reads its World Championships winners from it. | 1 |
 | DAT-F26 | **Pokédex entries** (D179): for every Pokémon, the distinct Pokédex entries of the games in Spanish and English, with its own name and its evolution family's names marked so they can be hidden. Only for the riddles (QUZ-F04). | 6 |
 | DAT-F27 | **Regional forms for the games** (D182): the 57 regional forms with their full names in both languages, types, height, weight, generation and evolution stage from the sources, and their colour from a short hand-written list in `pipeline/manual/`. The pipeline reports any regional form without a colour. | 6 |
+| DAT-F28 | **PokéConexión's catalogue of groups** (D184): each kind of group with its tier (hand-written), its name in both languages and its members: computed from the data where possible (types, regional forms, ×4 weaknesses, how a Pokémon evolves, gender, abilities, weight) and hand-written for famous sets the data doesn't name (the Tapus, starters, fossils…), in `pipeline/manual/`. The pipeline stops on a group with fewer than four members or a name missing in either language. | 6 |
 
 ### Rules
 
@@ -624,7 +625,7 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F03 | **Ladder of hints** (D94). A riddle and two clues built by code from the data: the first narrows it down (a type, a generation, a region), the second almost gives it away (a sharper silhouette, the first letter). Each hint used lowers the points. Works as templates without a language model; from Phase 6 Delphox words them (AIA-F08). Used by the riddles and any guessing game. | 6 |
 | QUZ-F04 | **The oracle's riddles** (D144, D179): Delphox reads a real Pokédex entry (DAT-F26) with the Pokémon's name and its evolution family's names hidden; the trainer types the name, with no options; the ladder of hints (QUZ-F03) gives its type, generation or region, then its first letter or silhouette. Daily and unlimited. Fallback without entries: the riddle built from the data. | 6 |
 | QUZ-F05 | **Pokémon Deduction** (D144, D181): guess a hidden Pokémon in the fewest guesses; the first guess opens the board and each one adds a row of clues: first type, second type («Ninguno» if none), generation, colour, evolution stage, height and weight, plus habitat when the game uses only Generations 1 to 3. Green right, yellow a type in the other slot, red wrong, arrows for higher or lower. **Normal:** unlimited guesses, with a button to give up. **Hard:** the opening Pokémon plus five guesses. Daily (every generation, mode chosen before the first guess and named in the shared grid) and unlimited (generations chosen by the trainer). The 57 regional forms are answers of their own (D182). | 6 |
-| QUZ-F06 | **Pokémon Wordle** (D144): guess a Pokémon's name from letter-position clues; length shown; only Pokémon names accepted; daily and unlimited. | 6 |
+| QUZ-F06 | Removed by D184 (Pokémon Wordle; replaced by QUZ-F18). | — |
 | QUZ-F07 | **Who's That Pokémon?** (D144, D182): name a Pokémon from its silhouette, painted from its official artwork; solved, it appears in colour. **Easy:** the whole silhouette, unlimited guesses, with a button to give up. **Hard:** a small window on the silhouette's edge that grows after each wrong guess; six guesses, the whole silhouette on the last. Regional forms are answers of their own (DAT-F27); Pokémon with the same silhouette (Finizen and Palafin) are both accepted. Daily (mode chosen before the first guess) and unlimited. Cries parked (P9). | 6 |
 | QUZ-F08 | **Grand Quiz** (D144): questions of rising difficulty, four answers each, three Pokémon lifelines, one of them Mew's (QUZ-F12); questions built from data with rule-based difficulty, World Championship history included (DAT-F25, D174), plus the hand-written questions of the curiosities (DAT-F22); unlimited only. At the end of a run, «Repasar respuestas» / "Review answers" lists each question, its correct answer and a link to the BIBLIOTHECA's record or the curiosity's page (D173). | 6 |
 | QUZ-F09 | **Share and streaks** (D145): a spoiler-free grid of symbols to share after a daily; the days in a row each daily is solved, kept in the browser. | 6 |
@@ -636,6 +637,7 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 | QUZ-F15 | **Higher or Lower** (D179, D183; working name): is the second Pokémon's base stat higher or lower than the first one's? Both values are then shown and the second Pokémon stays as the first of the next round; ties are always right; pairs get closer as the run grows; a miss ends the run; the best run is kept. **All stats** (default): the stat changes every round; normal shows the first value, hard hides it and may compare different stats (one's Attack with the other's Defense). **Only Speed:** no hard mode; a note says these are base Speeds. Every Pokémon takes part; opened from the ATHENAEUM (CMP-F16), Only Speed uses only the Pokémon legal in the current regulation, Megas included. No timer. Unlimited only. | 6 |
 | QUZ-F16 | **The mosaic** (D179; working name): a 3×3 board with one Pokémon fixed and eight to place, so that all twelve pairs of neighbours are linked: a shared type at the normal level, mixed links (type, generation, colour) at the harder one. Any arrangement that meets every link is accepted. Daily and unlimited; the daily has a share grid (QUZ-F09). | 6 |
 | QUZ-F17 | **Pokédex Memory** (D179; working name): fill the Pokédex from memory, by generation or whole; each name typed goes to its number; a stricter mode goes in number order and ends at the first mistake. Progress kept in the browser. Unlimited only. | 6 |
+| QUZ-F18 | **PokéConexión** (D184): sixteen Pokémon hide four groups of four, one from each tier (easy, medium, hard, very hard); pick four and confirm; a right group shows its name and tier, and three of the four gives a "one is wrong" notice. Every board has groups of four different kinds, exactly one solution and at least two traps, checked by code (DAT-F28). **Normal:** no limit of mistakes, with a button to give up. **Hard:** four mistakes end the game. Regional forms take part. Daily (share grid, QUZ-F09) and unlimited. | 6 |
 
 ### Rules
 
@@ -655,9 +657,9 @@ Receives the active team from M3 (X-12), any version or variant of it (D124), an
 
 Reads the type chart (DAT-F06) for the type laboratory; the Pokédex entries (DAT-F26) for the riddles; base stats for Higher or Lower, and the current regulation's legal Pokémon when it is opened from the ATHENAEUM (D183); National Pokédex numbers for Pokédex Memory; Pokémon names, types, generations, colours, habitats (Generations 1 to 3, D181), evolution data, heights, weights and images (M1); the curiosities and their questions (DAT-F22); the World Champions file (DAT-F25) for the Grand Quiz; Delphox's questions (DAT-F24), base stats, PokéAPI's shapes and the portrait index (DAT-F23) for the reading. Voltorb Flip needs only Hisuian Voltorb's image and its own level table. Writes scores, streaks and today's progress in the browser.
 
-### Build order (D179)
+### Build order (D184)
 
-Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Deduction (it sets up the daily seed, the guessing input, the streaks and the share grid), Who's That Pokémon?, Higher or Lower, Wordle, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory (D175). Each game is detailed on its own before it is built (Q109). The hall opens when the first games are ready and grows one game at a time.
+Delphox's reading first (D161; it opens the hall), then Voltorb Flip (D146; it sets up the scores), then Deduction (it sets up the daily seed, the guessing input, the streaks and the share grid), Who's That Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory (D175). Each game is detailed on its own before it is built (Q109). The hall opens when the first games are ready and grows one game at a time.
 
 ### Connections
 
@@ -824,6 +826,7 @@ Teams open in LEGIO (M3) through the same import as Showdown text. The BIBLIOTHE
 - **QUZ-F10** *Given* a board in play, *when* I right-click a tile, *then* it shows the Voltorb mark; *when* I left-click it, *then* it flips all the same. *Given* number marks are on, *when* I left-click and right-click a tile, *then* it shows 2 and 3 and nothing is flipped, and the board shows clearly that number marks are on.
 - **QUZ-F11** *Given* I answered every question, *then* Delphox names my nature and one Pokémon; *when* I choose «Repetir», *then* new questions come and the next result is a different Pokémon.
 - **QUZ-F16** *Given* a mosaic at the normal level, *when* every pair of neighbours shares a type, *then* it is solved, whether or not it is the arrangement the code started from.
+- **QUZ-F18** *Given* any board, *then* its four groups are of four different kinds, one per tier, and no other way of splitting the sixteen Pokémon into four groups of the catalogue exists. *When* I confirm three of a group and one wrong, *then* the game says one is wrong without naming it. *Given* normal mode, *then* mistakes never end the game; *given* hard mode, *when* I make the fourth, *then* it ends and shows the four groups. *Given* an unsolved group, *then* its tier is not shown.
 
 **Testing approach:** pipeline validation tests on the tournaments file; end-to-end tests of loading on click, opening a team in LEGIO and the herald's notice.
 

@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-26 · PokéConexión replaces Wordle (D184)
+
+- **Done:**
+  - Checked that `main` is at `d4a4b77` (D183), identical to the files sent, and built from it.
+  - Tested Wordle with the real names outside the repository: too few names are left after one guess.
+  - Decided D184: Wordle removed; PokéConexión in its place, four hidden groups of four Pokémon in four tiers of difficulty, normal and hard modes, daily and unlimited.
+  - Prototyped the board generator outside the repository: 73 % of random boards have exactly one solution, so boards that pass every rule are easy to find.
+  - Docs updated: vision v1.87, modules v1.73, data strategy v1.36, architecture v1.45, design v1.64, roadmap v1.66, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next game of Q109: the mosaic.
+
+---
+
 ## 2026-12-25 · Higher or Lower in detail (D183)
 
 - **Done:**

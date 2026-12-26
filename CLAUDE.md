@@ -186,7 +186,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   no accepted answer (D140); polls with anonymous totals (D141); event threads with a results warning, CIRCUS
   replays as attachments, every team in a post importable or copyable as Showdown text (D142).
 - AENIGMA (D143–D145, Phase 6, after the assistant): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
-  date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, Pokémon Wordle, Who's That Pokémon?,
+  date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, PokéConexión (D184, replaced Wordle), Who's That Pokémon?,
   Grand Quiz, the type laboratory (D175: deduce or build typings, type chart only). Every daily is also in Unlimited (D178). Added by
   D179: Higher or Lower (base stats allowed), the mosaic (3×3, linked neighbours), Pokédex Memory; the riddles read a real
   Pokédex entry with the names hidden. Details game by game: Q109. Data is material, never competitive; original
@@ -202,8 +202,10 @@ when they choose. Small throwaway experiments outside the repository are welcome
   plus five guesses. Who's That Pokémon? (D182): easy, whole silhouette, no limit; hard, a growing window on its edge,
   six guesses; painted from the linked artwork. Regional forms are answers in both. Games are open: no anti-cheating, no
   real scores. Higher or Lower (D183): All stats (hard: values hidden, different stats compared) or Only Speed; opened
-  from the ATHENAEUM's speed control page, Only Speed with the current regulation's Pokémon, in that version only. Then, in order (D179): Deduction, Who's That
-  Pokémon?, Higher or Lower, Wordle, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
+  from the ATHENAEUM's speed control page, Only Speed with the current regulation's Pokémon, in that version only. PokéConexión (D184): 16 Pokémon,
+  four hidden groups, one per tier set by the kind of group, one solution, two traps; hard mode, four mistakes. Then, in order
+  (D184): Deduction, Who's That
+  Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
   shiny and expression, chosen freely in Settings, never earned (D97); shown in the account menu (Phase 5), beside
   the user's messages to presenters (Phase 6) and posts (Phase 7). Presenters as PMD portraits in chat: open (Q103).
