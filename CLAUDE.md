@@ -203,7 +203,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   six guesses; painted from the linked artwork. Regional forms are answers in both. Games are open: no anti-cheating, no
   real scores. Higher or Lower (D183): All stats (hard: values hidden, different stats compared) or Only Speed; opened
   from the ATHENAEUM's speed control page, Only Speed with the current regulation's Pokémon, in that version only. PokéConexión (D184): 16 Pokémon,
-  four hidden groups, one per tier set by the kind of group, one solution, two traps; hard mode, four mistakes. Then, in order
+  four hidden groups, one per tier set by the kind of group, one solution, two traps; hard mode, four mistakes. The mosaic (D185): joints name
+  their link (type or generation, no colour); same board for both modes, lines in normal, six validations in hard. Then, in order
   (D184): Deduction, Who's That
   Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,

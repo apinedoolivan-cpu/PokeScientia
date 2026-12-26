@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-26 · The mosaic in detail (D185)
+
+- **Done:**
+  - Checked that `main` is at `67c8181` (D184), identical to the files sent, and built from it.
+  - Prototyped the mosaic's generator and solver outside the repository: types alone give loose boards; joints that name their link give tight ones, with type and generation only.
+  - Decided D185: type and generation joints, no colour; the same board for both modes; green and red lines in normal; six validations in hard, each counting the right joints; at most four solutions.
+  - The owner will review the hints of every game together once all are detailed (noted in Q109).
+  - Docs updated: vision v1.88, modules v1.74, architecture v1.46, design v1.65, roadmap v1.67, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next game of Q109: the Grand Quiz.
+
+---
+
 ## 2026-12-26 · PokéConexión replaces Wordle (D184)
 
 - **Done:**

@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.64 — approved 2026-12-26** · Owner: @Alex
+**Version 1.65 — approved 2026-12-26** · Owner: @Alex
 
 ## Document status
 
-Version 1.64, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.65, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -420,6 +420,8 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **PokéConexión (D184)** is a 4×4 board of Pokémon, each with its image and name. Clicking picks up to four; «Comprobar» / "Check" confirms and «Mezclar» / "Shuffle" rearranges. A solved group leaves the board and becomes a band above it with its name, its four Pokémon and its tier, written in words and shown by one to four pips as well as a colour of our own palette. Hard mode shows the mistakes left; normal mode a quiet «Rendirse» / "Give up". Fully playable by keyboard; on phones the board stays 4×4. Neither the colours nor the look of The New York Times' game are used.
 
+**The mosaic (D185)** is the one game with a Roman look of its own: the pieces are tiles set in a mosaic floor of our design, the fixed one framed. Between tiles, each joint carries a small word or icon, «Tipo» / "Type" or «Generación» / "Generation". In normal mode the joint becomes a solid green line when right and a broken red one when wrong, so colour is never the only sign. Tiles are dragged, or picked with a click and placed with another; placing on an occupied spot swaps them; fully playable by keyboard. Hard mode has «Validar» / "Validate", active when the board is full, with the attempts left and the last count («9 de 12») beside it.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" and «Hacer rival» / "Make rival" (D148); «Limpiar» / "Clear" ends the match. «Resumen» / "Summary" (D159) opens as a panel beside the board, or above the list on phones: the speed order of both teams with its Tailwind and Trick Room tabs, the quick knockouts each way, the two sides' doubles tools in two columns, and the unanswered Pokémon; each line highlights its pairs on the board. From Phase 6 the panel ends with «Informe de Noctowl» / "Noctowl's briefing", which opens the briefing in the ATHENAEUM; each point there has a link back to its calculation.
@@ -656,6 +658,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D182 | Who's That Pokémon?: one silhouette on stage, the reveal in colour, the growing window of hard mode (section 9). |
 | D183 | Higher or Lower: two Pokémon, the question in full words, two buttons; its Only Speed version opened from the ATHENAEUM (section 9). |
 | D184 | PokéConexión: a 4×4 board, solved groups as bands with their tier in words and pips (section 9); it takes Wordle's card in «Hoy». |
+| D185 | The mosaic: tiles in a Roman floor, joints that name their link, solid green or broken red lines in normal mode, a «Validar» button in hard mode (section 9). |
 
 ### Proposals awaiting approval
 
