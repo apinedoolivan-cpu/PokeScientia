@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-27 · The oracle's riddles in detail (D187)
+
+- **Done:**
+  - Checked that `main` is at `c529e3d` (D186), identical to the files sent, and built from it.
+  - Prototyped the list of eight outside the repository: options that all resemble the answer give it away; a mix does not.
+  - Decided D187: normal mode with a list of eight and unlimited guesses; hard mode typed, six guesses; the daily always in normal mode; regional forms out for now.
+  - Noted for the final review of the games (Q109): the dailies' mode, the hints, the regional forms' entries, colour in Deduction.
+  - Docs updated: vision v1.90, modules v1.76, data strategy v1.37, architecture v1.48, design v1.67, roadmap v1.69, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next game of Q109: Pokédex Memory; then the type laboratory and the final review.
+
+---
+
 ## 2026-12-27 · The Grand Quiz in detail (D186)
 
 - **Done:**

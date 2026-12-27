@@ -206,7 +206,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   four hidden groups, one per tier set by the kind of group, one solution, two traps; hard mode, four mistakes. The mosaic (D185): joints name
   their link (type or generation, no colour); same board for both modes, lines in normal, six validations in hard. The Grand Quiz
   (D186): one mode, 15 questions in three blocks; quitting keeps the number, a miss drops to 0, 5 or 10; lifelines Mew, 50/50,
-  «Llama Embrujada» (changes the question); competitive facts only if they don't expire. Then, in order
+  «Llama Embrujada» (changes the question); competitive facts only if they don't expire. Riddles (D187):
+  normal, a list of eight chosen by code, no limit; hard, typed, six guesses; daily always normal; no regional forms yet. Then,
+  in order
   (D184): Deduction, Who's That
   Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,

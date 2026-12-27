@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.47 — approved 2026-12-27** · Owner: @Alex
+**Version 1.48 — approved 2026-12-27** · Owner: @Alex
 
 ## Document status
 
-Version 1.47, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.48, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -530,6 +530,7 @@ Approved in review on 2026-11-04.
 | — | D184 | PokéConexión: the board generator as a pure, tested function over the catalogue (DAT-F28): one group per tier, four kinds, no species twice, every possible split checked, at least two traps, retried until a board passes; the daily uses the date as seed, so every trainer gets the same board. |
 | — | D185 | The mosaic: a pure, tested generator (a finished board first, each joint assigned one link its two Pokémon share, eight pieces shuffled) and a solver that counts solutions and stops at the fifth; boards outside D185's rules are discarded; the daily uses the date as seed. |
 | — | D186 | The Grand Quiz: the run (questions, blocks, lifelines, quitting, the drop after a miss) as a pure, tested state machine; the run lives in memory only and leaving the route ends it with the score reached; the identifiers of the questions seen lately are kept in the browser. |
+| — | D187 | The oracle's riddles: the choice of the seven other options as a pure, tested function over the close Pokémon the pipeline computed (DAT-F26) and the traits already in the data; the daily uses the date as seed, options and their order included. |
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
 | — | D155, D156 | Backup import as a parse-validate-then-replace step in `core/`, one transaction, older formats migrated, sample files per version in the tests; the regulation file gains its end date, compared with today's date in the browser (never at build time); a scheduled GitHub Actions workflow for the weekly regulation check |
