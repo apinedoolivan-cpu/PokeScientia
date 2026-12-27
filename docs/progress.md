@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-27 · Pokédex Memory and the games' search list (D188)
+
+- **Done:**
+  - Checked that `main` is at `f330866` (D187), identical to the files sent, and built from it.
+  - Decided D188: Pokédex Memory is about the number, not the name: the Pokédex in order with landmarks and gaps in normal mode; empty, in order and ending at the first mistake in hard mode. One search list for every game that asks for a Pokémon (QUZ-F19).
+  - Docs updated: vision v1.91, modules v1.77, architecture v1.49, design v1.68, roadmap v1.70, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the last game of Q109, the type laboratory; then the final review of the games (hints, dailies' mode, regional entries, colour in Deduction).
+
+---
+
 ## 2026-12-27 · The oracle's riddles in detail (D187)
 
 - **Done:**

@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.67 — approved 2026-12-27** · Owner: @Alex
+**Version 1.68 — approved 2026-12-27** · Owner: @Alex
 
 ## Document status
 
-Version 1.67, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.68, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -426,6 +426,10 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **The oracle's riddles (D187)** give the stage to the text: Delphox by her fire and the entry in large, quiet type, each hidden name a small flame with the text alternative «nombre oculto» / "hidden name". In normal mode, eight Pokémon with image and name below, in two rows of four; a miss is dimmed and crossed out. In hard mode, the guessing input with the guesses left. Solved, the flames give way to the name.
 
+**Pokédex Memory (D188)** looks like a collection being completed: boxes of thirty, titled with their numbers (001–030), a landmark or a solved slot with its image, number and name, a gap with only its number, never a faded image. Choosing a gap opens the search list beside it; once filled, the next gap is selected, so a whole box can be done from the keyboard. A finished box gets a mark. Progress shows in words («43 de 151»).
+
+**The games' search list (D188)** is the same everywhere: it opens under the input from the first letter, results in one column with image and name (name only in Who's That Pokémon?), arrows and Enter to choose, and the letters that match in bold.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" and «Hacer rival» / "Make rival" (D148); «Limpiar» / "Clear" ends the match. «Resumen» / "Summary" (D159) opens as a panel beside the board, or above the list on phones: the speed order of both teams with its Tailwind and Trick Room tabs, the quick knockouts each way, the two sides' doubles tools in two columns, and the unanswered Pokémon; each line highlights its pairs on the board. From Phase 6 the panel ends with «Informe de Noctowl» / "Noctowl's briefing", which opens the briefing in the ATHENAEUM; each point there has a link back to its calculation.
@@ -665,6 +669,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D185 | The mosaic: tiles in a Roman floor, joints that name their link, solid green or broken red lines in normal mode, a «Validar» button in hard mode (section 9). |
 | D186 | The Grand Quiz's stage: three blocks of steps, what quitting and missing would give, answers confirmed, the three lifelines (section 9). |
 | D187 | The riddles: the entry on stage, names hidden by flames, eight options in normal mode, the guessing input in hard mode (section 9). |
+| D188 | Pokédex Memory as boxes of thirty with landmarks and gaps; one search list for every game (section 9). |
 
 ### Proposals awaiting approval
 

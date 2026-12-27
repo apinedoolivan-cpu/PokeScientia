@@ -207,8 +207,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   their link (type or generation, no colour); same board for both modes, lines in normal, six validations in hard. The Grand Quiz
   (D186): one mode, 15 questions in three blocks; quitting keeps the number, a miss drops to 0, 5 or 10; lifelines Mew, 50/50,
   «Llama Embrujada» (changes the question); competitive facts only if they don't expire. Riddles (D187):
-  normal, a list of eight chosen by code, no limit; hard, typed, six guesses; daily always normal; no regional forms yet. Then,
-  in order
+  normal, a list of eight chosen by code, no limit; hard, typed, six guesses; daily always normal; no regional forms yet. Pokédex Memory
+  (D188): the Pokédex in order with landmarks, fill the gaps; hard, empty and in order, first mistake ends it. Every game that
+  asks for a Pokémon uses one search list (starts with; contains from three letters; no numbers), never spelling. Then, in order
   (D184): Deduction, Who's That
   Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
