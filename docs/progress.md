@@ -6,6 +6,17 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-27 · The Grand Quiz in detail (D186)
+
+- **Done:**
+  - Checked that `main` is at `e80a6fc` (D185), identical to the files sent, and built from it.
+  - Decided D186: one complete game of fifteen questions in three blocks; quitting keeps the number and a miss drops to 0, 5 or 10; competitive facts allowed when they don't expire; lifelines Mew, 50/50 and «Llama Embrujada».
+  - Docs updated: vision v1.89, modules v1.75, architecture v1.47, design v1.66, roadmap v1.68, decision map (Q109), CLAUDE.md.
+- **Open:** Q109. Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the next game of Q109: the oracle's riddles.
+
+---
+
 ## 2026-12-26 · The mosaic in detail (D185)
 
 - **Done:**

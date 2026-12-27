@@ -204,7 +204,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   real scores. Higher or Lower (D183): All stats (hard: values hidden, different stats compared) or Only Speed; opened
   from the ATHENAEUM's speed control page, Only Speed with the current regulation's Pokémon, in that version only. PokéConexión (D184): 16 Pokémon,
   four hidden groups, one per tier set by the kind of group, one solution, two traps; hard mode, four mistakes. The mosaic (D185): joints name
-  their link (type or generation, no colour); same board for both modes, lines in normal, six validations in hard. Then, in order
+  their link (type or generation, no colour); same board for both modes, lines in normal, six validations in hard. The Grand Quiz
+  (D186): one mode, 15 questions in three blocks; quitting keeps the number, a miss drops to 0, 5 or 10; lifelines Mew, 50/50,
+  «Llama Embrujada» (changes the question); competitive facts only if they don't expire. Then, in order
   (D184): Deduction, Who's That
   Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
