@@ -187,7 +187,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   replays as attachments, every team in a post importable or copyable as Showdown text (D142).
 - AENIGMA (D143–D145, Phase 6, after the assistant): a games room for fun, hosted by Delphox; Daily (one puzzle of each game a day, from the
   date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, PokéConexión (D184, replaced Wordle), Who's That Pokémon?,
-  Grand Quiz, the type laboratory (D175: deduce or build typings, type chart only). Every daily is also in Unlimited (D178). Added by
+  Grand Quiz, the detective and the wall (D189, in place of the type laboratory: type chart only). Every daily is also in Unlimited (D178). Added by
   D179: Higher or Lower (base stats allowed), the mosaic (3×3, linked neighbours), Pokédex Memory; the riddles read a real
   Pokédex entry with the names hidden. Details game by game: Q109. Data is material, never competitive; original
   games on known formats; scores and streaks local only.
@@ -209,9 +209,10 @@ when they choose. Small throwaway experiments outside the repository are welcome
   «Llama Embrujada» (changes the question); competitive facts only if they don't expire. Riddles (D187):
   normal, a list of eight chosen by code, no limit; hard, typed, six guesses; daily always normal; no regional forms yet. Pokédex Memory
   (D188): the Pokédex in order with landmarks, fill the gaps; hard, empty and in order, first mistake ends it. Every game that
-  asks for a Pokémon uses one search list (starts with; contains from three letters; no numbers), never spelling. Then, in order
-  (D184): Deduction, Who's That
-  Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the type laboratory.
+  asks for a Pokémon uses one search list (starts with; contains from three letters; no numbers), never spelling. The detective (D189):
+  clues that fit one typing, a wrong answer only says so; hard, a streak. The wall (D189): a streak, defending and attacking
+  mixed; from the ATHENAEUM, only the current regulation's Pokémon. Then, in order (D189): Deduction, Who's That
+  Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the detective, the wall.
 - Your Pokémon (D160, Phase 1): the avatar is a Pokémon Mystery Dungeon portrait, never an upload; any Pokémon, form,
   shiny and expression, chosen freely in Settings, never earned (D97); shown in the account menu (Phase 5), beside
   the user's messages to presenters (Phase 6) and posts (Phase 7). Presenters as PMD portraits in chat: open (Q103).

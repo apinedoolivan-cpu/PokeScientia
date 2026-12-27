@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-27 · The detective and the wall (D189)
+
+- **Done:**
+  - Checked that `main` is at `6a7e750` (D188), identical to the files sent, and built from it.
+  - Decided D189: the type laboratory becomes two games, the detective (daily and unlimited; hard mode a streak) and the wall (unlimited; defending and attacking mixed in one streak); the architect dropped; the ATHENAEUM's type matchups page opens the wall with the current regulation's Pokémon. Revises D175 and D178.
+  - Checked outside the repository that three clues usually name one typing, and that most attacking rounds have one best answer.
+  - Every AENIGMA game is now detailed (Q109).
+  - Docs updated: vision v1.92, modules v1.78, architecture v1.50, design v1.69, roadmap v1.71, decision map (Q109), CLAUDE.md. The hall relationship explorer, outside the repository, updated.
+- **Open:** Q109 (final review). Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b.
+- **Next:** the final review of the games: hints, the dailies' mode, regional forms' entries, colour in Deduction, which midnight starts a day.
+
+---
+
 ## 2026-12-27 · Pokédex Memory and the games' search list (D188)
 
 - **Done:**

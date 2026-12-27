@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.68 — approved 2026-12-27** · Owner: @Alex
+**Version 1.69 — approved 2026-12-27** · Owner: @Alex
 
 ## Document status
 
-Version 1.68, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.69, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -404,7 +404,7 @@ The path's start shows its lessons in order and «Saltar a los fundamentos» / "
 
 ### AENIGMA: the games room (D143–D145)
 
-The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards (Deduction, Who's That Pokémon?, PokéConexión, the mosaic, the riddle and the type laboratory's detective, as each game opens), each marked solved or not, with the streak; then **«Sin límite» / "Unlimited"**: the endless versions of the dailies, plus the Grand Quiz, Voltorb Flip, Higher or Lower, Pokédex Memory and the type laboratory's other two puzzles (D178, D179). Each game is one calm screen: the board, the guessing input (keyboard first, with suggestions of Pokémon names), and the result with «Compartir» / "Share". Clues use a symbol and a colour (✓ match, ~ partial, ↑ ↓ higher or lower, · miss), never colour alone. The Grand Quiz is the only staged game: Delphox as host, the question, four answers, the ladder of rising difficulty and the three lifelines. No TV-show look-alikes.
+The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards (Deduction, Who's That Pokémon?, PokéConexión, the mosaic, the riddle and the detective, as each game opens), each marked solved or not, with the streak; then **«Sin límite» / "Unlimited"**: the endless versions of the dailies, plus the Grand Quiz, Voltorb Flip, Higher or Lower, Pokédex Memory and the wall (D178, D179, D189). Each game is one calm screen: the board, the guessing input (keyboard first, with suggestions of Pokémon names), and the result with «Compartir» / "Share". Clues use a symbol and a colour (✓ match, ~ partial, ↑ ↓ higher or lower, · miss), never colour alone. The Grand Quiz is the only staged game: Delphox as host, the question, four answers, the ladder of rising difficulty and the three lifelines. No TV-show look-alikes.
 
 **The Roman theme in the games (D180):** used where it comes naturally, as in the mosaic, and never forced; a game with nothing that fits gets a clean, plain screen.
 
@@ -429,6 +429,10 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 **Pokédex Memory (D188)** looks like a collection being completed: boxes of thirty, titled with their numbers (001–030), a landmark or a solved slot with its image, number and name, a gap with only its number, never a faded image. Choosing a gap opens the search list beside it; once filled, the next gap is selected, so a whole box can be done from the keyboard. A finished box gets a mark. Progress shows in words («43 de 151»).
 
 **The games' search list (D188)** is the same everywhere: it opens under the input from the first letter, results in one column with image and name (name only in Who's That Pokémon?), arrows and Enter to choose, and the letters that match in bold.
+
+**The detective (D189)** shows its clues as a short list, each a type icon with its name and multiplier in words and figures («×4 de Planta»), and two selectors for the answer, first and second type, the second with «Ninguno» / "None". A wrong answer is said in a line and dimmed below. Solved, each clue opens into its multiplication.
+
+**The wall (D189)** is one question and its options on a calm screen. The side is always said first, in words and with an icon (a shield, «Defiende» / "Defend"; a sword, «Ataca» / "Attack"), since rounds are mixed. Options are large buttons: Pokémon with image, name and types when defending, type icons with names when attacking. The answer shows the multiplication of every option, the best one marked. Opened from the ATHENAEUM, a line says that only the current regulation's Pokémon appear and leads back to the page.
 
 ### ABACUS: the match board (D130)
 
@@ -670,6 +674,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D186 | The Grand Quiz's stage: three blocks of steps, what quitting and missing would give, answers confirmed, the three lifelines (section 9). |
 | D187 | The riddles: the entry on stage, names hidden by flames, eight options in normal mode, the guessing input in hard mode (section 9). |
 | D188 | Pokédex Memory as boxes of thirty with landmarks and gaps; one search list for every game (section 9). |
+| D189 | The detective as a list of clues and two type selectors, with no row-by-row comparison (revises D175's row); the wall with its side always said (section 9). |
 
 ### Proposals awaiting approval
 
