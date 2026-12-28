@@ -189,16 +189,18 @@ when they choose. Small throwaway experiments outside the repository are welcome
   date, no server) and Unlimited. Games: the oracle's riddles, Pokémon Deduction, PokéConexión (D184, replaced Wordle), Who's That Pokémon?,
   Grand Quiz, the detective and the wall (D189, in place of the type laboratory: type chart only). Every daily is also in Unlimited (D178). Added by
   D179: Higher or Lower (base stats allowed), the mosaic (3×3, linked neighbours), Pokédex Memory; the riddles read a real
-  Pokédex entry with the names hidden. Details game by game: Q109. Data is material, never competitive; original
+  Pokédex entry with the names hidden. Details game by game: Q109. For every game (D190):
+  Delphox explains the rules and gives one hint, never the answer, none in hard mode, no AI needed; dailies are always normal
+  mode and one puzzle, changing at 00:00 Madrid time; colour is never used. Data is material, never competitive; original
   games on known formats; scores and streaks local only.
   World Championship history may be asked (D174). From Phase 7, games and reading cards shared in the FORUM, in posts
   and a daily thread, never a ranking; no profile page (D112).
   Delphox's reading (D161) is built first: about eight questions in her voice, scored by code over every Pokémon
-  (nature by stat shape, type, colour, shape), one Pokémon as the result (D180), repeatable, never imposed, answers never stored. Then Voltorb
+  (nature by stat shape, type, shape), one Pokémon as the result (D180), repeatable, never imposed, answers never stored. Then Voltorb
   Flip (D146): the HGSS minigame recreated in its rules only, Unlimited, reset on leaving, coins only a score, Delphox
-  explains but never solves, Hisuian Voltorb on a wooden board; mouse first (D180): left flips,
+  explains but never solves (its hint may name a line, never a tile), Hisuian Voltorb on a wooden board; mouse first (D180): left flips,
   right marks Voltorb, number marks 2 and 3, marks never block. The Roman theme is never forced on a game. Deduction (D181): types,
-  generation (habitat only in Gen 1–3 games), one colour, stage, height, weight; normal, or hard with an opening Pokémon
+  generation (habitat only in Gen 1–3 games), stage, height, weight; normal, or hard with an opening Pokémon
   plus five guesses. Who's That Pokémon? (D182): easy, whole silhouette, no limit; hard, a growing window on its edge,
   six guesses; painted from the linked artwork. Regional forms are answers in both. Games are open: no anti-cheating, no
   real scores. Higher or Lower (D183): All stats (hard: values hidden, different stats compared) or Only Speed; opened
@@ -207,7 +209,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   their link (type or generation, no colour); same board for both modes, lines in normal, six validations in hard. The Grand Quiz
   (D186): one mode, 15 questions in three blocks; quitting keeps the number, a miss drops to 0, 5 or 10; lifelines Mew, 50/50,
   «Llama Embrujada» (changes the question); competitive facts only if they don't expire. Riddles (D187):
-  normal, a list of eight chosen by code, no limit; hard, typed, six guesses; daily always normal; no regional forms yet. Pokédex Memory
+  normal, a list of eight chosen by code, no limit; hard, typed, six guesses; no regional forms. Pokédex Memory
   (D188): the Pokédex in order with landmarks, fill the gaps; hard, empty and in order, first mistake ends it. Every game that
   asks for a Pokémon uses one search list (starts with; contains from three letters; no numbers), never spelling. The detective (D189):
   clues that fit one typing, a wrong answer only says so; hard, a streak. The wall (D189): a streak, defending and attacking

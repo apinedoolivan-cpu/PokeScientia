@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.69 — approved 2026-12-27** · Owner: @Alex
+**Version 1.70 — approved 2026-12-28** · Owner: @Alex
 
 ## Document status
 
-Version 1.69, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.70, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -238,7 +238,7 @@ Like every voice, a responsibility follows D76: code produces every fact and num
 | **Incineroar** (COLOSSEUM) | The showman in your corner. Loud and theatrical while a battle plays: narrates big plays, hypes a good read, loves a comeback. Between turns it drops the act and gives straight advice like a coach. Owns mistakes ("That one's on us") and never sugarcoats a losing position | **Coaching the battle:** the turn advisor (AIA-F03, D76) and a review after each battle that points out the two or three turns that decided it (AIA-F07) | — |
 | **Rillaboom** (CIRCUS) | The herald of the games. Warm, rhythmic and generous with praise; opens every event with a drum roll, builds the tension before a final and celebrates the winner, whoever it is. Never takes sides: it respects whoever performs best, as its troop follows its best drummer. Gentle off the stage, values harmony, and loves telling you which match not to miss | **Announcing the big events** (CIR-F07, D105), from Phase 3 and by code, without the assistant: its door at the ATRIUM shows the next or current event and when it airs, and while one is live a small notice appears in every hall | — |
 | **Braviary** (FORUM) | A proud, brave standard-bearer and the guardian of the square. Welcomes newcomers loudly, raises the best discussions high, and as a bird of prey swoops on abusive posts. Moderation first, messages second | **Reporting and moderation** (AIA-F04, D90): handles every report, may hide a post while it is reviewed, proposes the penalty; a moderator confirms | — |
-| **Delphox** (AENIGMA) | The oracle. Enigmatic and playful; speaks in riddles while you play and explains plainly once you answer. Never mocks a wrong answer. Reads the future in the flames ("The embers say… a Water type?") | **Hosting the games** (AIA-F08, D143): words the riddles and the ladder of hints (QUZ-F03), hosts the Grand Quiz and its lifelines, accepts answers in your own words and keeps the score | — |
+| **Delphox** (AENIGMA) | The oracle. Enigmatic and playful; speaks in riddles while you play and explains plainly once you answer. Never mocks a wrong answer. Reads the future in the flames ("The embers say… a Water type?") | **Hosting the games** (AIA-F08, D143): words the riddles, explains every game and gives its one hint (QUZ-F03), hosts the Grand Quiz and its lifelines, accepts answers in your own words and keeps the score | — |
 
 The daily riddle is now one of AENIGMA's daily puzzles (D143). Idea kept open: a **hint mode** in every hall, where each presenter gives a nudge in its own voice instead of the answer (Q90). Hints stay in each hall's own voice: Delphox does not give hints outside AENIGMA (D82).
 
@@ -412,7 +412,7 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **Delphox's reading (D161)** is a conversation, not a form: Delphox beside her flames, her line in a dialogue box, the answers as three or four buttons below, and a quiet count of the questions (no score, no timer). The flames grow as the reading goes on; with reduced motion they stay still. The result: the nature in Cinzel with its battle effect in plain words, then one large portrait, the Pokémon the flames show (D180), with its one-line reason, «Usar como mi Pokémon» / "Use as my Pokémon" and «Repetir» / "Read again". Keyboard first; the answers are numbered.
 
-**Pokémon Deduction (D181)** is a table that grows: the guessing input on top, one row per guess with the Pokémon's image and a cell per clue (Type 1, Type 2, Generation, Colour, Evolution stage, Height, Weight; Habitat when it applies), under fixed headings. Each cell shows the guessed Pokémon's value on green (✓), yellow (~) or red (·), with ↑ or ↓ on the numeric ones, so colour is never the only sign. Mode (normal or hard) and, in Unlimited, the generations are chosen before the first guess; hard mode shows the guesses left, normal mode a quiet «Rendirse» / "Give up". On phones the headings stay visible and the row fits by using type icons and short values. Our own look: nothing copies Pokédle's.
+**Pokémon Deduction (D181)** is a table that grows: the guessing input on top, one row per guess with the Pokémon's image and a cell per clue (Type 1, Type 2, Generation, Evolution stage, Height, Weight; Habitat when it applies), under fixed headings. Each cell shows the guessed Pokémon's value on green (✓), yellow (~) or red (·), with ↑ or ↓ on the numeric ones, so colour is never the only sign. In Unlimited, the mode (normal or hard) and the generations are chosen before the first guess; hard mode shows the guesses left, normal mode a quiet «Rendirse» / "Give up". On phones the headings stay visible and the row fits by using type icons and short values. Our own look: nothing copies Pokédle's.
 
 **Who's That Pokémon? (D182)** gives the stage to one image: the black silhouette on a background of our own, the guessing input below. Solving it brings the colours back in one short reveal, the game's best moment (a plain crossfade with reduced motion). In hard mode the hidden part is covered, a window opens on the outline and widens after each miss, with the guesses left beside it. The silhouette stays black on a light panel in both themes, so it is always readable; its text alternative says only that a Pokémon is hidden.
 
@@ -433,6 +433,8 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 **The detective (D189)** shows its clues as a short list, each a type icon with its name and multiplier in words and figures («×4 de Planta»), and two selectors for the answer, first and second type, the second with «Ninguno» / "None". A wrong answer is said in a line and dimmed below. Solved, each clue opens into its multiplication.
 
 **The wall (D189)** is one question and its options on a calm screen. The side is always said first, in words and with an icon (a shield, «Defiende» / "Defend"; a sword, «Ataca» / "Attack"), since rounds are mixed. Options are large buttons: Pokémon with image, name and types when defending, type icons with names when attacking. The answer shows the multiplication of every option, the best one marked. Opened from the ATHENAEUM, a line says that only the current regulation's Pokémon appear and leads back to the page.
+
+**Rules, hint and dailies, the same in every game (D190).** «Cómo se juega» / "How to play" and «Pista» / "Hint" sit together beside the title, with Delphox's portrait: the first opens a short panel (goal, controls, an example), shown by itself the first time; the second gives one line in her voice and is then dimmed; hard mode doesn't show it. A solved daily offers «Compartir» / "Share" and «Siguiente reto» / "Next daily"; after the last, a line says that all are done and when the next ones arrive, in the trainer's own time.
 
 ### ABACUS: the match board (D130)
 
@@ -675,6 +677,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D187 | The riddles: the entry on stage, names hidden by flames, eight options in normal mode, the guessing input in hard mode (section 9). |
 | D188 | Pokédex Memory as boxes of thirty with landmarks and gaps; one search list for every game (section 9). |
 | D189 | The detective as a list of clues and two type selectors, with no row-by-row comparison (revises D175's row); the wall with its side always said (section 9). |
+| D190 | «Cómo se juega» and one «Pista» in every game, «Siguiente reto» after each daily; no mode chosen in dailies; no colour clue in Deduction (section 9). |
 
 ### Proposals awaiting approval
 

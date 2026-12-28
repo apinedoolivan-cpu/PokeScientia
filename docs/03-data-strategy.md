@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.37 — approved 2026-12-27** · Owner: @Alex
+**Version 1.38 — approved 2026-12-28** · Owner: @Alex
 
 ## Document status
 
-Version 1.37, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.38, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.37, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the curiosities and the Grand Quiz's questions written on them (DAT-F22, D144, D173) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.38 drops colour from AENIGMA's games and with it the regional forms' hand-written colours (D190), in section 20.
 - Version 1.37 adds how the riddles' entries are cleaned and compared (DAT-F26, D187), in section 20.
 - Version 1.36 adds PokéConexión's catalogue of groups (DAT-F28, D184), in section 20.
 - Version 1.35 adds the regional forms' colours for AENIGMA (DAT-F27, D182), in section 20, and that silhouettes come from the linked artwork.
@@ -389,13 +390,13 @@ The users' avatars come from **PMDCollab's SpriteCollab repository** on GitHub, 
 
 **Mapping forms:** SpriteCollab numbers forms inside each species' folder (`0001`, `0002`…, named in `tracker.json`); a small hand-written map in `pipeline/manual/` ties them to our form IDs (`ninetales-alola`), and the build reports any form left unmapped.
 
-**Delphox's reading (D161)** needs no new source: it ranks Pokémon by Showdown's base stats and types and PokéAPI's species colour and shape (`pokemon_species.csv`); its question pool is our own text (DAT-F24, section 16).
+**Delphox's reading (D161)** needs no new source: it ranks Pokémon by Showdown's base stats and types and PokéAPI's species shape (`pokemon_species.csv`; colour dropped by D190); its question pool is our own text (DAT-F24, section 16).
 
 **Pokédex entries for the riddles (DAT-F26, D179)** come from PokéAPI's `pokemon_species_flavor_text.csv`. Checked on 2026-12-23: all 1,025 Pokémon have entries in Spanish and in English, with a median of 8 different ones in each language; three have only one. The pipeline removes line breaks and duplicates and marks the names to hide. The texts are official game text, © Nintendo, Creatures Inc., GAME FREAK inc. (PokéAPI's license covers its database, not them): fan content under D79, credited in About, read only by the riddles. Unlike images they are stored in our data files, so they live in files of their own that can be removed at once, the riddles then falling back to the ones built from the data.
 
 **Comparing and cleaning the entries (D187).** The pipeline compares the entries by their less common words, separately in each language, and keeps for each entry the closest Pokémon, so the browser never needs all the texts. PokéAPI stores entries by species, not by form: the regional forms have none of their own, and some entries of *Legends: Arceus* describe the Hisuian form (Typhlosion's, for one), so that game's entries are left out for the species with a Hisuian form. Entries too easy or too vague are excluded by hand, in `pipeline/manual/`.
 
-**Silhouettes and regional forms (D182).** Who's That Pokémon? needs no new images: the official artwork (section 7) has a transparent background, checked on 2026-12-25 for the 1,025 Pokémon and the 57 regional forms, and `raw.githubusercontent.com` lets a page read the pixels (`access-control-allow-origin: *`), which the growing window needs to find the edge. PokéAPI gives regional forms their own types, height, weight and generation but not their own colour (`color_id` belongs to the species: Alolan Vulpix would be brown), so the 57 colours are written by hand (DAT-F27).
+**Silhouettes and regional forms (D182).** Who's That Pokémon? needs no new images: the official artwork (section 7) has a transparent background, checked on 2026-12-25 for the 1,025 Pokémon and the 57 regional forms, and `raw.githubusercontent.com` lets a page read the pixels (`access-control-allow-origin: *`), which the growing window needs to find the edge. PokéAPI gives regional forms their own types, height, weight and generation but not their own colour (`color_id` belongs to the species: Alolan Vulpix would be brown), so colour was dropped from every game (D190) and nothing is written by hand for them. PokéAPI also lacks the Spanish names of 20 of the 57 (Hisui's and Paldea's); the pipeline builds them by rule, with a hand-written label only for Paldea's three Tauros. Their Pokédex entries are not collected: they stay out of the riddles.
 
 **PokéConexión's groups (DAT-F28, D184)** come from PokéAPI's raw data where it has them: types and the type chart (for ×4 weaknesses), abilities, gender (`gender_rate`), weight, babies, mythical Pokémon and the way each one evolves (`pokemon_evolution.csv`). Famous sets it does not name are written by hand, and grow whenever the owner likes. The evolution data mixes methods from every game (Golem also evolves with an item in *Legends: Arceus*), so each computed group is reviewed once, and a group whose membership is debatable is left out.
 

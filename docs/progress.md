@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-28 · The final review of AENIGMA's games (D190)
+
+- **Done:**
+  - Checked that `main` is at `93e3228` (D189), identical to the files sent, and built from it.
+  - Decided D190: Delphox explains every game and offers one hint, never in hard mode; dailies always in normal mode and a single puzzle; regional forms with no stored data and out of the riddles; colour dropped from every game; a new day at 00:00 Madrid time.
+  - Checked outside the repository that Deduction and Delphox's reading still work without colour, and which data regional forms lack.
+  - AENIGMA's games are settled; what is left in Q109 waits for each game's milestone.
+  - Docs updated: vision v1.93, modules v1.79, data strategy v1.38, architecture v1.51, design v1.70, roadmap v1.72, decision map (Q109), CLAUDE.md.
+- **Open:** Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b. The names review.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-27 · The detective and the wall (D189)
 
 - **Done:**
