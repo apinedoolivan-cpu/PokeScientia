@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.71 — approved 2026-12-29** · Owner: @Alex
+**Version 1.72 — approved 2026-12-30** · Owner: @Alex
 
 ## Document status
 
-Version 1.71, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.72, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -436,6 +436,8 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **Rules, hint and dailies, the same in every game (D190).** «Cómo se juega» / "How to play" and «Pista» / "Hint" sit together beside the title, with Delphox's portrait: the first opens a short panel (goal, controls, an example), shown by itself the first time; the second gives one line in her voice and is then dimmed; hard mode doesn't show it. A solved daily offers «Compartir» / "Share" and «Siguiente reto» / "Next daily"; after the last, a line says that all are done and when the next ones arrive, in the trainer's own time.
 
+**Meeting the Pokémon (D192).** When a game ends, the Pokémon on the screen become links to their BIBLIOTHECA entries: each gains the site's usual link look on hover and focus, and one line says it, the same in every game: «Pulsa un Pokémon para conocerlo» / "Choose a Pokémon to learn about it". Nothing shows it during the game.
+
 ### ABACUS: the match board (D130)
 
 A second view of ABACUS, «Tablero» / "Match board", built for speed: everything on one screen, keyboard first (Tab between the six fields, Enter to confirm, arrows across the board, Enter to open a pair, Esc to return), no page loads. Your six as rows, the opponent's six as columns; each cell shows the best attack each way as a range and KO chance, and an arrow for who moves first. The field bar sits above the board. Assumed values are marked «supuesto» / "assumed" with their source on hover or focus, never by colour alone. On phones the board becomes one list per member of your team, opened one at a time. «Guardar como equipo» / "Save as team" and «Hacer rival» / "Make rival" (D148); «Limpiar» / "Clear" ends the match. «Resumen» / "Summary" (D159) opens as a panel beside the board, or above the list on phones: the speed order of both teams with its Tailwind and Trick Room tabs, the quick knockouts each way, the two sides' doubles tools in two columns, and the unanswered Pokémon; each line highlights its pairs on the board. From Phase 6 the panel ends with «Informe de Noctowl» / "Noctowl's briefing", which opens the briefing in the ATHENAEUM; each point there has a link back to its calculation.
@@ -679,6 +681,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D189 | The detective as a list of clues and two type selectors, with no row-by-row comparison (revises D175's row); the wall with its side always said (section 9). |
 | D190 | «Cómo se juega» and one «Pista» in every game, «Siguiente reto» after each daily; no mode chosen in dailies; no colour clue in Deduction (section 9). |
 | D191 | Pokédex Memory opens on the collection of boxes, one box per game; PokéConexión's rules say that the four groups use all sixteen Pokémon (section 9). |
+| D192 | Once a game ends, every Pokémon on the screen links to its entry, with one line saying so (section 9). |
 
 ### Proposals awaiting approval
 

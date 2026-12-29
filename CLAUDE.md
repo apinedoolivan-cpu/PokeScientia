@@ -191,7 +191,8 @@ when they choose. Small throwaway experiments outside the repository are welcome
   D179: Higher or Lower (base stats allowed), the mosaic (3×3, linked neighbours), Pokédex Memory; the riddles read a real
   Pokédex entry with the names hidden. Details game by game: Q109. For every game (D190):
   Delphox explains the rules and gives one hint, never the answer, none in hard mode, no AI needed; dailies are always normal
-  mode and one puzzle, changing at 00:00 Madrid time; colour is never used. Data is material, never competitive; original
+  mode and one puzzle, changing at 00:00 Madrid time; colour is never used. Once a game ends, every Pokémon on
+  the screen opens its BIBLIOTHECA entry (D192); no links with LEGIO, ABACUS or the COLOSSEUM. Data is material, never competitive; original
   games on known formats; scores and streaks local only.
   World Championship history may be asked (D174). From Phase 7, games and reading cards shared in the FORUM, in posts
   and a daily thread, never a ranking; no profile page (D112).

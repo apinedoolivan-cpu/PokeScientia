@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-30 · AENIGMA's connections with the other halls (D192)
+
+- **Done:**
+  - Checked that `main` is at `723c0c4` (D191), identical to the files sent, and built from it.
+  - Reviewed every game's possible links with the other halls.
+  - Decided D192: when a game ends, every Pokémon on the screen opens its BIBLIOTHECA entry; the links already decided stay; weak ones left out; none with LEGIO, ABACUS or the COLOSSEUM.
+  - Docs updated: vision v1.95, modules v1.81, design v1.72, roadmap v1.74, decision map (date), CLAUDE.md. The hall relationship explorer, outside the repository, updated.
+- **Open:** Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b. The names review.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-29 · AENIGMA's games made precise (D191)
 
 - **Done:**
