@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-29 · AENIGMA's games made precise (D191)
+
+- **Done:**
+  - Checked that `main` is at `644b4cd` (D190), identical to the files sent, and built from it.
+  - Reviewed an outside analysis of the games against the docs: three of its nine points were already decided; the rest were tested and settled.
+  - Decided D191: PokéConexión boards with no hidden groups, prepared by the pipeline; Pokédex Memory one box per game, with a landmark per evolution family; difficulty steps for the wall and Higher or Lower; leaving Voltorb Flip counts as quitting; a source for every hand-written question.
+  - Docs updated: vision v1.94, modules v1.80, data strategy v1.39, architecture v1.52, design v1.71, roadmap v1.73, decision map (Q109), CLAUDE.md.
+- **Open:** Q108. Q100 (offensive gaps). Switching between halls and Q82 (hand-offs). Q107 (team sources) before M1.14b. The names review.
+- **Next:** switching between halls, or the names review.
+
+---
+
 ## 2026-12-28 · The final review of AENIGMA's games (D190)
 
 - **Done:**

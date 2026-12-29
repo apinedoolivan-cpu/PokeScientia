@@ -205,12 +205,13 @@ when they choose. Small throwaway experiments outside the repository are welcome
   six guesses; painted from the linked artwork. Regional forms are answers in both. Games are open: no anti-cheating, no
   real scores. Higher or Lower (D183): All stats (hard: values hidden, different stats compared) or Only Speed; opened
   from the ATHENAEUM's speed control page, Only Speed with the current regulation's Pokémon, in that version only. PokéConexión (D184): 16 Pokémon,
-  four hidden groups, one per tier set by the kind of group, one solution, two traps; hard mode, four mistakes. The mosaic (D185): joints name
+  four hidden groups, one per tier set by the kind of group, one solution, two traps, no other
+  group of four hidden (D191, boards prepared by the pipeline); hard mode, four mistakes. The mosaic (D185): joints name
   their link (type or generation, no colour); same board for both modes, lines in normal, six validations in hard. The Grand Quiz
   (D186): one mode, 15 questions in three blocks; quitting keeps the number, a miss drops to 0, 5 or 10; lifelines Mew, 50/50,
   «Llama Embrujada» (changes the question); competitive facts only if they don't expire. Riddles (D187):
   normal, a list of eight chosen by code, no limit; hard, typed, six guesses; no regional forms. Pokédex Memory
-  (D188): the Pokédex in order with landmarks, fill the gaps; hard, empty and in order, first mistake ends it. Every game that
+  (D188): one box of thirty per game, a landmark per evolution family, fill the gaps (D191); hard, empty and in order, first mistake ends it. Every game that
   asks for a Pokémon uses one search list (starts with; contains from three letters; no numbers), never spelling. The detective (D189):
   clues that fit one typing, a wrong answer only says so; hard, a streak. The wall (D189): a streak, defending and attacking
   mixed; from the ATHENAEUM, only the current regulation's Pokémon. Then, in order (D189): Deduction, Who's That

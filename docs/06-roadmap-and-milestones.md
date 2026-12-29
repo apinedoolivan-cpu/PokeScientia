@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.72 — approved 2026-12-28** · Owner: @Alex
+**Version 1.73 — approved 2026-12-29** · Owner: @Alex
 
 ## Document status
 
-Version 1.72, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.73, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -552,6 +552,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D188 | The search list (QUZ-F19) is built with Deduction, the first game that needs it, and reused by the rest; Pokédex Memory's milestone includes the boxes, the landmarks and both modes. |
 | D189 | The detective and the wall replace the type laboratory, last in AENIGMA's build order (revises D175's, D178's and D184's rows): Delphox's reading, Voltorb Flip, Deduction, Who's That Pokémon?, Higher or Lower, PokéConexión, the mosaic, the Grand Quiz, the riddles, Pokédex Memory, the detective, the wall. «Practicar en el Aenigma» on the type matchups page comes with the wall. |
 | D190 | Rules, the hint and the Madrid-time day are shared parts built with the first games and reused by the rest; each game's milestone adds its own rules text and hint. The regional forms' colours (D182's row) are no longer needed. |
+| D191 | PokéConexión's milestone includes preparing its boards in the pipeline; the difficulty steps of the wall and Higher or Lower are tuned when played. |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

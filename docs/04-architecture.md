@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.51 — approved 2026-12-28** · Owner: @Alex
+**Version 1.52 — approved 2026-12-29** · Owner: @Alex
 
 ## Document status
 
-Version 1.51, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.52, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -534,6 +534,7 @@ Approved in review on 2026-11-04.
 | — | D188 | The games' search list as one shared component with its matching in a pure, tested function (normalised names, starts-with first, contains from three letters); each game says which Pokémon it offers and whether images are shown. Pokédex Memory draws only the boxes in view. |
 | — | D189 | The detective and the wall on one engine over the type chart: a pure, tested function that picks clues until exactly one of the 171 typings fits, and another that ranks a round's options by D189's rule and rejects ties. |
 | — | D190 | The daily's date is computed in the `Europe/Madrid` time zone (`Intl.DateTimeFormat`), never the device's own, by one pure, tested function every daily uses, summer time included; each game gives its rules text and a pure function for its hint to a shared component. |
+| — | D191 | PokéConexión's generator (D184's row) runs in the pipeline, with the same pure, tested functions, and the browser only reads the prepared boards; the steps of the wall and Higher or Lower are plain tables of settings, easy to tune. |
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
 | — | D155, D156 | Backup import as a parse-validate-then-replace step in `core/`, one transaction, older formats migrated, sample files per version in the tests; the regulation file gains its end date, compared with today's date in the browser (never at build time); a scheduled GitHub Actions workflow for the weekly regulation check |

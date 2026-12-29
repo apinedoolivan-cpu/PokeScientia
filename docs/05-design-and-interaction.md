@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.70 — approved 2026-12-28** · Owner: @Alex
+**Version 1.71 — approved 2026-12-29** · Owner: @Alex
 
 ## Document status
 
-Version 1.70, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.71, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -426,7 +426,7 @@ The hall opens on **«Hoy» / "Today"**: Delphox and the day's puzzles as cards 
 
 **The oracle's riddles (D187)** give the stage to the text: Delphox by her fire and the entry in large, quiet type, each hidden name a small flame with the text alternative «nombre oculto» / "hidden name". In normal mode, eight Pokémon with image and name below, in two rows of four; a miss is dimmed and crossed out. In hard mode, the guessing input with the guesses left. Solved, the flames give way to the name.
 
-**Pokédex Memory (D188)** looks like a collection being completed: boxes of thirty, titled with their numbers (001–030), a landmark or a solved slot with its image, number and name, a gap with only its number, never a faded image. Choosing a gap opens the search list beside it; once filled, the next gap is selected, so a whole box can be done from the keyboard. A finished box gets a mark. Progress shows in words («43 de 151»).
+**Pokédex Memory (D188, D191)** opens on the collection of boxes of a generation, finished ones marked, with «Caja al azar» / "Random box"; a game is one box. It looks like a collection being completed: boxes of thirty, titled with their numbers (001–030), a landmark or a solved slot with its image, number and name, a gap with only its number, never a faded image. Choosing a gap opens the search list beside it; once filled, the next gap is selected, so a whole box can be done from the keyboard. A finished box gets a mark. Progress shows in words («43 de 151»).
 
 **The games' search list (D188)** is the same everywhere: it opens under the input from the first letter, results in one column with image and name (name only in Who's That Pokémon?), arrows and Enter to choose, and the letters that match in bold.
 
@@ -678,6 +678,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D188 | Pokédex Memory as boxes of thirty with landmarks and gaps; one search list for every game (section 9). |
 | D189 | The detective as a list of clues and two type selectors, with no row-by-row comparison (revises D175's row); the wall with its side always said (section 9). |
 | D190 | «Cómo se juega» and one «Pista» in every game, «Siguiente reto» after each daily; no mode chosen in dailies; no colour clue in Deduction (section 9). |
+| D191 | Pokédex Memory opens on the collection of boxes, one box per game; PokéConexión's rules say that the four groups use all sixteen Pokémon (section 9). |
 
 ### Proposals awaiting approval
 
