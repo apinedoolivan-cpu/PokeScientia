@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.81 — approved 2026-12-30** · Owner: @Alex
+**Version 1.82 — approved 2026-12-31** · Owner: @Alex
 
 ## Document status
 
-Version 1.81, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.82, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -72,6 +72,52 @@ These rules apply to every module and are not repeated in module sections.
 | X-15 | Replaceable official images | Every official Pokémon image goes through one image service with an original fallback (a silhouette or type emblem in the academy's style). One setting replaces all official images with the fallback, so they can be removed in minutes if the rights holders ever ask (D79). |
 | X-12 | Active team | One saved team can be the **active team** (D68). It stays selected across halls and visits, appears in a compact strip with its six Pokémon, and every hall that works with teams uses it: LEGIO analyses it, ABACUS loads its members, ATHENAEUM compares the metagame against it, the Pokédex adds to it first. From Phase 2. |
 | X-16 | Terms explained in place | A competitive term in our own texts (section labels, introductions, help, analyses) shows its short definition from the glossary (DAT-F17) on hover, focus or tap, readable by screen readers and keyboard (D107). From Phase 3 the definition links to the term's fundamentals page when there is one (CMP-F16). Game data descriptions from the sources are not marked. From Phase 1. |
+| X-17 | Moving between halls | A **connection** takes what is selected to another hall; a **manual switch**, by the hall names in the top bar, carries nothing. Every hall keeps what it had until something new replaces it, while the site is open (D193). The list and the rules are in the section «Moving between halls» below. From Phase 2. |
+
+### Moving between halls (X-17, D193)
+
+Each hall has a fixed list of connections in its side menu (SHL-F16). A connection comes alive when what it needs is selected. "Phase" is when both halls and what the connection needs exist.
+
+| From | To | Comes alive with | On arrival | Phase |
+| --- | --- | --- | --- | --- |
+| BIBLIOTHECA | LEGIO | A Pokémon | The trainer chooses the team and slot (ARC-F11, STR-F12) | 2 |
+| BIBLIOTHECA | ATHENAEUM | A Pokémon | Its usage page opens; one with no usage says so (D165) | 3 |
+| BIBLIOTHECA | ABACUS | A Pokémon | It is loaded, ready for its benchmarks (CMP-F19) | 3 |
+| BIBLIOTHECA | CIRCUS | A World Champion page with a video | That final opens in the player (D169) | 3 |
+| BIBLIOTHECA | FORUM | A Pokémon | It is attached to a post (FOR-F03) | 7 |
+| LEGIO | BIBLIOTHECA | A member | Its entry opens | 2 |
+| LEGIO | ABACUS | A member or a threat | The member, or the matchup against that threat, is loaded (STR-F22) | 3 |
+| LEGIO | ATHENAEUM | A member or a formation | The member's usage page or the formation's page opens (CMP-F24) | 3 |
+| LEGIO | COLOSSEUM | A team | The battle setup opens with it (STR-F33) | 4 |
+| LEGIO | FORUM | A team | It is attached to a post (FOR-F03) | 7 |
+| ABACUS | LEGIO | A finished spread | It is applied to the member once confirmed; a Pokémon in no team goes to the team and slot the trainer chooses, with its spread (CMP-F19) | 3 |
+| ABACUS | ATHENAEUM | An opponent | Its usage page opens (CMP-F15) | 3 |
+| ABACUS | COLOSSEUM | An opponent's team on the match board | The battle is set up against it (D138) | 4 |
+| ABACUS | FORUM | A calculation | It is attached to a post (FOR-F03) | 7 |
+| ATHENAEUM | BIBLIOTHECA | A Pokémon | Its entry opens | 3 |
+| ATHENAEUM | LEGIO | A set, a formation or a sample game's team | The set fills a slot (STR-F16), the formation starts a team (CMP-F24), the team opens (D149) | 3 |
+| ATHENAEUM | ABACUS | A Pokémon | It is loaded as the opponent, with its most common set, labelled as assumed | 3 |
+| ATHENAEUM | AENIGMA | The type matchups or speed control page | Its practice game opens (D183, D189) | 6 |
+| COLOSSEUM | ABACUS | A turn or matchup | It is loaded for a closer look | 4 |
+| COLOSSEUM | ATHENAEUM | A key of the battle | That Pokémon's usage page opens (LAB-F19) | 4 |
+| COLOSSEUM | LEGIO | A key of the battle | It is saved in the team's notes once confirmed (LAB-F20) | 4 |
+| COLOSSEUM | FORUM | A battle | It is attached to a post (FOR-F03) | 7 |
+| CIRCUS | LEGIO | A player's team | It opens unsaved, its spreads assumed (CIR-F05) | 3 |
+| CIRCUS | BIBLIOTHECA | A Pokémon in a team | Its entry opens | 3 |
+| CIRCUS | FORUM | A replay | It is attached to a post (FOR-F03) | 7 |
+| AENIGMA | BIBLIOTHECA | A Pokémon, once the game ends | Its entry opens (D192) | 6 |
+| AENIGMA | FORUM | A games card or a reading | It is shared as a card (QUZ-F13) | 7 |
+
+**Rules**
+
+- The ATRIUM and the FORUM have no side menu: the ATRIUM is all doors, and an attachment opens in its own hall.
+- A CIRCUS team reaches ABACUS and the COLOSSEUM only through LEGIO (D171), and AENIGMA has no connection with LEGIO, ABACUS or the COLOSSEUM (D192): the menu never shows a connection that isn't in the list.
+- «Comparar en combate» / "Compare in battle" (ARC-F21) is a button inside the two-Pokémon comparison, outside the menu.
+- Buttons the features already place beside something («Calcular» on a threat's row, «Ver en el Ateneo» on a key of the battle) are the same connection and behave the same.
+- What arrives replaces only what it brings, and is selected on arrival. The hall asks first only if work would be lost.
+- The active team and the rival are the same in every hall, whichever way the trainer moves (X-12, D148).
+- Leaving Voltorb Flip or a Grand Quiz run counts as quitting (D191, D186); every other hall and game waits as it was left.
+- Closing or reloading the site, changing language included, keeps only what is already saved.
 
 **Acceptance criteria (cross-cutting)**
 
@@ -80,6 +126,8 @@ These rules apply to every module and are not repeated in module sections.
 - *Given* reduced motion is enabled in my OS, *when* I open any hall, *then* no element moves more than a fade or a short opacity change.
 - *Given* I use only the keyboard, *when* I navigate any page, *then* I can reach and operate every control, and focus is always visible.
 - **X-12** *Given* team A is active, *when* I go from LEGIO to ABACUS and reload the page, *then* team A is still active and its six Pokémon appear in the strip.
+- **X-17** *Given* Azumarill's entry is open, *when* I follow the connection to LEGIO and return by the top bar, *then* the BIBLIOTHECA still shows Azumarill; *given* I had gone to LEGIO by the top bar, *then* LEGIO opens as I left it and nothing about Azumarill is added.
+- **X-17** *Given* my Garchomp in ABACUS, *when* I bring Regieleki from the ATHENAEUM, *then* Regieleki is the opponent and Garchomp and the field are unchanged. *Given* a battle at turn 5, *when* "Play this match" brings another one, *then* I am asked first, and declining keeps the battle.
 
 **Testing approach:** automated accessibility checks (axe) in end-to-end tests on every page type; an end-to-end test of the language switch; visual review of both themes.
 
@@ -108,6 +156,8 @@ These rules apply to every module and are not repeated in module sections.
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
 | SHL-F14 | **The wax tablet** (D120): at the ATRIUM, a small wax tablet with one line while a CIRCUS team opened in LEGIO is left unsaved (CIR-F05): the player, the event and the round, with "Open in LEGIO" and "Wipe", framed by Arcanine in a fixed text. Only the latest unsaved team; it expires one week after it was opened. Not shown when there is no draft. | 3 |
 | SHL-F15 | **Your Pokémon** (D160): in Settings, choose a Pokémon Mystery Dungeon portrait as the avatar: search a Pokémon, then its form, shiny or not, and the expression, with a preview. Any Pokémon (Legendary, Mythical, Ultra Beast and Paradox included) and any expression the set has for it; never an upload. Once AENIGMA is open, a line links to Delphox's reading (QUZ-F11). The choice is kept with the preferences and in the full backup; it shows in the account menu (Phase 5, ACC-F06), beside the user's messages to presenters (Phase 6) and beside posts and replies (Phase 7). | 1 |
+| SHL-F16 | **The connections menu** (X-17, D193): in every hall except the ATRIUM and the FORUM, a side menu with that hall's connections. A live one says what it does and with what («Ver Azumarill en el Ateneo» / "See Azumarill in the Athenaeum"); one that isn't alive is dimmed and says what it needs («Elige un Pokémon» / "Choose a Pokémon"). Connections to halls not built yet are not shown. | 2 |
+| SHL-F17 | **Clear the hall** (D193): in each hall with a side menu, «Limpiar la sala» / "Clear this hall" (wording to be settled) empties what it is showing and returns it to its start; what is saved is never touched, and it asks first if work would be lost. | 2 |
 
 ### Rules
 
@@ -127,7 +177,7 @@ Reads the search index (DAT-F10), the list of halls with their phases and the cu
 
 ### Connections
 
-Hosts every hall. Global search links into M2.
+Hosts every hall and the connections between them (X-17, SHL-F16). Global search links into M2.
 
 ### Acceptance criteria
 
@@ -144,6 +194,8 @@ Hosts every hall. Global search links into M2.
 - **SHL-F11** *Given* a browser with three teams, *when* I import a backup holding two other teams, *then* the confirmation says three teams will be replaced and offers to download them first; after confirming, only the two teams from the file remain. *Given* a damaged file or one from a newer backup version, *then* nothing changes and the message says why.
 - **SHL-F09** *Given* a first visit, *then* no music plays. *When* I press play and reload the page, *then* the music control remembers my choice and volume, and plays only after I interact with the page (browsers block sound before that).
 - **SHL-F15** *Given* I choose shiny Mew with the Happy expression and reload, *then* Settings shows that portrait. *Given* a Pokémon whose set lacks some expressions, *then* only the expressions it has are offered. *Given* I export a backup and import it in another browser, *then* my Pokémon is restored. *Given* official images are off, *then* the original fallback shows in its place and the choice is kept.
+- **SHL-F16** *Given* the BIBLIOTHECA with no entry open, *then* its connections are dimmed and say what they need; *when* I open Azumarill, *then* those that need a Pokémon come alive with its name, by keyboard and screen reader too, never by color alone; *when* I open Incineroar, *then* they name Incineroar.
+- **SHL-F17** *Given* the BIBLIOTHECA on Azumarill's entry, *when* I clear the hall, *then* it returns to its shelf and Azumarill's mark is still there. *Given* a battle begun, *when* I clear the COLOSSEUM, *then* I am asked first.
 - **X-15** *Given* the official-images setting is off, *when* I open any page, *then* every Pokémon image shows the original fallback and nothing breaks.
 
 **Testing approach:** end-to-end tests for navigation, search and settings; unit tests for the search ranking.
@@ -246,7 +298,7 @@ Live querying of external APIs from the browser (A4); data for spin-off games; a
 | ARC-F09 | **The ARMAMENTARIUM: items list and detail page** (D99, D100). The list opens on items available in the current game; "Show all" reveals every item, marking those not available in the current game; filters by category and name; view and filters are kept in the URL. A battle item's page shows its description, category, whether it is available in the current game, and the Mega form it unlocks or the Pokémon it works for, each linked. Any other item's page shows its description, category and icon. Berries are in the HERBARIUM (ARC-F17), not among the ARMAMENTARIUM's chapters (D111). | 1 |
 | ARC-F10 | **Type chart page.** Full 18×18 chart; pick one or two defending types to see what hits them. | 1 |
 | ARC-F11 | **"Add to team" button** on a Pokémon entry (D28). | 2 |
-| ARC-F12 | **VGC in the competitive section** (ARC-F14, D13, D83): current usage rank and percentage, best VGC record (DAT-F15) and common sets (CMP-F02), each with source and period. How the Pokémon is played is explained on its usage page in the ATHENAEUM: by Noctowl from Phase 6 (AIA-F10, D165); the link from the entry is open (Q106). | 3 |
+| ARC-F12 | **VGC in the competitive section** (ARC-F14, D13, D83): current usage rank and percentage, best VGC record (DAT-F15) and common sets (CMP-F02), each with source and period. How the Pokémon is played is explained on its usage page in the ATHENAEUM: by Noctowl from Phase 6 (AIA-F10, D165); the side menu's connection opens that page from any entry (X-17, D193). | 3 |
 | ARC-F13 | **Type tier** (D71): every entry shows the tier of its type combination (S to F) next to its types, with a short note that it is the site's own assessment, mixing competitive and general play. Each form shows the tier of its own types. | 1 |
 | ARC-F14 | **Competitive section** (D83): a section of its own in every entry, in three parts, in this order: **VGC** (ARC-F12, from Phase 3), **Doubles** (Smogon Doubles tier with its generation) and **Singles** (Champions and National Dex tiers); Doubles and Singles each end with the **best tier ever** and its generation, marked as that generation's final tier, or «Sin registro» (D164). Plain text, credited to Smogon; "—" when a value is missing; each form shows its own values. Until Phase 3 the section shows Doubles and Singles only. | 1 |
 | ARC-F15 | **The PANTHEON** (D108, D110): a book of four chapters (Legendary, Mythical, Ultra Beast, Paradox), Legendary split into Sub-legendary and Restricted; for each, its written text, its members and whether it is allowed in the current regulation. | 1 |
@@ -475,7 +527,7 @@ Team sharing by a PokéScientia link (needs M6; PokéPaste links cover sharing u
 | CMP-F16 | **Fundamentals pages** (D107): one page per concept, starting with speed control, Trick Room, Protect, Fake Out, Intimidate, redirection, spread moves, weather and terrain, type matchups, and team structure. Each has the written explanation (DAT-F18) and a live part from usage data, such as the most used Pokémon providing that role in the current regulation, each opening its entry. From Phase 6, the type matchups page opens the wall with the current regulation's Pokémon: «Practicar en el Aenigma» (QUZ-F20, D175, D189), and the speed control page opens Higher or Lower in Only Speed with the current regulation's Pokémon (QUZ-F15, D183). | 3 |
 | CMP-F17 | **Roles on usage pages** (D107): what each Pokémon does in doubles (speed control, Fake Out, Intimidate, redirection…), from the doubles categories (DAT-F11) and its common sets, each role linking to its fundamentals page. From Phase 6 the usage page also has Noctowl's explanation of how the Pokémon is played (AIA-F10, D165). | 3 |
 | CMP-F18 | **Glossary page** (D107): every term of the glossary (DAT-F17), searchable, each linking to its fundamentals page when there is one. | 3 |
-| CMP-F19 | **Spread optimizer** (D127): one Pokémon against a list of benchmarks (survive, KO, outspeed, move after under Trick Room), each with its opponent and field, added from any result ("Add as benchmark") or, with usage data, from a threat's common set; finds the smallest spread meeting all of them, and the nature unless fixed; leftover points to a chosen stat; each benchmark's exact result and every assumption shown; when not all can be met, what the best spread meets and what each missing one needs; one benchmark is the reverse calculation; "Apply to member" after confirmation. | 3 |
+| CMP-F19 | **Spread optimizer** (D127): one Pokémon against a list of benchmarks (survive, KO, outspeed, move after under Trick Room), each with its opponent and field, added from any result ("Add as benchmark") or, with usage data, from a threat's common set; finds the smallest spread meeting all of them, and the nature unless fixed; leftover points to a chosen stat; each benchmark's exact result and every assumption shown; when not all can be met, what the best spread meets and what each missing one needs; one benchmark is the reverse calculation; "Apply to member" after confirmation, or, for a Pokémon in no team, add it with its spread to the team and slot the trainer chooses (D193). | 3 |
 | CMP-F20 | **Copy result** (D129): every result copies as the community's standard result line, in English, as produced by `@smogon/calc`. | 3 |
 | CMP-F21 | **The opponent's team** (D130): six quick fields (keyboard only, either language), a pasted Showdown text or PokéPaste link, or any saved team, **the rival by default** (D148); every value not given comes from the most common set (or a plain default before usage data) and is labelled as assumed; revealed values corrected with one click; "Save as team". | 3 |
 | CMP-F22 | **The match board** (D130): the active team against the opponent's six; from Phase 4, "Play this match" opens a COLOSSEUM battle against that opponent (D138); for each pair the best attack each way with range and KO chance and who moves first, computed in the background in under a second; one click to the full calculation and back; one field bar for the whole board; an optional match state (current HP, stat changes) kept across reloads until cleared. Works on phones. | 3 |
@@ -569,7 +621,7 @@ Turns are resolved by Showdown's open-source battle engine (D74); Pokescientia b
 - Testing mode controls both sides and allows forced outcomes; real match mode (Phase 6) controls one side and never forces outcomes. A tested result is never presented as a real one.
 - **The code never chooses four** (D147): at team preview the trainer chooses both sides' four and leads.
 - Every turn can be read as text in the history; the animation is optional and has a reduced-motion version (X-06).
-- A battle lives in the page while it is open. Saving and sharing battles is not part of the first version.
+- A battle lasts while the site is open, and waits as it was left when the trainer visits another hall (D193). Saving and sharing battles is not part of the first version.
 - **The battle summary states facts, never a judgment** (D139): its key moments come from fixed rules over the history; why they happened is Incineroar's review in Phase 6 (AIA-F07). The keys of the battle (LAB-F19, D170) are facts too; how often that matchup happens is the ATHENAEUM's.
 - The rival and the turn advisor share one action scoring (LAB-F15, D77). Anything that simulates the rival must **not** assume it always plays the top-scored action; simulations include other reasonable choices.
 - Pokémon images come only from the chosen sources; all effects, fields and UI are original work.
@@ -692,7 +744,7 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). Links to the BIBLIOT
 | AIA-F07 | **Battle review by Incineroar** (D94). After a battle, Incineroar goes through the turn history (LAB-F11) and points out the two or three turns that decided it. The turns are found by code, where the estimated win chance (AIA-F03 step 3) swung most; Incineroar explains why. From the keys of the battle (LAB-F19) it also gives its reading of the matchup and recommendations to prepare, every fact checked by code, says what one battle can't show (luck, the choices made for the opponent), and offers to go further in the ATHENAEUM, where Noctowl weighs how often the matchup happens (D170; hand-offs: Q82). Recommendations only (D158). | 6 |
 | AIA-F08 | **Delphox hosts the games** (D94, D143). It words the riddles (QUZ-F04) and the rules and hints of every game (QUZ-F03), hosts the Grand Quiz (QUZ-F08) and its lifelines, accepts answers written in the player's own words and keeps the score; it may word the reading (QUZ-F11), never changing its result. The correct answer always comes from the data. | 6 |
 | AIA-F09 | **Matchup briefing by Noctowl** (D159). In the ATHENAEUM, from the matchup summary (CMP-F27) and the match board: possible leads on each side, what has to be protected, each side's win condition and the dangerous turns, each point opening its calculation in ABACUS (AIA-F02). Options with their reasons, never which four to bring (D158); it states what it assumes (assumed values; four of six brought). Battles already played against that opponent in the COLOSSEUM are optional extra evidence. Written for the rival when it is made rival, kept with it, marked out of date when either team changes and rewritten when next opened; for any other opponent on request («Informe de Noctowl» on the board). Any point can be copied into the team's matchup notes or game plan (STR-F29, D126) once the trainer confirms. | 6 |
-| AIA-F10 | **How a Pokémon is played, by Noctowl** (D165). On each Pokémon's usage page in the ATHENAEUM (and reached from its BIBLIOTHECA entry, Q106), Noctowl explains how it is played from its most common set: code gives the most common ability, item and moves with their percentages (CMP-F02) and each one's effect text; Noctowl explains how they work together, never relying on its own memory for mechanics or numbers (D76). The set is labelled as assembled from the statistics; where usage is split, Noctowl sets out the options. A Pokémon not used in the current regulation: Noctowl says so and may explain from its facts why no plan stands out, never inventing one. | 6 |
+| AIA-F10 | **How a Pokémon is played, by Noctowl** (D165). On each Pokémon's usage page in the ATHENAEUM (and reached from its BIBLIOTHECA entry, D193), Noctowl explains how it is played from its most common set: code gives the most common ability, item and moves with their percentages (CMP-F02) and each one's effect text; Noctowl explains how they work together, never relying on its own memory for mechanics or numbers (D76). The set is labelled as assembled from the statistics; where usage is split, Noctowl sets out the options. A Pokémon not used in the current regulation: Noctowl says so and may explain from its facts why no plan stands out, never inventing one. | 6 |
 | AIA-F11 | **Metagross's reading of the benchmarks** (D168). In ABACUS, from the cost and the opponent facts (CMP-F28), Metagross gives its general view of which benchmarks seem worth their cost for this Pokémon and the loaded team, with recommendations and their reasons, and says what it cannot see (how common each opponent is); it then offers to go further in the ATHENAEUM, where Noctowl has the metagame view (how the conversation passes on: Q82). Recommendations only: no benchmark is dropped and the spread changes only after confirmation (D127, D158). | 6 |
 | AIA-F12 | **The call to Mew** (D173). Mew's lifeline in the Grand Quiz becomes a call: Delphox's fire opens a short chat with Mew with a timer of about one minute; the trainer types what they like and Mew answers in its voice. Code gives Mew the current question's correct answer and its record or curiosity; Mew never contradicts them and answers anything else from the BIBLIOTHECA's data or declines. The only place a presenter speaks outside its hall. | 6 |
 | AIA-F13 | **Partners proposed by Falinks** (D176). In LEGIO, for a team with one to five members, Falinks reads the facts of «Sugerir equipo» (STR-F38) and the trainer's formation if there is one (STR-F30), and sets out two or three directions the team could take (for example Tailwind or Trick Room), each with its reason, what the open slots would need, and one or two partners for the next slot. The trainer accepts or rejects each partner one by one; after each, Falinks looks again. He explains how the Pokémon work together beyond types and roles, every claim checked by code (AIA-F02), says when there is no usage data, and points to the ATHENAEUM for how common something is (D170). Never a finished six, and no member already chosen is changed (that is AIA-F05). | 6 |

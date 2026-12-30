@@ -114,6 +114,10 @@ when they choose. Small throwaway experiments outside the repository are welcome
   ATHENAEUM's. From Phase 6 Metagross recommends which benchmarks seem worth their cost (AIA-F11), never decides.
 - Theme switch (D113): Solrock (Día) or Lunatone (Noche) as pixel sprites for the current theme, through the image
   service with a plain sun and moon fallback. Solgaleo and Lunala preferred if a readable way is found (P5).
+- Moving between halls (D193, from Phase 2): a **connection** (side menu, fixed list per hall in the modules document)
+  comes alive when the one thing it needs is selected, and carries it; a **manual switch** (hall names on top) carries
+  nothing. Every hall keeps what it had while the site is open, until something new replaces it: only what arrives is
+  replaced, and the hall asks first if work would be lost. A clear button starts a hall afresh, never touching saved data.
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup
   (Phase 2), Account (Phase 5). Importing a backup replaces what the file holds, never merges, after a confirmation
   that counts it and offers to download the current data first (D155). Utility pages (Settings, About, not-found)
@@ -129,7 +133,7 @@ when they choose. Small throwaway experiments outside the repository are welcome
   VGC format, common sets; Phase 3), then Smogon Doubles and singles tiers (Phase 1), each with the best tier ever
   reached and its generation (D164). No hand-made Pokémon ranking, and no tier pools or formats of our own (P10).
   How a Pokémon is played (D165, Phase 6): Noctowl explains it on its ATHENAEUM usage page from the most common
-  set, labelled as assembled; code gives the facts; no hand-written analyses. Link from the entry open (Q106).
+  set, labelled as assembled; code gives the facts; no hand-written analyses. Opened from any entry (D193).
 - Persistence (D3, D4): local-first in the browser; accounts and sync later via the Go backend.
 - Architecture (D45–D54): `pipeline/` (own package; manual files in `pipeline/manual/`) writes committed JSON
   to `frontend/public/data/`. Every page prerendered (`outputMode: static`), Spanish source under `/es/`, English

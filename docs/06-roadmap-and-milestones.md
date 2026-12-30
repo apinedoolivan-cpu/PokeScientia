@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.74 — approved 2026-12-30** · Owner: @Alex
+**Version 1.75 — approved 2026-12-31** · Owner: @Alex
 
 ## Document status
 
-Version 1.74, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.75, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -45,7 +45,7 @@ A milestone is done when all of these hold:
 | --- | --- | --- | --- | --- | --- |
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 61–92 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
-| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library | 16 | 99–153 h | `v0.3.0` |
+| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library; moving between halls | 17 | 107–165 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 16 | 141–218 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing and the animated stage | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
@@ -299,6 +299,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M2.7 — Speed and doubles essentials
 - [ ] M2.7b — Competitive filters
 - [ ] M2.8 — From the Pokédex to the legion
+- [ ] M2.8b — Moving between halls
 - [ ] M2.9 — The active team
 - [ ] M2.10 — PokéPaste and the team sheet
 - [ ] M2.11 — Two books open
@@ -361,6 +362,13 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - "Añadir a una legión" on entries (ARC-F11, STR-F12, D28).
 
 **Done when:** STR-F12 acceptance criterion passes.
+
+### M2.8b — Moving between halls · ~8–12 h
+
+- The list of connections and `ConnectionsService` in `core/`; `ps-connections` in the shell with the connections between the BIBLIOTHECA and LEGIO (X-17, SHL-F16, D193); halls that keep their state; the question before losing work; «Limpiar la sala» (SHL-F17).
+- **Design review:** the side menu beside the open book and LEGIO's editor, and on a phone.
+
+**Done when:** X-17's first criterion and those of SHL-F16 and SHL-F17 that need only these two halls pass, in both languages and with the keyboard. Later halls add their own connections in the milestones that build them.
 
 ### M2.9 — The active team · ~7–10 h
 
@@ -554,6 +562,7 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D190 | Rules, the hint and the Madrid-time day are shared parts built with the first games and reused by the rest; each game's milestone adds its own rules text and hint. The regional forms' colours (D182's row) are no longer needed. |
 | D191 | PokéConexión's milestone includes preparing its boards in the pipeline; the difficulty steps of the wall and Higher or Lower are tuned when played. |
 | D192 | Opening a Pokémon's entry when a game ends is a shared part, built with the first game that shows Pokémon and reused by the rest. |
+| D193 | Moving between halls is built in M2.8b (about 8–12 h), as soon as there are two halls to connect; each later hall adds its connections as it is built. Taking a spread to a team the Pokémon isn't in joins M3.2b (about 1–2 h more); the connections that open usage pages wait for M3.4. |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

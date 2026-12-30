@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2026-12-31 · Moving between halls (D193)
+
+- **Done:**
+  - Checked that `main` is at `07c1f26` (D192) and built from it.
+  - Recovered everything the docs and the hall relationship explorer say about the links between halls: decided one by one, with no common rule.
+  - Decided D193: connections carry what is selected, manual switches carry nothing, every hall keeps what it had while the site is open, and a clear button starts afresh. The full list of connections is in the modules document, with five new ones and two widened. Closes Q106.
+  - Docs updated: vision v1.96, modules v1.82, architecture v1.53, design v1.73, roadmap v1.75 (new M2.8b), decision map, CLAUDE.md. The explorer, outside the repository, updated.
+- **Open:** Q82: how presenters use the connections and hand a conversation on. The clear button's wording. Q108. Q100 (offensive gaps). Q107 (team sources) before M1.14b. The names review.
+- **Next:** how presenters interact with the connections, or the names review.
+
+---
+
 ## 2026-12-30 · AENIGMA's connections with the other halls (D192)
 
 - **Done:**

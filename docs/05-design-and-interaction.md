@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.72 — approved 2026-12-30** · Owner: @Alex
+**Version 1.73 — approved 2026-12-31** · Owner: @Alex
 
 ## Document status
 
-Version 1.72, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.73, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -91,6 +91,7 @@ The texts are drafts, written in full when it is built. The tablet is only shown
 - **Phone:** the menu collapses into a "Salas" button that opens a full-screen list of halls, each with its inscription and one-line description.
 - **Utility pages stay plain (D112):** Settings, About and the not-found page use the academy's fonts, colors and ornament band, but no Latin inscription, no presenter and no lore. Settings is a simple page of sections (Preferences, Your data, and later Account), with plain labels. **«Tu Pokémon» / "Your Pokémon" (D160)** sits in Preferences: the chosen portrait large, a search box for the Pokémon, then a row of forms, a shiny toggle and a strip of the expressions the set has for it; nothing else themed. Once AENIGMA is open, one plain line links to Delphox's reading.
 - **Within a hall:** the hall header shows the presenter, the inscription and a short introduction. A breadcrumb in small capitals (BIBLIOTHECA · HISTORIA NATURALIS · LIBER I) shows depth.
+- **Between halls (D193, from the owner's sketch):** the top bar's hall names are the manual switch. On the right of the hall's content, a narrow **side menu** lists its connections, each with the destination's name and one line. A live one takes the text color and names what it carries; one that isn't is dimmed, still readable, with what it needs in words. When one comes alive it changes with a short fade, once, or at once with reduced motion. «Limpiar la sala» sits among the hall controls on the right of the hall header. On phones the menu folds into one button showing how many connections are alive. Its width beside wide content (the open book, ABACUS's three columns) is judged on real pages in M2.8b.
 
 ## 4. Color
 
@@ -486,6 +487,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | `ps-book`, `ps-book-page`, `ps-thumb-index` | The codex and its navigation |
 | `ps-card` | Surfaces such as team slots and panels |
 | `ps-team-strip` | The active team (X-12): six small sprites with the team name, a switch and an import action; compact on phones. Placed by the shell in the halls that use teams; exact placement decided when built (M2.9) |
+| `ps-connections` | A hall's side menu of connections, live or dimmed with what each needs; one button on phones (SHL-F16, D193) |
 | `ps-team-sheet` | The read-only team sheet (STR-F24): one card per member with image, types, item, ability, nature, spread, stats and moves, under the team name, author and notes; columns on wide screens, a print style without navigation. Built in M2.10 |
 | `ps-notice` | Rule warnings and information (non-blocking, D27) |
 | `ps-tabs`, `ps-dialog`, `ps-menu` | CDK-based tabs, dialogs, menus |
@@ -682,6 +684,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D190 | «Cómo se juega» and one «Pista» in every game, «Siguiente reto» after each daily; no mode chosen in dailies; no colour clue in Deduction (section 9). |
 | D191 | Pokédex Memory opens on the collection of boxes, one box per game; PokéConexión's rules say that the four groups use all sixteen Pokémon (section 9). |
 | D192 | Once a game ends, every Pokémon on the screen links to its entry, with one line saying so (section 9). |
+| D193 | Side menu of connections on the right of each hall, live or dimmed with what they need; hall names in the top bar as the manual switch; «Limpiar la sala» in the hall header (sections 3, 10). |
 
 ### Proposals awaiting approval
 

@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.52 — approved 2026-12-29** · Owner: @Alex
+**Version 1.53 — approved 2026-12-31** · Owner: @Alex
 
 ## Document status
 
-Version 1.52, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.53, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -109,6 +109,8 @@ These rules are enforced by ESLint import restrictions, so a violation fails CI.
 - **The active team** (X-12, D68) is shared state: an `ActiveTeamService` in `core/` holds the selected team as a signal, reading it through `TeamRepository`. Every hall reads it from there, never from `halls/teams/`, so the layer rules hold. The strip that shows it is a `ui/` component placed by `shell/`.
 - **PokéPaste** (D95): a `PasteService` in `core/` reads `https://pokepast.es/<id>/json` (text, title, author and notes; the site allows reading from any website) and hands the text to the Showdown parser in `domain/`. Export (STR-F26) submits PokéPaste's public form (`/create`: `paste`, `title`, `author`, `notes`) in a new tab, so no cross-site request is needed. Nothing else in the app talks to PokéPaste.
 - **Opening a calculation from another hall** (STR-F22) navigates to `/calculator` with query parameters naming the team, the member and the side (for example `?team=…&attacker=2`); ABACUS reads them and loads the values from `core/`.
+- **Moving between halls** (X-17, D193). The connections are **one typed list** in `core/` (from, to, what it needs, its label), matching the modules document. Each hall publishes what is selected as a signal in a `ConnectionsService` in `core/`; the live connections are computed from it, and `shell/` passes them to the menu in `ui/`, so no hall imports another. Following one navigates with query parameters, as in STR-F22: only IDs travel, and the destination loads the rest from `core/`.
+- **Halls keep their state** (D193): each hall's state service lives as long as the site is open, not as long as its page, and the top bar's hall names link to that hall's last address. It is kept in memory only, so a reload, which a language change also is (one build per language), loses it. Before applying what arrives, or clearing, the hall's service says whether work would be lost, and only then is the trainer asked. The COLOSSEUM's battle is kept as the engine's saved state (Q75).
 - Every hall is **lazy-loaded**: visiting the Pokédex never downloads the COLOSSEUM.
 - Pages read route parameters as English IDs (D17, D37) and ask `core/` data services for data.
 
@@ -535,6 +537,7 @@ Approved in review on 2026-11-04.
 | — | D189 | The detective and the wall on one engine over the type chart: a pure, tested function that picks clues until exactly one of the 171 typings fits, and another that ranks a round's options by D189's rule and rejects ties. |
 | — | D190 | The daily's date is computed in the `Europe/Madrid` time zone (`Intl.DateTimeFormat`), never the device's own, by one pure, tested function every daily uses, summer time included; each game gives its rules text and a pure function for its hint to a shared component. |
 | — | D191 | PokéConexión's generator (D184's row) runs in the pipeline, with the same pure, tested functions, and the browser only reads the prepared boards; the steps of the wall and Higher or Lower are plain tables of settings, easy to tune. |
+| — | D193 | Connections as one typed list and a `ConnectionsService` in `core/`; what is selected published as a signal; hall state services that outlive their pages, in memory only (section 3) |
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
 | — | D155, D156 | Backup import as a parse-validate-then-replace step in `core/`, one transaction, older formats migrated, sample files per version in the tests; the regulation file gains its end date, compared with today's date in the browser (never at build time); a scheduled GitHub Actions workflow for the weekly regulation check |
