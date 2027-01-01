@@ -1,10 +1,10 @@
 # Pokescientia — Data Strategy
 
-**Version 1.39 — approved 2026-12-29** · Owner: @Alex
+**Version 1.40 — approved 2027-01-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.39, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
+Version 1.40, approved. Defines where every piece of data comes from, under which license, how it is kept current, and the risks. Research done on 2026-11-04; source versions checked that day are listed in [Sources](#sources).
 
 - Decisions (`D#`) and requirements (`R#`) live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md); feature IDs (`DAT-F05`…) in [`02-functional-modules.md`](02-functional-modules.md).
 - Proposals DS-1 to DS-9 were reviewed and approved on 2026-11-04 (some revised). Section 14 maps each one to its decision (`D35`–`D44`).
@@ -19,6 +19,7 @@ Version 1.39, approved. Defines where every piece of data comes from, under whic
 - Version 1.16 adds the learning path's beginner texts (D131) to the fundamentals texts, the formation pages' written part (D132) to the formation definitions, and past regulations (D133) as a use of the usage history.
 - Version 1.17 adds the CIRCUS's watched marks (D135) to browser storage, and the upcoming events and their check dates, from the official calendar only (D136), to the tournaments file.
 - Version 1.18 adds the curiosities and the Grand Quiz's questions written on them (DAT-F22, D144, D173) to our own texts, and AENIGMA's scores, streaks and daily progress (D143, D145) to browser storage.
+- Version 1.40 adds Mew's rarest facts (DAT-F29, D196), in section 20.
 - Version 1.39 adds PokéConexión's prepared boards (DAT-F28, D191), in section 20.
 - Version 1.38 drops colour from AENIGMA's games and with it the regional forms' hand-written colours (D190), in section 20.
 - Version 1.37 adds how the riddles' entries are cleaned and compared (DAT-F26, D187), in section 20.
@@ -398,6 +399,8 @@ The users' avatars come from **PMDCollab's SpriteCollab repository** on GitHub, 
 **Comparing and cleaning the entries (D187).** The pipeline compares the entries by their less common words, separately in each language, and keeps for each entry the closest Pokémon, so the browser never needs all the texts. PokéAPI stores entries by species, not by form: the regional forms have none of their own, and some entries of *Legends: Arceus* describe the Hisuian form (Typhlosion's, for one), so that game's entries are left out for the species with a Hisuian form. Entries too easy or too vague are excluded by hand, in `pipeline/manual/`.
 
 **PokéConexión's boards (D191)** are prepared by the pipeline, not in the browser: about one random board in 130 passes every rule. The check for hidden groups uses the whole catalogue and the nine generations. New Pokémon or a changed catalogue mean preparing them again, which the pipeline does by itself.
+
+**Mew's rarest facts (DAT-F29, D196)** need no new source: the pipeline counts how many evolution families share each ability, type combination, way of evolving and move, finds the extremes of stats, height and weight, and keeps each Pokémon's rarest few. The Pokédex entries (DAT-F26) are not used for them: they are read only by the riddles (D179); whether Mew may read one aloud is open (Q110). Design and historical curiosities have no source either, beyond what the owner writes in the book of curiosities (DAT-F22, Phase 6).
 
 **Silhouettes and regional forms (D182).** Who's That Pokémon? needs no new images: the official artwork (section 7) has a transparent background, checked on 2026-12-25 for the 1,025 Pokémon and the 57 regional forms, and `raw.githubusercontent.com` lets a page read the pixels (`access-control-allow-origin: *`), which the growing window needs to find the edge. PokéAPI gives regional forms their own types, height, weight and generation but not their own colour (`color_id` belongs to the species: Alolan Vulpix would be brown), so colour was dropped from every game (D190) and nothing is written by hand for them. PokéAPI also lacks the Spanish names of 20 of the 57 (Hisui's and Paldea's); the pipeline builds them by rule, with a hand-written label only for Paldea's three Tauros. Their Pokédex entries are not collected: they stay out of the riddles.
 

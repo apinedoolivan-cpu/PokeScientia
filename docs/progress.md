@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2027-01-02 · What each presenter's options say (D196)
+
+- **Done:**
+  - Checked that `main` is at `1170f9c` (D195), identical to the files sent, and built from it.
+  - Went through the owner's review of every option and decided D196: nothing the screen already makes obvious; five questions, one per discipline; Mew by rarity, Falinks by what the team would lose, Metagross only the assumptions that matter; Noctowl's usage question and Rillaboom's next tournament replaced.
+  - Opened Q110: the Pokédex entries proposed in the chat as Mew's fallback are kept for the riddles by D179, so D196 uses data facts only.
+  - Docs updated: vision v1.99, modules v1.85 (DAT-F29), data strategy v1.40, architecture v1.56, design v1.76, roadmap v1.78 (new M2.8d, about 4–7 h; Phase 3, about 3–5 h more), decision map, CLAUDE.md.
+- **Open:** Q110 (M2.8d). Q82 and Q103, Phase 6. Q108. Q100. Q107 before M1.14b. The names review.
+- **Next:** the names review, or more on the presenters.
+
+---
+
 ## 2027-01-01 · Talking to a presenter (D195)
 
 - **Done:**

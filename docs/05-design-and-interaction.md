@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.75 — approved 2027-01-01** · Owner: @Alex
+**Version 1.76 — approved 2027-01-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.75, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.76, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -206,6 +206,8 @@ The same frame in every hall: the presenter stands **under a Roman arch**, on a 
 ### Cast (D84)
 
 Four rules (D82, D84, D91, D94): a presenter's **lore or a clear symbol must tell what its hall does**, so it is believable as that hall's teacher; it has **a clear personality that matches that function**; that personality is **vivid and its own**, so that in Phase 6 talking to the assistant feels like talking to that presenter; and it has **a responsibility only when it does a real job** that passes the three tests below. Presenters are shown alive, in original color. The personality sets the tone of its introductions and, in Phase 6, of its assistant voice; it never changes facts or numbers (D76). Each voice is an original academy role, not an imitation of the Pokémon's official personality (Q82). Any presenter may be swapped before its hall is built.
+
+**Five disciplines, one Pokémon (D196).** Five presenters can speak about the same Pokémon, and each asks a different question: Mew **discovers** what makes it interesting, Noctowl **understands** how it is used, Falinks **applies** it to the trainer's team, Metagross **measures** it and Incineroar **tests** it. Mew is never a strategist, Noctowl doesn't judge a team, and Falinks is not an encyclopedia. Whatever a presenter says, before the AI or with it, tells the trainer something the screen doesn't already make obvious.
 
 **Presenters are not meant to be Roman** (D105): no Pokémon is. Each fits through its lore, personality and role in the hall; a Roman link (Arcanine's *cave canem*, Braviary's *aquila*, Rillaboom's *praeco*) is a bonus, never a requirement.
 
@@ -696,6 +698,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D193 | Side menu of connections on the right of each hall, live or dimmed with what they need; hall names in the top bar as the manual switch; «Limpiar la sala» in the hall header (sections 3, 10). |
 | D194 | The presenter receives what a connection brings, in one or two sentences (section 7); in the conversation box since D195. |
 | D195 | Talking to a presenter: the conversation box at the bottom of the hall, which dims only while the options or the whole conversation are open (section 7). |
+| D196 | What each presenter's options say: never what the screen already makes obvious; five questions, one per discipline (section 7). |
 
 ### Proposals awaiting approval
 

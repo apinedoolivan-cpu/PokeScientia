@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.84 — approved 2027-01-01** · Owner: @Alex
+**Version 1.85 — approved 2027-01-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.84, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.85, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -133,27 +133,38 @@ Each hall has a fixed list of connections in its side menu (SHL-F16). A connecti
 
 Arcanine receives no connection, since none leads to the ATRIUM. Braviary's part is left to the FORUM's specification (Phase 7).
 
-**What can be asked of each presenter before the AI (SHL-F19, D195).** Besides «¿Qué puedo hacer aquí?» / "What can I do here?" in every hall, and «¿Adónde puedo llevar esto?» / "Where can I take this?" in those with a connections menu. A first version: what each option does, its wording and the subtitles are refined when each hall is built.
+**What can be asked of each presenter before the AI (SHL-F19, D195, D196).** Every answer says something the screen doesn't already make obvious. Besides «¿Qué puedo hacer aquí?» / "What can I do here?" in every hall, and «¿Adónde puedo llevar esto?» / "Where can I take this?" in those with a connections menu. A first version: what each option does, its wording and the subtitles are refined when each hall is built.
 
 | Presenter | Subtitle | Own options | Answered with | Phase |
 | --- | --- | --- | --- | --- |
 | Arcanine (ATRIUM) | «Guardián de la casa» | «¿Adónde debería ir?» | The trainer picks what they need; the door that covers it | 2 |
 | | | «Háblame de los demás» | A line about each presenter whose hall is open, ending at its door | 2 |
-| Mew (BIBLIOTHECA) | «Naturalista de la academia» | «¿Qué tiene de especial Azumarill?» | One notable fact from the open entry, by fixed rules | 2 |
-| | | «Sorpréndeme» | Opens a random Pokémon's entry | 2 |
+| Mew (BIBLIOTHECA) | «Naturalista de la academia» | «¿Qué tiene de especial Azumarill?» | Its rarest fact (DAT-F29); asked again, the next one | 2 |
+| | | «Sorpréndeme» | Opens a random Pokémon's entry and tells its rarest fact | 2 |
 | Falinks (LEGIO) | «Instructores de la legión» | «¿Cómo veis a mi equipo?» | The main facts from the team's analyses (STR-F08 to STR-F11), with no fixes (AIA-F05) | 2 |
-| | | «¿Qué aporta Azumarill?» | What the selected member covers and where it is weak | 2 |
+| | | «¿Qué aporta Azumarill?» | What the team would lose without the selected member | 2 |
 | Metagross (ABACUS) | «Maestro del cálculo» | «Explícame este resultado» | The result in plain words | 3 |
-| | | «¿Qué das por supuesto?» | Every assumed value | 3 |
+| | | «¿Qué das por supuesto?» | Only the assumptions that would change the result | 3 |
 | Noctowl (ATHENAEUM) | «Estratega nocturno» | «Soy nuevo, ¿por dónde empiezo?» | Opens the learning path (CMP-F23) | 3 |
-| | | «¿Cuánto se usa Azumarill?» | Its usage and usual teammates (CMP-F02) | 3 |
-| Rillaboom (CIRCUS) | «Heraldo de los juegos» | «¿Cuál es el próximo torneo?» | The next event in the season calendar (CIR-F09) | 3 |
-| | | «¿Qué final me falta por ver?» | An unwatched World Championship final (CIR-F08, CIR-F10), never its result (D134) | 3 |
-| Incineroar (COLOSSEUM) | «Entrenador de la arena» | During a battle: «¿Quién es más rápido?» | The speed order at that moment; advice on the turn stays in the turn advisor (AIA-F03) | 4 |
-| | | After it: «¿Qué decidió la batalla?» | The keys of the battle (LAB-F19) | 4 |
+| | | «¿Qué papel tiene Azumarill?» | Its roles (CMP-F17), common set, teammates and usage (CMP-F02), joined | 3 |
+| Rillaboom (CIRCUS) | «Heraldo de los juegos» | «¿Qué torneo debería seguir?» | The live or next event (CIR-F09) and why it is worth following | 3 |
+| | | «¿Qué final me falta por ver?» | The most recent unwatched World Championship final (CIR-F08, CIR-F10), never its result (D134) | 3 |
+| Incineroar (COLOSSEUM) | «Entrenador de la arena» | During a battle: «¿Quién es más rápido?» | The order in the real state of the battle; advice on the turn stays in the turn advisor (AIA-F03) | 4 |
+| | | After it: «¿Qué decidió la batalla?» | The keys of the battle (LAB-F19) joined with the key moments they took part in (LAB-F18) | 4 |
 | Delphox (AENIGMA) | «Oráculo de las llamas» | «Explícame las reglas» | The game's rules (QUZ-F03) | 6 |
 | | | «Dame una pista» | The game's one hint, never in hard mode (QUZ-F03) | 6 |
 | Braviary (FORUM) | «Guardián de la plaza» | Left to the FORUM's specification | — | 7 |
+
+**Five questions about the same Pokémon (D196).** Each discipline keeps to its own: Mew **discovers** (what it is, what makes it interesting), Noctowl **understands** (how it is used competitively), Falinks **applies** (what it gives this team), Metagross **measures** (the numbers), Incineroar **tests** (how it goes in a battle).
+
+**How the answers are found (D196)**
+
+- **Mew's rarest fact:** the fewer Pokémon share it, the more special it is. Nothing competitive, except the laurel (ARC-F22).
+- **Falinks, without the member:** the team's analyses (STR-F08 to STR-F11) run again without it, and what gets worse is what it brings: the only immunity to a type, the only Fake Out, the fastest member. When nothing is lost, he says another member already covers it, as a fact and not as advice. From Phase 3, also the threats (STR-F21) only it handles.
+- **Metagross's assumptions:** anything the trainer didn't set (item, ability, spread, nature). Each is replaced, one at a time, by the next most used values; it is named only if the KO chance crosses a line (a sure knockout, a possible one, none) or the one who moves first changes. The option isn't shown when nothing is assumed.
+- **Noctowl's role:** VGC only, in the regulation chosen in the selector (CMP-F25). With no usage data, he says so (D165).
+- **Rillaboom's reason:** it is live now, it is the World Championships, or it is played in the current regulation, so its teams are ones the trainer may face. With no live or upcoming event the option isn't shown; nor is the one about finals when all are watched.
+- **Incineroar's order:** before the moves are chosen, the Speed order with every modifier in play (stat changes, Tailwind, Trick Room, items, abilities, paralysis), ties said as ties, and who has priority moves; once they are chosen, the expected order of the turn.
 
 **Acceptance criteria (cross-cutting)**
 
@@ -236,6 +247,7 @@ Hosts every hall and the connections between them (X-17, SHL-F16). Global search
 - **SHL-F17** *Given* the BIBLIOTHECA on Azumarill's entry, *when* I clear the hall, *then* it returns to its shelf and Azumarill's mark is still there. *Given* a battle begun, *when* I clear the COLOSSEUM, *then* I am asked first.
 - **SHL-F18** *Given* an active team with an open weakness to Dragon, *when* I bring Azumarill from the BIBLIOTHECA, *then* Falinks says that Mew sent me with it and that it is immune to Dragon, and the team's analysis shows the same; *given* a Pokémon with nothing that stands out, *then* he only confirms it has arrived. *When* I go to LEGIO by the top bar, *then* he says nothing. *Given* the remarks are off in Settings, *then* the connection works the same, in silence.
 - **SHL-F19** *Given* LEGIO with Azumarill selected, *when* I click Falinks, *then* the box opens, the hall dims and the options name Azumarill; *when* I choose one, *then* the answer appears, the options fold and the hall is lit. *Given* the options open, *when* I click Garchomp in the hall, *then* Garchomp is selected with that one click, the hall is lit, and the options name Garchomp when I open them again. *Given* no team, *then* «¿Cómo veis a mi equipo?» isn't shown. *When* I go to another hall by the top bar, *then* no box opens by itself.
+- **SHL-F19** (D196) *Given* any Pokémon's entry, *when* I ask Mew what is special about it, *then* I get a true fact, and a different one if I ask again while there are more. *Given* a team where only Azumarill is immune to Dragon, *when* I ask Falinks what it brings, *then* he names that immunity. *Given* (Phase 3) an opponent with an assumed item and spread, *when* I ask Metagross what he assumes, *then* he names only those whose alternatives change the result, and choosing that value in the calculator gives the result he said.
 - **X-15** *Given* the official-images setting is off, *when* I open any page, *then* every Pokémon image shows the original fallback and nothing breaks.
 
 **Testing approach:** end-to-end tests for navigation, search and settings; unit tests for the search ranking.
@@ -282,6 +294,7 @@ User accounts in the header (M6, from Phase 5 their section lives in Settings), 
 | DAT-F26 | **Pokédex entries** (D179, D187): for every Pokémon, the distinct Pokédex entries of the games in Spanish and English, with its own name and its evolution family's names marked so they can be hidden; without the entries of a hand-written list of excluded ones; and, for each entry, the Pokémon whose entries share most words with it, computed by the pipeline for the list of eight. Only for the riddles (QUZ-F04). | 6 |
 | DAT-F27 | **Regional forms for the games** (D182): the 57 regional forms with their full names in both languages, types, height, weight, abilities, generation and evolution stage from the sources (D190: no colour). Spanish names missing in PokéAPI are built by rule («Growlithe de Hisui»); only Paldea's three Tauros have a hand-written label. | 6 |
 | DAT-F28 | **PokéConexión's catalogue of groups** (D184): each kind of group with its tier (hand-written), its name in both languages and its members: computed from the data where possible (types, regional forms, ×4 weaknesses, how a Pokémon evolves, gender, abilities, weight) and hand-written for famous sets the data doesn't name (the Tapus, starters, fossils…), in `pipeline/manual/`. It also prepares the boards (D191): a few thousand that pass every rule of QUZ-F18, stored as lists of Pokémon and groups; the daily takes one by date, Unlimited one at random. The pipeline stops on a group with fewer than four members or a name missing in either language. | 6 |
+| DAT-F29 | **Rarest facts** (D196): for every Pokémon and form, its few rarest facts in order, prepared by the pipeline from data already collected: abilities, type combinations, ways of evolving and moves that few others have, and extremes of base stats, height and weight, among all Pokémon or, failing that, within its type or generation, so that none is left without one. Shared traits are counted by evolution family, so a pre-evolution doesn't make one less rare. Each fact is a kind and its values, never a sentence. | 2 |
 
 ### Rules
 
