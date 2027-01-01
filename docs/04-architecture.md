@@ -1,10 +1,10 @@
 # Pokescientia — Technical Architecture
 
-**Version 1.53 — approved 2026-12-31** · Owner: @Alex
+**Version 1.54 — approved 2027-01-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.53, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
+Version 1.54, approved. Describes **how** Pokescientia is built: structure, layers, rules and tools. It covers Phases 0–2 in detail and only reserves space for later phases. Versions were checked on 2026-11-04 ([Sources](#sources)).
 
 - Decisions (`D#`), requirements (`R#`) and features (`ARC-F03`…) are defined in docs 01–03.
 - Decisions A1–A12 from the review are recorded as **D45–D56** (section 16). Three.js is recorded as a Phase 4 exploration option (Q63).
@@ -538,6 +538,7 @@ Approved in review on 2026-11-04.
 | — | D190 | The daily's date is computed in the `Europe/Madrid` time zone (`Intl.DateTimeFormat`), never the device's own, by one pure, tested function every daily uses, summer time included; each game gives its rules text and a pure function for its hint to a shared component. |
 | — | D191 | PokéConexión's generator (D184's row) runs in the pipeline, with the same pure, tested functions, and the browser only reads the prepared boards; the steps of the wall and Higher or Lower are plain tables of settings, easy to tune. |
 | — | D193 | Connections as one typed list and a `ConnectionsService` in `core/`; what is selected published as a signal; hall state services that outlive their pages, in memory only (section 3) |
+| — | D194 | Each hall's arrival remark is chosen by a pure, tested function in `domain/` from the data already loaded, which returns a text's key and its values, never a sentence; the texts go through the normal translations; the hall of origin travels with the connection |
 | — | D151, D152 | The previous team's ID kept beside the active team's in preferences, held by `ActiveTeamService` (cleared when that team is deleted; never the rival); tags on team records with a multi-entry index in schema version 1, renames in one transaction; library filters, search and sort as query parameters |
 | — | D154 | The damage wrappers in `domain/` own the lookup: Champions mode first, generation 9 only for what is missing, and a list of filled entries returned with every result so the page can label it; no format-specific code paths. The `@pkmn/sim` wrapper follows the same rule if the spike (Q75) confirms it |
 | — | D155, D156 | Backup import as a parse-validate-then-replace step in `core/`, one transaction, older formats migrated, sample files per version in the tests; the regulation file gains its end date, compared with today's date in the browser (never at build time); a scheduled GitHub Actions workflow for the weekly regulation check |

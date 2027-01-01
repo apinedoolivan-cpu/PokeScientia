@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.73 — approved 2026-12-31** · Owner: @Alex
+**Version 1.74 — approved 2027-01-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.73, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.74, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -191,6 +191,7 @@ The same frame in every hall: the presenter stands **under a Roman arch**, on a 
 ### Behavior
 
 - **Phase 0–2 (D14):** the presenter appears in the hall header with a short introduction (one or two sentences). The introduction can be dismissed and stays dismissed.
+- **From Phase 2 (D194):** the presenter **receives what a connection brings**, in one or two sentences beside it in the hall header, where the introduction goes. It names who sent the trainer and points out one thing; the values it mentions are the ones on screen. It appears with a short fade, never covers or moves the content, is announced politely to screen readers, and goes when the trainer closes it or something new arrives. The voice is the presenter's (table below), the facts are the hall's. No remark after a manual switch.
 - **Later:** an optional **companion** mode (a small portrait in a corner offering tips, which can be hidden) may be added. Not in the MVP.
 - **Phase 6 (D82, D158):** each presenter becomes the AI assistant's voice in its hall, the project's distinguishing feature, as the hall's *genius loci*, and can hand a question to another presenter. All presenters are peers. The companion mode is a natural way to reach it; details are open (Q82).
 - **The user's portrait (D160):** the user's Pokémon Mystery Dungeon portrait stands beside their own messages when they talk to a presenter (Phase 6), and beside their posts in the FORUM (Phase 7). The idea of the presenters speaking through their own PMD portraits, in a chat in PMD's dialogue style with expressions that fit what they say, is liked by the owner and open until a real execution is seen (Q103).
@@ -685,6 +686,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D191 | Pokédex Memory opens on the collection of boxes, one box per game; PokéConexión's rules say that the four groups use all sixteen Pokémon (section 9). |
 | D192 | Once a game ends, every Pokémon on the screen links to its entry, with one line saying so (section 9). |
 | D193 | Side menu of connections on the right of each hall, live or dimmed with what they need; hall names in the top bar as the manual switch; «Limpiar la sala» in the hall header (sections 3, 10). |
+| D194 | The presenter receives what a connection brings, in one or two sentences in the hall header (section 7). |
 
 ### Proposals awaiting approval
 

@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2027-01-01 · Presenters receive the connections (D194)
+
+- **Done:**
+  - Checked that `main` is at `d8e9f3b` (D193), identical to the files sent, and built from it.
+  - Decided D194: on arrival through a connection, the hall's presenter receives it with one true and useful remark, by code, and explains the hall's connections when asked; silent after a manual switch.
+  - Q82: recorded the direction agreed for presenters handing tasks and referring to each other with the AI; it stays open.
+  - Docs updated: vision v1.97, modules v1.83, architecture v1.54, design v1.74, roadmap v1.76 (M2.8b, about 3–5 h more), decision map, CLAUDE.md.
+- **Open:** Q82 (details, Phase 6). The remarks' texts and the clear button's wording, when they are built. Q108. Q100 (offensive gaps). Q107 (team sources) before M1.14b. The names review.
+- **Next:** the names review.
+
+---
+
 ## 2026-12-31 · Moving between halls (D193)
 
 - **Done:**

@@ -118,6 +118,9 @@ when they choose. Small throwaway experiments outside the repository are welcome
   comes alive when the one thing it needs is selected, and carries it; a **manual switch** (hall names on top) carries
   nothing. Every hall keeps what it had while the site is open, until something new replaces it: only what arrives is
   replaced, and the hall asks first if work would be lost. A clear button starts a hall afresh, never touching saved data.
+- Presenters receive connections (D194, from Phase 2): on arrival, one or two sentences by code: who sent the trainer,
+  with what, and the one thing worth noticing, from data on screen, within that hall's field. Silent after a manual
+  switch; can be turned off. With the AI, presenters hand each other tasks and refer to each other (direction in Q82).
 - Settings (D112): a plain page at `/settings` from a gear in the header, private; Preferences (Phase 1), full backup
   (Phase 2), Account (Phase 5). Importing a backup replaces what the file holds, never merges, after a confirmation
   that counts it and offers to download the current data first (D155). Utility pages (Settings, About, not-found)

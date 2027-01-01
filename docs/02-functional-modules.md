@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.82 — approved 2026-12-31** · Owner: @Alex
+**Version 1.83 — approved 2027-01-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.82, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.83, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -65,7 +65,7 @@ These rules apply to every module and are not repeated in module sections.
 | X-07 | Responsive | Desktop-first, fully usable from 360 px width (A1). |
 | X-08 | States | Every data view has loading, empty and error states, each with a clear message and, for errors, a way to retry. |
 | X-09 | Shareable URLs | Every Pokémon, form, move, ability, item and hall has its own URL with stable English IDs (D17). |
-| X-10 | Presenters | Each hall has a presenter: portrait plus a short introduction (D14). The introduction can be dismissed. In Phase 6 the presenter is also the AI assistant's voice in its hall (D82). Cast and personalities: D84, design spec §7. |
+| X-10 | Presenters | Each hall has a presenter: portrait plus a short introduction (D14). The introduction can be dismissed. From Phase 2 the presenter also receives what a connection brings (SHL-F18, D194). In Phase 6 the presenter is also the AI assistant's voice in its hall (D82). Cast and personalities: D84, design spec §7. |
 | X-11 | Legal | Every page links to About; the unofficial fan-project disclaimer is always reachable (Constraints). |
 | X-13 | Flashing | Nothing flashes more than three times per second, including battle effects (D78, WCAG 2.3.1). |
 | X-14 | Sound | Sound, if ever added, is optional, off by default, and never carries information that isn't also shown on screen. Any video has captions (D78). |
@@ -119,6 +119,20 @@ Each hall has a fixed list of connections in its side menu (SHL-F16). A connecti
 - Leaving Voltorb Flip or a Grand Quiz run counts as quitting (D191, D186); every other hall and game waits as it was left.
 - Closing or reloading the site, changing language included, keeps only what is already saved.
 
+**What each presenter looks at on arrival (SHL-F18, D194).** The examples are drafts; the texts are written when each hall is built.
+
+| Hall | Presenter | Looks at | Example |
+| --- | --- | --- | --- |
+| BIBLIOTHECA | Mew | A detail of the entry | «¡Azumarill! ¿Sabías que…?» |
+| LEGIO | Falinks | What it changes in the active team; with no team, the Pokémon's own facts | «Te envía Mew con Azumarill. Inmune a Dragón: cubre nuestro flanco débil.» |
+| ABACUS | Metagross | What was loaded and what is assumed | «Regieleki, como rival. Objeto y puntos: supuestos.» |
+| ATHENAEUM | Noctowl | How common it is in the current regulation | «Lo verás a menudo. Mira con quién suele ir.» |
+| COLOSSEUM | Incineroar | What is about to be tested | «¡Tu equipo contra tu rival! Elige a tus cuatro.» |
+| CIRCUS | Rillaboom | The match about to be watched, never its result (D134) | «¡Redoble! La final del Mundial.» |
+| AENIGMA | Delphox | The game about to be practised | «Las llamas preguntan: ¿quién es más rápido?» |
+
+Arcanine receives no connection, since none leads to the ATRIUM. Braviary's part is left to the FORUM's specification (Phase 7).
+
 **Acceptance criteria (cross-cutting)**
 
 - *Given* I am on `/es/pokedex/charizard`, *when* I switch to English, *then* I land on `/en/pokedex/charizard` with all interface text in English.
@@ -150,7 +164,7 @@ Each hall has a fixed list of connections in its side menu (SHL-F16). A connecti
 | SHL-F07 | **Not-found page**, in the academy style, with a way back. | 0 |
 | SHL-F08 | **Presenter area** in each hall (X-10). | 0 |
 | SHL-F09 | **Music** (D80). A small control in the header: play or pause, volume, track name. Off by default and remembered (X-14); files load only when played. Only free-licensed tracks in a style that fits the academy or Pokémon, credited on About; optionally a different track per hall. | 1 |
-| SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), restoring dismissed presenter introductions, and the user's Pokémon (SHL-F15). **Clear local data**, after a confirmation that says what will be removed. | 1 |
+| SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), restoring dismissed presenter introductions, the presenters' remarks on arrival (from Phase 2, SHL-F18), and the user's Pokémon (SHL-F15). **Clear local data**, after a confirmation that says what will be removed. | 1 |
 | SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks, watched replays and preferences, D121, D135) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. **Importing replaces, never merges** (D155): what the file holds replaces the current data after a confirmation that counts what is replaced and offers to download the current data first; older backup versions are upgraded, newer ones refused. | 2 |
 | SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
@@ -158,6 +172,7 @@ Each hall has a fixed list of connections in its side menu (SHL-F16). A connecti
 | SHL-F15 | **Your Pokémon** (D160): in Settings, choose a Pokémon Mystery Dungeon portrait as the avatar: search a Pokémon, then its form, shiny or not, and the expression, with a preview. Any Pokémon (Legendary, Mythical, Ultra Beast and Paradox included) and any expression the set has for it; never an upload. Once AENIGMA is open, a line links to Delphox's reading (QUZ-F11). The choice is kept with the preferences and in the full backup; it shows in the account menu (Phase 5, ACC-F06), beside the user's messages to presenters (Phase 6) and beside posts and replies (Phase 7). | 1 |
 | SHL-F16 | **The connections menu** (X-17, D193): in every hall except the ATRIUM and the FORUM, a side menu with that hall's connections. A live one says what it does and with what («Ver Azumarill en el Ateneo» / "See Azumarill in the Athenaeum"); one that isn't alive is dimmed and says what it needs («Elige un Pokémon» / "Choose a Pokémon"). Connections to halls not built yet are not shown. | 2 |
 | SHL-F17 | **Clear the hall** (D193): in each hall with a side menu, «Limpiar la sala» / "Clear this hall" (wording to be settled) empties what it is showing and returns it to its start; what is saved is never touched, and it asks first if work would be lost. | 2 |
+| SHL-F18 | **The presenter receives a connection** (D194): on arrival through a connection, the hall's presenter says in one or two sentences who sent the trainer and with what, and the one thing worth noticing, chosen by fixed rules from data the hall shows; a plain confirmation when nothing stands out. Silent after a manual switch and when something is selected inside the hall. The presenter also explains its hall's connections when asked. Fixed texts in both languages, several for each case; it can be turned off in Settings (SHL-F10). | 2 |
 
 ### Rules
 
@@ -196,6 +211,7 @@ Hosts every hall and the connections between them (X-17, SHL-F16). Global search
 - **SHL-F15** *Given* I choose shiny Mew with the Happy expression and reload, *then* Settings shows that portrait. *Given* a Pokémon whose set lacks some expressions, *then* only the expressions it has are offered. *Given* I export a backup and import it in another browser, *then* my Pokémon is restored. *Given* official images are off, *then* the original fallback shows in its place and the choice is kept.
 - **SHL-F16** *Given* the BIBLIOTHECA with no entry open, *then* its connections are dimmed and say what they need; *when* I open Azumarill, *then* those that need a Pokémon come alive with its name, by keyboard and screen reader too, never by color alone; *when* I open Incineroar, *then* they name Incineroar.
 - **SHL-F17** *Given* the BIBLIOTHECA on Azumarill's entry, *when* I clear the hall, *then* it returns to its shelf and Azumarill's mark is still there. *Given* a battle begun, *when* I clear the COLOSSEUM, *then* I am asked first.
+- **SHL-F18** *Given* an active team with an open weakness to Dragon, *when* I bring Azumarill from the BIBLIOTHECA, *then* Falinks says that Mew sent me with it and that it is immune to Dragon, and the team's analysis shows the same; *given* a Pokémon with nothing that stands out, *then* he only confirms it has arrived. *When* I go to LEGIO by the top bar, *then* he says nothing. *Given* the remarks are off in Settings, *then* the connection works the same, in silence.
 - **X-15** *Given* the official-images setting is off, *when* I open any page, *then* every Pokémon image shows the original fallback and nothing breaks.
 
 **Testing approach:** end-to-end tests for navigation, search and settings; unit tests for the search ranking.
@@ -725,7 +741,7 @@ Reads data from M1 and images as the BIBLIOTHECA does (M2). Links to the BIBLIOT
 
 **Purpose.** The project's **distinguishing feature** (D158): AI used to learn and to prepare. A **tutor**, not an unbeatable player (D76): it never plays for the trainer or makes them win; it explains, and the trainer decides. Its primary use is advising each turn in the COLOSSEUM: why to use, or not use, each action a Pokémon has. It also critiques teams and answers questions with evidence. Outline; model source: Q8.
 
-**Voice (D82).** The assistant has no figure of its own: each hall's presenter speaks for it in that hall (the turn advisor through the COLOSSEUM's presenter, team critique through LEGIO's) and can hand a question to another presenter. In the FORUM it speaks as Braviary, the voice of reporting and moderation (AIA-F04, D90). Details are open (Q82).
+**Voice (D82).** The assistant has no figure of its own: each hall's presenter speaks for it in that hall (the turn advisor through the COLOSSEUM's presenter, team critique through LEGIO's) and can hand a question to another presenter. The direction agreed for that (D194, Q82): a connection is the hand-off, and a presenter refers the trainer to the hall that covers the rest of the question. In the FORUM it speaks as Braviary, the voice of reporting and moderation (AIA-F04, D90). Details are open (Q82).
 
 **Responsibilities (D94).** Every presenter answers questions in its own way; some also carry a responsibility, a job that acts, owns a process and would be missed (design §7): Falinks inspects and fixes teams and proposes partners for unfinished ones (AIA-F01, AIA-F05, AIA-F13), Noctowl writes the metagame report and the matchup briefing and explains how each Pokémon is played (AIA-F06, AIA-F09, AIA-F10), Incineroar coaches the battle (AIA-F03, AIA-F07), Braviary moderates (AIA-F04, with the FORUM in Phase 7, D157) and Delphox runs the quiz (AIA-F08). Arcanine, Mew and Metagross have none. A hint mode in every hall is open (Q90).
 
