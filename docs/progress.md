@@ -6,6 +6,19 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2027-01-01 · Talking to a presenter (D195)
+
+- **Done:**
+  - Checked that `main` is at `2c4e6fc` (D194) and built from it.
+  - Decided D195, from the owner's idea of the gods' dialogues in Hades: a conversation box at the bottom of the hall, with options before the AI and a chat with it; the hall dims only while the options or the whole conversation are open. Two sketches were tried in the chat.
+  - D194's remark on arrival moves from the hall header to this box.
+  - Recorded a first version of every presenter's subtitle and options (modules, «Moving between halls»), to be refined.
+  - Docs updated: vision v1.98, modules v1.84, architecture v1.55, design v1.75, roadmap v1.77 (new M2.8c, about 9–14 h; M2.8b back to 8–12 h), decision map, CLAUDE.md.
+- **Open:** refining the presenters' options and subtitles. Q82 (hand-offs, details) and Q103 (PMD portraits), Phase 6. Q108. Q100. Q107 before M1.14b. The names review.
+- **Next:** explore the presenters' options further, or the names review.
+
+---
+
 ## 2027-01-01 · Presenters receive the connections (D194)
 
 - **Done:**

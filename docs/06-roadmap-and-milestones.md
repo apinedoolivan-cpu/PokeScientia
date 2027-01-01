@@ -1,10 +1,10 @@
 # Pokescientia — Roadmap and Milestones
 
-**Version 1.76 — approved 2027-01-01** · Owner: @Alex
+**Version 1.77 — approved 2027-01-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.76, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
+Version 1.77, approved. Turns the approved documents (`01`–`05`) into an ordered plan of small milestones. It adds no features: every milestone points to features, decisions and acceptance criteria already defined.
 
 - Phases 0–2 are planned in detail, Phase 3 in medium detail, Phases 4–7 as outlines. Later phases are detailed when they approach.
 - Progress is tracked **in this document** (milestone checkboxes) and in `docs/progress.md` (session log). GitHub Issues are not used for now (D65).
@@ -45,7 +45,7 @@ A milestone is done when all of these hold:
 | --- | --- | --- | --- | --- | --- |
 | 0 | ATRIUM | Foundations: project, CI, design system, shell, data pipeline | 10 | 61–92 h | `v0.1.0` |
 | 1 | BIBLIOTHECA | The Pokédex as the *Historia Naturalis* with the PANTHEON and the HERBARIUM, plus the glossary and music | 15 | 95–151 h | `v0.2.0` |
-| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library; moving between halls | 17 | 110–170 h | `v0.3.0` |
+| 2 | LEGIO | Team building and analysis; the active team; comparing two Pokémon in the BIBLIOTHECA; versions, variants and the game plan; competitive filters; organising the library; moving between halls; talking to the presenters | 18 | 116–179 h | `v0.3.0` |
 | 3 | ABACUS, ATHENAEUM, CIRCUS | Calculator with your own team and the spread optimizer, then metagame and fundamentals, then official competition | 16 | 141–218 h | `v0.4.0` |
 | 4 | COLOSSEUM | Turn-by-turn battle testing and the animated stage | outline | 120–200 h (the largest phase) | `v0.5.0` |
 | 5 | — | Accounts and sync (Go backend) | outline | 70–110 h | `v0.6.0` |
@@ -300,6 +300,7 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 - [ ] M2.7b — Competitive filters
 - [ ] M2.8 — From the Pokédex to the legion
 - [ ] M2.8b — Moving between halls
+- [ ] M2.8c — Talking to the presenters
 - [ ] M2.9 — The active team
 - [ ] M2.10 — PokéPaste and the team sheet
 - [ ] M2.11 — Two books open
@@ -363,13 +364,21 @@ At around 14 hours a week, Phase 0 takes roughly a month. This is only a sizing 
 
 **Done when:** STR-F12 acceptance criterion passes.
 
-### M2.8b — Moving between halls · ~11–17 h
+### M2.8b — Moving between halls · ~8–12 h
 
 - The list of connections and `ConnectionsService` in `core/`; `ps-connections` in the shell with the connections between the BIBLIOTHECA and LEGIO (X-17, SHL-F16, D193); halls that keep their state; the question before losing work; «Limpiar la sala» (SHL-F17).
-- The presenters' remarks on arrival (SHL-F18, D194), about 3–5 h: Mew's and Falinks's rules and texts in both languages, their explanation of the connections, and the switch in Settings.
 - **Design review:** the side menu beside the open book and LEGIO's editor, and on a phone.
 
-**Done when:** X-17's first criterion and those of SHL-F16, SHL-F17 and SHL-F18 that need only these two halls pass, in both languages and with the keyboard. Later halls add their own connections and their presenter's remarks in the milestones that build them.
+**Done when:** X-17's first criterion and those of SHL-F16 and SHL-F17 that need only these two halls pass, in both languages and with the keyboard. Later halls add their own connections in the milestones that build them.
+
+### M2.8c — Talking to the presenters · ~9–14 h
+
+- `ps-conversation` and its place in the shell: the box, the options that follow what is selected, the dimming, the conversation kept with the hall's state and emptied by «Limpiar la sala» (SHL-F19, D195).
+- Mew's, Falinks's and Arcanine's subtitles, options and answers, as pure functions, with their texts in both languages.
+- The presenters' remarks on arrival, in the box (SHL-F18, D194), about 3–5 h: Mew's and Falinks's rules and texts, and the switch in Settings.
+- **Design review:** the artwork's size, how dark the hall gets in both themes, the single column on phones.
+
+**Done when:** the acceptance criteria of SHL-F18 and SHL-F19 pass, in both languages, with the keyboard, with reduced motion and on a phone. Later halls add their presenter's remarks and options in the milestones that build them.
 
 ### M2.9 — The active team · ~7–10 h
 
@@ -564,7 +573,8 @@ Recorded in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 | D191 | PokéConexión's milestone includes preparing its boards in the pipeline; the difficulty steps of the wall and Higher or Lower are tuned when played. |
 | D192 | Opening a Pokémon's entry when a game ends is a shared part, built with the first game that shows Pokémon and reused by the rest. |
 | D193 | Moving between halls is built in M2.8b (about 8–12 h, before D194), as soon as there are two halls to connect; each later hall adds its connections as it is built. Taking a spread to a team the Pokémon isn't in joins M3.2b (about 1–2 h more); the connections that open usage pages wait for M3.4. |
-| D194 | The presenters' remarks on arrival join M2.8b (about 3–5 h more) with Mew and Falinks; each later hall writes its presenter's when it is built. Presenters handing tasks to each other belongs to Phase 6 (Q82). |
+| D194 | The presenters' remarks on arrival, with Mew and Falinks, take about 3–5 h (in M2.8c since D195); each later hall writes its presenter's when it is built. Presenters handing tasks to each other belongs to Phase 6 (Q82). |
+| D195 | Talking to the presenters gets its own milestone, M2.8c (about 9–14 h), with Mew, Falinks and Arcanine and the remarks of D194, which leave M2.8b (back to about 8–12 h). Each later hall writes its presenter's options when it is built (a small addition, sized then); the chat with the AI belongs to Phase 6. |
 | D157, D158 | The phases swap: Phase 6 is the AI assistant (first) and AENIGMA's games, Phase 7 the FORUM, last and optional; Braviary's moderation and the FORUM's metagame thread move with the FORUM; public deployment must come before Phase 7. Revises D86's row. |
 | D159 | The matchup summary is built right after the match board (M3.3c, about 4–6 h); Noctowl's matchup briefing comes with the other responsibilities in Phase 6. |
 | D160, D161 | «Tu Pokémon» joins Settings in M1.11 (about 3–4 h more, with the portrait index); Delphox's reading is AENIGMA's first piece in Phase 6, before Voltorb Flip (revises D146's row), and opens the hall. |

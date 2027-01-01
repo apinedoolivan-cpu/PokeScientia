@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.74 — approved 2027-01-01** · Owner: @Alex
+**Version 1.75 — approved 2027-01-01** · Owner: @Alex
 
 ## Document status
 
-Version 1.74, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.75, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -191,9 +191,14 @@ The same frame in every hall: the presenter stands **under a Roman arch**, on a 
 ### Behavior
 
 - **Phase 0–2 (D14):** the presenter appears in the hall header with a short introduction (one or two sentences). The introduction can be dismissed and stays dismissed.
-- **From Phase 2 (D194):** the presenter **receives what a connection brings**, in one or two sentences beside it in the hall header, where the introduction goes. It names who sent the trainer and points out one thing; the values it mentions are the ones on screen. It appears with a short fade, never covers or moves the content, is announced politely to screen readers, and goes when the trainer closes it or something new arrives. The voice is the presenter's (table below), the facts are the hall's. No remark after a manual switch.
+- **From Phase 2, talking to the presenter (D195):** clicking the presenter opens the **conversation box** across the bottom of the hall: the presenter's official artwork large on the left, under its arch; beside it, its name in Cinzel, its subtitle in small text below, and its words. It has its own space, so it covers nothing, and it sits away from the connections menu on the right. The options are buttons under the words.
+  - **Light:** while the options or the whole conversation are open, the hall behind dims but can still be made out, and the box stays fully lit. An answer folds the options into one button and lights the hall. Clicking the hall, moving the keyboard's focus into it or typing also lights it, and the click still counts. In Noche, where the hall is already dark, the dimming has to be checked on the real page.
+  - **With the AI (Phase 6):** a text field under the words. Only the last answer is shown, with the trainer's question above it in one small line. An arrow pointing up opens the whole conversation and points down to fold it. A long answer grows the box to about a third of the screen, then scrolls inside. Before the AI there is no arrow: the answers are fixed and can be asked again.
+  - **On phones and small screens** everything goes in one column, the presenter smaller; designed when it is built.
+  - **Keyboard and screen readers:** the box takes the focus only when the trainer opens it; answers are announced politely; Esc folds what is open, then closes the box and returns to where the trainer was.
+- **From Phase 2 (D194, D195):** the presenter **receives what a connection brings**, in one or two sentences in the conversation box, which is already open on arrival, with the hall lit and the options folded. It names who sent the trainer and points out one thing; the values it mentions are the ones on screen. It is announced politely to screen readers without taking the focus, and goes when the trainer closes it or something new arrives. The voice is the presenter's (table below), the facts are the hall's. No remark after a manual switch.
 - **Later:** an optional **companion** mode (a small portrait in a corner offering tips, which can be hidden) may be added. Not in the MVP.
-- **Phase 6 (D82, D158):** each presenter becomes the AI assistant's voice in its hall, the project's distinguishing feature, as the hall's *genius loci*, and can hand a question to another presenter. All presenters are peers. The companion mode is a natural way to reach it; details are open (Q82).
+- **Phase 6 (D82, D158):** each presenter becomes the AI assistant's voice in its hall, the project's distinguishing feature, as the hall's *genius loci*, and can hand a question to another presenter. All presenters are peers. It is reached through the conversation box (D195); details are open (Q82).
 - **The user's portrait (D160):** the user's Pokémon Mystery Dungeon portrait stands beside their own messages when they talk to a presenter (Phase 6), and beside their posts in the FORUM (Phase 7). The idea of the presenters speaking through their own PMD portraits, in a chat in PMD's dialogue style with expressions that fit what they say, is liked by the owner and open until a real execution is seen (Q103).
 - **Portraits are pixel art:** 40×40, always scaled by whole multiples (2×, 3×) with pixelated rendering, never smoothed; in the same family as the pixel Solrock and Lunatone of the theme switch (D113).
 - **Image treatment (Proposal DP-4):** official artwork in **original color** by default. A duotone or "statue" treatment of presenters is ruled out (D91): they will speak for the assistant, so they look alive. **One exception: Noctowl is shown shiny** (D166), the only shiny presenter and the only shiny Pokémon the academy features; its gold is the shiny's own colouring, never a statue.
@@ -479,7 +484,8 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | `ps-tier-badge` | Type tier letter (S to F) with an accessible label ("Rango de tipos: B"); its color supports the letter, never replaces it |
 | `ps-stat-bar` | Labelled stat with value and bar |
 | `ps-inscription` | Cinzel heading for halls, plinths and running heads |
-| `ps-presenter` | Arch, artwork, plinth and dismissible introduction |
+| `ps-presenter` | Arch, artwork, plinth and dismissible introduction; clicking it opens the conversation (from Phase 2) |
+| `ps-conversation` | The conversation box (SHL-F19, D195): presenter, name, subtitle, words and options; from Phase 6, the text field and the whole conversation |
 | `ps-term` | A competitive term with its glossary definition on hover, focus or tap, a dotted underline in the text color, never color alone (X-16, D107) |
 | `ps-pokemon-image` | Every Pokémon image: official image or the original fallback (a silhouette or type emblem drawn in the academy's line style), chosen by the image service (X-15) |
 | `ps-theme-switch` | The Día/Noche switch in the header: Solrock or Lunatone as a pixel sprite for the current theme (whole-step scaling, pixelated rendering), a plain sun or moon when official images are off; spoken label and tooltip with the action and the Pokémon's name (SHL-F05, D113) |
@@ -501,6 +507,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | Animation | Description | Duration |
 | --- | --- | --- |
 | Hall entrance | Header fades in; presenter rises slightly into the niche | 400–600 ms |
+| Conversation box (D195) | The box fades in with the presenter rising slightly; the hall dims and lights up with a short fade | 200–300 ms |
 | Door hover / focus | Door lifts a few pixels; plinth border brightens | 150 ms |
 | Page turn | See section 8 | 500–700 ms |
 | Aegislash bookend | Shield Forme to Blade Forme and back when the ARMAMENTARIUM is taken (D117); a swap only with reduced motion | About 400 ms each way |
@@ -549,7 +556,8 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | Delphox's reading (D161) | AENIGMA's specification (Phase 6) | The conversation screen, the flames, the result's portrait |
 | The laurel (D162) | M1.14b | The wreath's drawing and size beside the name and on form tabs; how the wreaths sit: a row beside the name, or a column below it if three are too many for a row; the World Champion page's team row; the page on phones |
 | Presenters as PMD portraits (Q103) | Phase 6 specification | Judged on a real chat; how it sits with the arch and plinth (DP-3) |
-| Companion presenters | After the MVP | Optional; in Phase 6 a way to reach the assistant (D82, Q82) |
+| The conversation box (D195) | M2.8c | The size of the artwork, and how wide presenters (Falinks, Metagross) fit; how dark the hall gets, in Día and in Noche; the single column on phones; the presenter's subtitle. Whether Delphox's reading (D161) uses the same box is seen when AENIGMA is built |
+| Companion presenters | After the MVP | Optional; no longer needed to reach the assistant, which has the conversation box (D195) |
 
 ## 15. Decisions and proposals
 
@@ -686,7 +694,8 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D191 | Pokédex Memory opens on the collection of boxes, one box per game; PokéConexión's rules say that the four groups use all sixteen Pokémon (section 9). |
 | D192 | Once a game ends, every Pokémon on the screen links to its entry, with one line saying so (section 9). |
 | D193 | Side menu of connections on the right of each hall, live or dimmed with what they need; hall names in the top bar as the manual switch; «Limpiar la sala» in the hall header (sections 3, 10). |
-| D194 | The presenter receives what a connection brings, in one or two sentences in the hall header (section 7). |
+| D194 | The presenter receives what a connection brings, in one or two sentences (section 7); in the conversation box since D195. |
+| D195 | Talking to a presenter: the conversation box at the bottom of the hall, which dims only while the options or the whole conversation are open (section 7). |
 
 ### Proposals awaiting approval
 
