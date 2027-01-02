@@ -1,10 +1,10 @@
 # Pokescientia — Design and Interaction
 
-**Version 1.76 — approved 2027-01-02** · Owner: @Alex
+**Version 1.77 — approved 2027-01-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.76, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
+Version 1.77, approved. Defines how Pokescientia looks, reads, moves and speaks. It applies the approved functional spec (`02`) and architecture (`04`); it does not add features.
 
 - **Approved decisions** from the design exploration are recorded as **D58–D64** (section 15) and in the vision document.
 - Items marked **Proposal DP-n** are still open: each is decided at its review point in the roadmap (D67) and then becomes a `D` entry. Approving this document does not approve them.
@@ -74,7 +74,7 @@ Strategy and information get more halls than spectacle, on purpose: battles are 
 | The next one | «Ya tenemos los planos y la madera. Pronto empezamos.» | "We've got the plans and the timber. We start soon." |
 | Further away | «De momento, aquí solo hay terreno. Paciencia.» | "For now, there's only ground here. Be patient." |
 
-The lines are drafts, written in full when the ATRIUM is built. No Gurdurr: its steel beam is industrial, and timber and concrete are the Roman materials. The crew is not a presenter; when every hall is built it leaves the doors, and About may credit it.
+The lines are drafts, written in full when the ATRIUM is built. No Gurdurr: its steel beam is industrial, and timber and concrete are the Roman materials. From Phase 2, clicking Conkeldurr opens the conversation box (D195) with his subtitle and two options (D197). The crew is not a presenter; when every hall is built it leaves the doors, and About may credit it.
 
 **The wax tablet (D120).** When a team from the CIRCUS was opened in LEGIO and left unsaved, a small wax tablet (*tabula cerata*, the Romans' notebook, written with a stylus and wiped to reuse) appears at the entrance. It never competes with the doors, which stay the page's main content; its exact place is settled when it is built (M3.9). It holds one line, framed by Arcanine:
 
@@ -219,13 +219,33 @@ Four rules (D82, D84, D91, D94): a presenter's **lore or a clear symbol must tel
 | BIBLIOTHECA | **Mew** | Said to carry the DNA of every Pokémon: the natural keeper of a book about all of them |
 | LEGIO | **Falinks** | Designed after a military formation, and literally a group of six |
 | ABACUS | **Metagross** | Its Pokédex entries describe four brains that solve complex calculations faster than a supercomputer and analyze opponents precisely |
-| ATHENAEUM | **Noctowl** (shiny, D166) | The owl of Athena, symbol of wisdom (our association, not Game Freak's); turns its head to think, and in lore sees several futures and chooses one after weighing them. The real Athenaeum, founded by Hadrian in Rome, was a school, so the owl presides over a hall that teaches (D106). Shown **shiny**, the only shiny presenter: the golden plumage marks it as rare and makes it memorable, and it is the Noctowl players remember, Ash's (the first Shiny in the anime, small and unusually intelligent). Its introduction or a «¿Sabías que…?» from Mew may mention the rare golden owl of Ilex Forest, never retelling the anime |
+| ATHENAEUM | **Noctowl** (shiny, D166) | The owl of Minerva, symbol of wisdom (D197; our association, not Game Freak's); turns its head to think, and in lore sees several futures and chooses one after weighing them. The real Athenaeum, founded by Hadrian in Rome, was a school, so the owl presides over a hall that teaches (D106). Shown **shiny**, the only shiny presenter: the golden plumage marks it as rare and makes it memorable, and it is the Noctowl players remember, Ash's (the first Shiny in the anime, small and unusually intelligent). Its introduction or a «¿Sabías que…?» from Mew may mention the rare golden owl of Ilex Forest, never retelling the anime |
 | CIRCUS | **Rillaboom** | The herald of the games, like the Roman *praeco*: a drummer whose troop is led by whoever wins a drumming battle, and a face competitive players know (the most used Pokémon on the Champions VGC ladder in Regulation M-C) |
 | COLOSSEUM | **Incineroar** | A wrestler for the arena, and a face of competitive play |
 | FORUM | **Braviary** (Unova form) | The Roman *aquila*, the eagle that carried **SPQR**, "the Senate and People of Rome": the emblem of the people who met in the forum. Its lore calls it a motif for emblems, and the "soldiers of the sky" that fight tirelessly to protect their friends. Jupiter's eagle carried his will, and any bird links to messages |
 | AENIGMA | **Delphox** | Named after Delphi and its oracle, famous for answering in riddles; in lore, its burn marks were read for divination |
 
 **The upcoming-generation page (D118, D119).** Not a hall, so it is not in the table: **Gothitelle** presents it and announces it at the ATRIUM. Its Pokédex says it predicts the future from the positions and movements of the stars, as the Roman augurs read the sky. **Personality (draft, reviewed when the page is designed):** the stargazer. Calm, quiet and unhurried; silent for long stretches and speaks when the stars show something coming. Reads only real signs: it shares what has been officially revealed and never rumours. Never says which new Pokémon will be good; after the release it sends you to the halls, and to Noctowl for the metagame. **Responsibility:** announcing the next generation at the ATRIUM (SHL-F13), by code. Rillaboom's announcements stay for competitive events.
+
+### Subtitles (D197)
+
+Under the name in the conversation box, always with the article. Most are a role and its domain; Mew's and Noctowl's are references (Darwin; the owl of Minerva).
+
+| Who | Spanish | English |
+| --- | --- | --- |
+| Arcanine | El guía de la academia | The Guide of the Academy |
+| Mew | El origen de las especies | The Origin of Species |
+| Falinks | Los instructores de la legión | The Instructors of the Legion |
+| Metagross | El maestro del cálculo | The Master of Calculation |
+| Noctowl | El búho de Minerva | The Owl of Minerva |
+| Rillaboom | El heraldo de los juegos | The Herald of the Games |
+| Incineroar | El veterano de la arena | The Veteran of the Arena |
+| Delphox | El oráculo de las llamas | The Oracle of the Flames |
+| Braviary | El guardián del foro | The Guardian of the Forum |
+| Gothitelle | La vidente de las estrellas | The Seer of the Stars |
+| Conkeldurr | El capataz de las obras | The Foreman of the Works |
+
+Gothitelle and Conkeldurr are not hall presenters, but have a job in the academy. Conkeldurr speaks in the same box, at the ATRIUM.
 
 ### Personalities and responsibilities (D94)
 
@@ -558,7 +578,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | Delphox's reading (D161) | AENIGMA's specification (Phase 6) | The conversation screen, the flames, the result's portrait |
 | The laurel (D162) | M1.14b | The wreath's drawing and size beside the name and on form tabs; how the wreaths sit: a row beside the name, or a column below it if three are too many for a row; the World Champion page's team row; the page on phones |
 | Presenters as PMD portraits (Q103) | Phase 6 specification | Judged on a real chat; how it sits with the arch and plinth (DP-3) |
-| The conversation box (D195) | M2.8c | The size of the artwork, and how wide presenters (Falinks, Metagross) fit; how dark the hall gets, in Día and in Noche; the single column on phones; the presenter's subtitle. Whether Delphox's reading (D161) uses the same box is seen when AENIGMA is built |
+| The conversation box (D195) | M2.8c | The size of the artwork, and how wide presenters (Falinks, Metagross) fit; how dark the hall gets, in Día and in Noche; the single column on phones; how the subtitle looks under the name. Whether Delphox's reading (D161) uses the same box is seen when AENIGMA is built |
 | Companion presenters | After the MVP | Optional; no longer needed to reach the assistant, which has the conversation box (D195) |
 
 ## 15. Decisions and proposals
@@ -699,6 +719,7 @@ Built on Angular CDK, styled with tokens, prefixed `ps-`. Pages use only these.
 | D194 | The presenter receives what a connection brings, in one or two sentences (section 7); in the conversation box since D195. |
 | D195 | Talking to a presenter: the conversation box at the bottom of the hall, which dims only while the options or the whole conversation are open (section 7). |
 | D196 | What each presenter's options say: never what the screen already makes obvious; five questions, one per discipline (section 7). |
+| D197 | The presenters' subtitles, always with the article, and Gothitelle's and Conkeldurr's; Conkeldurr speaks in the conversation box; Noctowl is the owl of Minerva (sections 3 and 7). |
 
 ### Proposals awaiting approval
 

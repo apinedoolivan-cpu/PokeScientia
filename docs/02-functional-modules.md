@@ -1,10 +1,10 @@
 # Pokescientia — Functional Module Specification
 
-**Version 1.85 — approved 2027-01-02** · Owner: @Alex
+**Version 1.86 — approved 2027-01-02** · Owner: @Alex
 
 ## Document status
 
-Version 1.85, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
+Version 1.86, approved. Describes **what** each module does, from the user's point of view. It does not describe how it is built (architecture doc), where data comes from (data strategy), or how it looks (design spec).
 
 - Decisions referenced as `D#` and requirements as `R#` live in [`01-vision-and-requirements.md`](01-vision-and-requirements.md).
 - Open questions live in [`00-decision-map.md`](00-decision-map.md).
@@ -133,27 +133,29 @@ Each hall has a fixed list of connections in its side menu (SHL-F16). A connecti
 
 Arcanine receives no connection, since none leads to the ATRIUM. Braviary's part is left to the FORUM's specification (Phase 7).
 
-**What can be asked of each presenter before the AI (SHL-F19, D195, D196).** Every answer says something the screen doesn't already make obvious. Besides «¿Qué puedo hacer aquí?» / "What can I do here?" in every hall, and «¿Adónde puedo llevar esto?» / "Where can I take this?" in those with a connections menu. A first version: what each option does, its wording and the subtitles are refined when each hall is built.
+**What can be asked of each presenter before the AI (SHL-F19, D195, D196).** Every answer says something the screen doesn't already make obvious. Besides «¿Qué puedo hacer aquí?» / "What can I do here?" in every hall, and «¿Adónde puedo llevar esto?» / "Where can I take this?" in those with a connections menu. A first version: what each option does and its wording are refined when each hall is built. The subtitles are decided (D197; in English, design §7).
 
 | Presenter | Subtitle | Own options | Answered with | Phase |
 | --- | --- | --- | --- | --- |
-| Arcanine (ATRIUM) | «Guardián de la casa» | «¿Adónde debería ir?» | The trainer picks what they need; the door that covers it | 2 |
+| Arcanine (ATRIUM) | «El guía de la academia» | «¿Adónde debería ir?» | The trainer picks what they need; the door that covers it | 2 |
 | | | «Háblame de los demás» | A line about each presenter whose hall is open, ending at its door | 2 |
-| Mew (BIBLIOTHECA) | «Naturalista de la academia» | «¿Qué tiene de especial Azumarill?» | Its rarest fact (DAT-F29); asked again, the next one | 2 |
+| Mew (BIBLIOTHECA) | «El origen de las especies» | «¿Qué tiene de especial Azumarill?» | Its rarest fact (DAT-F29); asked again, the next one | 2 |
 | | | «Sorpréndeme» | Opens a random Pokémon's entry and tells its rarest fact | 2 |
-| Falinks (LEGIO) | «Instructores de la legión» | «¿Cómo veis a mi equipo?» | The main facts from the team's analyses (STR-F08 to STR-F11), with no fixes (AIA-F05) | 2 |
+| Falinks (LEGIO) | «Los instructores de la legión» | «¿Cómo veis a mi equipo?» | The main facts from the team's analyses (STR-F08 to STR-F11), with no fixes (AIA-F05) | 2 |
 | | | «¿Qué aporta Azumarill?» | What the team would lose without the selected member | 2 |
-| Metagross (ABACUS) | «Maestro del cálculo» | «Explícame este resultado» | The result in plain words | 3 |
+| Metagross (ABACUS) | «El maestro del cálculo» | «Explícame este resultado» | The result in plain words | 3 |
 | | | «¿Qué das por supuesto?» | Only the assumptions that would change the result | 3 |
-| Noctowl (ATHENAEUM) | «Estratega nocturno» | «Soy nuevo, ¿por dónde empiezo?» | Opens the learning path (CMP-F23) | 3 |
+| Noctowl (ATHENAEUM) | «El búho de Minerva» | «Soy nuevo, ¿por dónde empiezo?» | Opens the learning path (CMP-F23) | 3 |
 | | | «¿Qué papel tiene Azumarill?» | Its roles (CMP-F17), common set, teammates and usage (CMP-F02), joined | 3 |
-| Rillaboom (CIRCUS) | «Heraldo de los juegos» | «¿Qué torneo debería seguir?» | The live or next event (CIR-F09) and why it is worth following | 3 |
+| Rillaboom (CIRCUS) | «El heraldo de los juegos» | «¿Qué torneo debería seguir?» | The live or next event (CIR-F09) and why it is worth following | 3 |
 | | | «¿Qué final me falta por ver?» | The most recent unwatched World Championship final (CIR-F08, CIR-F10), never its result (D134) | 3 |
-| Incineroar (COLOSSEUM) | «Entrenador de la arena» | During a battle: «¿Quién es más rápido?» | The order in the real state of the battle; advice on the turn stays in the turn advisor (AIA-F03) | 4 |
+| Incineroar (COLOSSEUM) | «El veterano de la arena» | During a battle: «¿Quién es más rápido?» | The order in the real state of the battle; advice on the turn stays in the turn advisor (AIA-F03) | 4 |
 | | | After it: «¿Qué decidió la batalla?» | The keys of the battle (LAB-F19) joined with the key moments they took part in (LAB-F18) | 4 |
-| Delphox (AENIGMA) | «Oráculo de las llamas» | «Explícame las reglas» | The game's rules (QUZ-F03) | 6 |
+| Delphox (AENIGMA) | «El oráculo de las llamas» | «Explícame las reglas» | The game's rules (QUZ-F03) | 6 |
 | | | «Dame una pista» | The game's one hint, never in hard mode (QUZ-F03) | 6 |
-| Braviary (FORUM) | «Guardián de la plaza» | Left to the FORUM's specification | — | 7 |
+| Braviary (FORUM) | «El guardián del foro» | Left to the FORUM's specification | — | 7 |
+
+**Conkeldurr at the ATRIUM (D197).** Clicking Conkeldurr at the door being built opens the same conversation box, with «El capataz de las obras» as his subtitle and two options by code: «¿Qué estáis construyendo?» (what the hall being built will offer) and «¿Qué viene después?» (the halls that follow, in order, never with dates). He is still not a presenter: no hall, no remark on arrival and no AI voice. He covers only halls not built yet, and leaves when they all are (D115). Only one character speaks at a time: opening his conversation closes Arcanine's box, and the other way round.
 
 **Five questions about the same Pokémon (D196).** Each discipline keeps to its own: Mew **discovers** (what it is, what makes it interesting), Noctowl **understands** (how it is used competitively), Falinks **applies** (what it gives this team), Metagross **measures** (the numbers), Incineroar **tests** (how it goes in a battle).
 
@@ -199,7 +201,7 @@ Arcanine receives no connection, since none leads to the ATRIUM. Braviary's part
 | SHL-F09 | **Music** (D80). A small control in the header: play or pause, volume, track name. Off by default and remembered (X-14); files load only when played. Only free-licensed tracks in a style that fits the academy or Pokémon, credited on About; optionally a different track per hall. | 1 |
 | SHL-F10 | **Settings** (D112): a plain page at `/settings`, from a gear icon in the header. Preferences: language, theme (with the time-of-day mode), music, reduced motion (follows the device unless turned on here), official images (X-15), restoring dismissed presenter introductions, the presenters' remarks on arrival (from Phase 2, SHL-F18), and the user's Pokémon (SHL-F15). **Clear local data**, after a confirmation that says what will be removed. | 1 |
 | SHL-F11 | **Full backup** (D112): in Settings, export everything (teams, marks, watched replays and preferences, D121, D135) to one file and import it back, and see the storage used. LEGIO's backup (STR-F07) uses the same file. **Importing replaces, never merges** (D155): what the file holds replaces the current data after a confirmation that counts what is replaced and offers to download the current data first; older backup versions are upgraded, newer ones refused. | 2 |
-| SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. | 0 |
+| SHL-F12 | **The builders** (D115): at the entrance, Conkeldurr and his Timburrs work together at the door of the hall being built now; every closed door shows a short line from Conkeldurr whose tone depends on how close the hall is (being built now, the next one, further away), in both languages, beside its phase. From Phase 2 the trainer can talk to him, with two options (D197, SHL-F19). | 0 |
 | SHL-F13 | **The upcoming-generation page** (D118, D119): news and information about the next generation of the main games (Gen 10 first), only before it releases: its revealed Pokémon, region and new mechanics, from official reveals. Reached through Gothitelle's announcement at the ATRIUM, shown from the announcement until the release; not a hall, no menu entry, its own address. At release the announcement goes away and the revealed Pokémon become normal Pokédex entries. | Open (Q96) |
 | SHL-F14 | **The wax tablet** (D120): at the ATRIUM, a small wax tablet with one line while a CIRCUS team opened in LEGIO is left unsaved (CIR-F05): the player, the event and the round, with "Open in LEGIO" and "Wipe", framed by Arcanine in a fixed text. Only the latest unsaved team; it expires one week after it was opened. Not shown when there is no draft. | 3 |
 | SHL-F15 | **Your Pokémon** (D160): in Settings, choose a Pokémon Mystery Dungeon portrait as the avatar: search a Pokémon, then its form, shiny or not, and the expression, with a preview. Any Pokémon (Legendary, Mythical, Ultra Beast and Paradox included) and any expression the set has for it; never an upload. Once AENIGMA is open, a line links to Delphox's reading (QUZ-F11). The choice is kept with the preferences and in the full backup; it shows in the account menu (Phase 5, ACC-F06), beside the user's messages to presenters (Phase 6) and beside posts and replies (Phase 7). | 1 |
@@ -248,6 +250,7 @@ Hosts every hall and the connections between them (X-17, SHL-F16). Global search
 - **SHL-F18** *Given* an active team with an open weakness to Dragon, *when* I bring Azumarill from the BIBLIOTHECA, *then* Falinks says that Mew sent me with it and that it is immune to Dragon, and the team's analysis shows the same; *given* a Pokémon with nothing that stands out, *then* he only confirms it has arrived. *When* I go to LEGIO by the top bar, *then* he says nothing. *Given* the remarks are off in Settings, *then* the connection works the same, in silence.
 - **SHL-F19** *Given* LEGIO with Azumarill selected, *when* I click Falinks, *then* the box opens, the hall dims and the options name Azumarill; *when* I choose one, *then* the answer appears, the options fold and the hall is lit. *Given* the options open, *when* I click Garchomp in the hall, *then* Garchomp is selected with that one click, the hall is lit, and the options name Garchomp when I open them again. *Given* no team, *then* «¿Cómo veis a mi equipo?» isn't shown. *When* I go to another hall by the top bar, *then* no box opens by itself.
 - **SHL-F19** (D196) *Given* any Pokémon's entry, *when* I ask Mew what is special about it, *then* I get a true fact, and a different one if I ask again while there are more. *Given* a team where only Azumarill is immune to Dragon, *when* I ask Falinks what it brings, *then* he names that immunity. *Given* (Phase 3) an opponent with an assumed item and spread, *when* I ask Metagross what he assumes, *then* he names only those whose alternatives change the result, and choosing that value in the calculator gives the result he said.
+- **SHL-F19** (D197) *Given* the current phase is 2, *when* I click Conkeldurr at the ATRIUM and ask what comes next, *then* the box shows his name and subtitle, and he names the following halls in order, with no dates; *when* I then click Arcanine, *then* Arcanine's conversation takes the box.
 - **X-15** *Given* the official-images setting is off, *when* I open any page, *then* every Pokémon image shows the original fallback and nothing breaks.
 
 **Testing approach:** end-to-end tests for navigation, search and settings; unit tests for the search ranking.

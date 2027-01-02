@@ -126,7 +126,10 @@ when they choose. Small throwaway experiments outside the repository are welcome
   presenter large on the left with name and subtitle, covering nothing. Opens only by the trainer's click or a connection.
   At most four options that follow what is selected, answered by code with facts only. The hall dims only while the options
   or the whole conversation are open. Phase 6: the same box is the chat (last answer shown, an arrow opens the rest). Each
-  presenter keeps its conversation until the hall is cleared. Subtitles and texts are drafts.
+  presenter keeps its conversation until the hall is cleared. Texts are drafts.
+- Subtitles (D197): decided, always with the article, in both languages (table in design §7), Gothitelle and Conkeldurr
+  included. Noctowl is «El búho de Minerva»: the academy's goddess is Minerva, never Athena. Conkeldurr can be talked to
+  in the same box from Phase 2, with two options; still not a presenter, and only for halls not built yet.
 - Presenters' answers (D196): never what the screen already makes obvious. Five questions, one per discipline: Mew discovers
   (rarest fact, by how few share it; nothing competitive but the laurel), Noctowl understands (competitive role, VGC only),
   Falinks applies (what the team loses without the member), Metagross measures (names only the assumptions that change the

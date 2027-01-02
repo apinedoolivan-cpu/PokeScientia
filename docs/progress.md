@@ -6,6 +6,18 @@ Session log (D65). Newest entry first. Each session, in a chat or in Claude Code
 
 ---
 
+## 2027-01-02 · The presenters' subtitles (D197)
+
+- **Done:**
+  - Checked that `main` is at `6228f8a` (D196), identical to the files sent, and built from it.
+  - Decided D197: eleven subtitles with their article, in both languages, Gothitelle's and Conkeldurr's included; Conkeldurr can be talked to, with two options.
+  - Checked Minerva and the Athenaeum: Minerva is the Roman goddess identified with Athena, with the owl, wisdom and strategy; Hadrian's school in Rome was the Athenaeum. Design §7 now says the owl of Minerva. Older entries of this log and D166 keep their wording.
+  - Docs updated: vision v1.100, modules v1.86, architecture v1.57, design v1.77, roadmap v1.79, decision map, CLAUDE.md.
+- **Open:** Q110 (M2.8d). Q96 (Gothitelle's page and options). Q82 and Q103, Phase 6. Q108. Q100. Q107 before M1.14b. The names review.
+- **Next:** the names review.
+
+---
+
 ## 2027-01-02 · What each presenter's options say (D196)
 
 - **Done:**
